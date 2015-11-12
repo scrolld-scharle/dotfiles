@@ -1,0 +1,2 @@
+REG ADD HKCU\Software\Microsoft\Windows\CurrentVersion\Search /v SearchBoxTaskbarMode /t REG_DWORD /f /d 00000000
+REG ADD HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced /v ShowTaskViewButton /t REG_DWORD /f /d 00000000
