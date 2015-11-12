@@ -23,9 +23,9 @@ if NOT "%PROCESSOR_ARCHITECTURE%" == "AMD64" (
 
 :: Spare `$E[90m` was specially added because of GitShowBranch.cmd
 if "%ConEmuIsAdmin%" == "ADMIN" (
-  set ConEmuPrompt2=$E[90m$$
+  set ConEmuPrompt2=$E[90m$$$$
 ) else (
-  set ConEmuPrompt2=$E[90m$G
+  set ConEmuPrompt2=$E[90m$$
 )
 
 :: Finally reset color and add space
