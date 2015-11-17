@@ -1,10 +1,7 @@
 #
 # Remove default App bloatware
-# From https://github.com/W4RH4WK/Debloat-Windows-10/blob/master/scripts/disable-services.ps1
+# Adapted from https://github.com/W4RH4WK/Debloat-Windows-10/
 #
-
-#echo "Elevating priviledges for this process"
-#do {} until (Elevate-Privileges SeTakeOwnershipPrivilege)
 
 echo "Uninstalling default apps"
 $apps = @(
