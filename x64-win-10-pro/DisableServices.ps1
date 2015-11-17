@@ -1,5 +1,8 @@
 # Disable superfluous (and privacy infringing) services
 # From https://github.com/W4RH4WK/Debloat-Windows-10/blob/master/scripts/disable-services.ps1
+#
+# WARNING: One of the services below prevents the Cortana settings menu from
+# launching on the start menu, and hangs the entire start menu :(
 # 
 
 $services = @(
