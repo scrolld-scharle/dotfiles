@@ -1,0 +1,87 @@
+{
+  "variables": 
+  {
+    "iso_name": "ubuntu-14.04.3-server-amd64.iso",
+    "iso_url": "file:///C:/tools/isos",
+    "iso_checksum": "9e5fecc94b3925bededed0fdca1bd417",
+    "ownername": "{{ env `USER` }}",
+    "vm_name": "x64-ubuntu-14-04-build-{{ env `USERNAME` }}",
+    "http_directory": "{{ template_dir }}/http",
+    "destination": "/var/tmp",
+    "ansible_filename": "ansible-1.9.4.tar.gz"
+  },
+
+  "builders": 
+  [
+    {
+      "type": "vmware-iso",
+      "vm_name": "{{ user `vm_name` }}",
+      "iso_url": "{{ user `iso_url` }}/{{ user `iso_name` }}",
+      "iso_checksum": "{{ user `iso_checksum` }}",
+      "iso_checksum_type": "md5",
+      "output_directory": "build",
+      "ssh_username": "packer",
+      "ssh_password": "packer",
+      "ssh_port": 22,
+      "ssh_wait_timeout": "10000s",
+      "shutdown_command": "echo 'packer' | sudo -S shutdown -P now",
+      "http_directory": "{{ user `http_directory` }}",
+      "disk_size": 20000,
+      "guest_os_type": "ubuntu-64",
+      "tools_upload_flavor": "linux",
+
+      "vmx_data":
+      {
+        "numvcpus": "4",
+        "memsize": "4096",
+        "usb.present": "TRUE",
+        "usb.generic.allowHID": "TRUE",
+        "mks.keyboardfilter": "allow"
+      },
+
+      "boot_command":
+      [
+        "<esc><esc><enter><wait>",
+        "/install/vmlinuz ",
+        "auto ",
+        "hostname={{ user `vm_name` }} ",
+        "console-setup/ask_detect=false<wait> ",
+        "debconf/frontend=noninteractive<wait> ",
+        "debian-installer=en_US<wait> ",
+        "fb=false<wait> ",
+        "initrd=/install/initrd.gz<wait> ",
+        "kbd-chooser/method=us<wait> ",
+        "keyboard-configuration/layout=USA<wait> ",
+        "keyboard-configuration/variant=USA<wait> ",
+        "locale=en_US<wait> ",
+        "noapic<wait> ",
+        "preseed/url=http://{{ .HTTPIP }}:{{ .HTTPPort }}/preseed.cfg ",
+        "-- ",
+        "<enter>"
+      ]
+    }
+  ],
+
+  "provisioners": 
+  [
+    {
+      "type": "file",
+      "source": "files/{{ user `ansible_filename` }}",
+      "destination": "{{ user `destination` }}/{{ user `ansible_filename` }}"
+    },
+    {
+      "type": "shell",
+      "environment_vars": 
+      [
+        "ANSIBLE_FILEPATH={{ user `destination` }}/{{ user `ansible_filename` }}"
+      ],
+      "execute_command": "echo 'packer' | {{ .Vars }} sudo -S -E sh -eux {{ .Path }}",
+      "scripts": 
+      [
+        "scripts/sudoers.sh",
+        "scripts/update.sh",
+        "scripts/cleanup.sh"
+      ]
+    }
+  ]
+}
