@@ -1,0 +1,19 @@
+[global_config]
+  title_transmit_bg_color = "#503536"
+[keybindings]
+[profiles]
+  [[default]]
+    palette = "#1d1f21:#40515f:#5a5e34:#455d5b:#663333:#594a5d:#78633a:#c5c8c6:#969896:#81a2be:#b5bd68:#8abab7:#66a1cc:#b294bb:#f0c674:#ffffff"
+    font = Monospace 13
+    background_color = "#232323"
+    use_system_font = False
+    foreground_color = "#ffffff"
+[layouts]
+  [[default]]
+    [[[child1]]]
+      type = Terminal
+      parent = window0
+    [[[window0]]]
+      type = Window
+      parent = ""
+[plugins]
