@@ -5,8 +5,8 @@ set encoding=utf-8
 scriptencoding utf-8
 
 " Colors and editor layout
-set background=dark
-colorscheme ir_black
+set t_Co=256
+colorscheme jellybeans
 set laststatus=2
 set ruler
 syntax on
@@ -23,6 +23,7 @@ set list lcs=tab:»-,trail:· " show unneeded leading and trailing whitespace
 set showmode        " show command mode (eg. INSERT/VISUAL)
 set showcmd         " show extended information about current command in statusline
 set cursorline      " highlight the current line that the cursor is on
+set statusline+=%F  " full path to current file in status line
 set ttyfast         " smoother redrawing
 
 " Automatically prune trailing whitespace
@@ -33,7 +34,7 @@ set smartcase       " ignore case of search term when it is all lower
 set incsearch       " show where pattern matches as it is typed
 set hlsearch        " highlight all search matches
 " clear higlighted matches by hitting return
-nnoremap <leader><space> :noh<cr>
+nnoremap <cr> :nohlsearch<cr><cr>
 
 " Formatting
 set expandtab
@@ -55,3 +56,9 @@ if has("autocmd")
   filetype plugin indent on
 endif
 
+" Open taglist for current buffer using spacebar in command mode
+nnoremap <space> :TlistToggle<cr>
+let Tlist_Inc_Winwidth=0
+let Tlist_WinWidth=40
+let Tlist_Show_Menu=1
+let Tlist_Sort_Type="order"
