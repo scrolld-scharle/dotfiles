@@ -4,8 +4,16 @@
     "iso_name": "ubuntu-14.04.3-server-amd64.iso",
     "iso_url": "file:///C:/tools/isos",
     "iso_checksum": "9e5fecc94b3925bededed0fdca1bd417",
-    "ownername": "{{ env `USER` }}",
-    "vm_name": "x64-ubuntu-14-04-build-{{ env `USERNAME` }}",
+
+    "vm_name": "ubuntu-14-04-build-{{ env `USERNAME` }}",
+
+    "disksize_in_mbs": "20000",
+    "memsize_in_mbs": "4096",
+    "numcpus": "4",
+
+    "user_publickey_path": "{{ env `HOME` }}/.ssh/id_rsa.pub",
+    "user_privatekey_path": "{{ env `HOME` }}/.ssh/id_rsa",
+
     "http_directory": "{{ template_dir }}/http",
     "destination": "/var/tmp",
     "ansible_filename": "ansible-1.9.4.tar.gz"
@@ -26,14 +34,14 @@
       "ssh_wait_timeout": "10000s",
       "shutdown_command": "echo 'packer' | sudo -S shutdown -P now",
       "http_directory": "{{ user `http_directory` }}",
-      "disk_size": 20000,
+      "disk_size": "{{ user `disksize_in_mbs` }}",
       "guest_os_type": "ubuntu-64",
       "tools_upload_flavor": "linux",
 
       "vmx_data":
       {
-        "numvcpus": "4",
-        "memsize": "4096",
+        "numvcpus": "{{ user `numcpus` }}",
+        "memsize": "{{ user `memsize_in_mbs` }}",
         "usb.present": "TRUE",
         "usb.generic.allowHID": "TRUE",
         "mks.keyboardfilter": "allow"
@@ -62,24 +70,48 @@
     }
   ],
 
-  "provisioners": 
+  "provisioners":
   [
+    {
+      "type": "shell",
+      "inline":
+        [
+          "mkdir .ssh"
+        ]
+    },
+
+    {
+      "type": "file",
+      "source": "{{ user `user_publickey_path` }}",
+      "destination": ".ssh/id_rsa.pub"
+    },
+
+    {
+      "type": "file",
+      "source": "{{ user `user_privatekey_path` }}",
+      "destination": ".ssh/id_rsa"
+    },
+
     {
       "type": "file",
       "source": "files/{{ user `ansible_filename` }}",
       "destination": "{{ user `destination` }}/{{ user `ansible_filename` }}"
     },
+
     {
       "type": "shell",
-      "environment_vars": 
+      "environment_vars":
       [
         "ANSIBLE_FILEPATH={{ user `destination` }}/{{ user `ansible_filename` }}"
       ],
       "execute_command": "echo 'packer' | {{ .Vars }} sudo -S -E sh -eux {{ .Path }}",
-      "scripts": 
+      "scripts":
       [
         "scripts/sudoers.sh",
+        "scripts/apt_noextras.sh",
         "scripts/update.sh",
+        "scripts/install_xfce.sh",
+        "scripts/install_editor.sh",
         "scripts/cleanup.sh"
       ]
     }
