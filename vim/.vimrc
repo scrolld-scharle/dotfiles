@@ -1,3 +1,4 @@
+
 " Administrative
 set nocompatible
 set encoding=utf-8
@@ -6,11 +7,16 @@ set nobackup        " do not keep a backup file
 set history=50      " keep 50 lines of command line history
 set viminfo='20,\"500
 
+if has('win32') || has('win64')
+    " Windows wants to use ~/vimfiles as the vim directory, use ~/.vim instead.
+    let &runtimepath = '$HOME/.vim' . ',' . &runtimepath
+endif
+
 " Colors and editor layout
 if &term=~"win32" || &term=~"cygwin"
     " Windows vim needs these values explicitly set
     set term=pcansi
-    set t_cO=256
+    set t_Co=256
 endif
 
 set background=dark
@@ -53,7 +59,7 @@ set shiftwidth=4
 set textwidth=79
 
 " Enable file type detection
-if has("autocmd")
+if has('autocmd')
   filetype plugin indent on
 
     " Detect SConscript file as python
