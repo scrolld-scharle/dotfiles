@@ -1,4 +1,3 @@
-
 " Administrative
 set nocompatible
 set encoding=utf-8
@@ -11,6 +10,11 @@ if has('win32') || has('win64')
     " Windows wants to use ~/vimfiles as the vim directory, use ~/.vim instead.
     let &runtimepath = '$HOME/.vim' . ',' . &runtimepath
 endif
+
+" Vim backups. The '//' suffix uses full paths for filenames.
+set undodir=$HOME/.vim/.undo//
+set backupdir=$HOME/.vim/.backup//
+set directory=$HOME/.vim/.swap//
 
 " Colors and editor layout
 if &term=~"win32" || &term=~"cygwin"
