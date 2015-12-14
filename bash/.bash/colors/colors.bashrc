@@ -10,8 +10,6 @@
 #
 if [[ "$COLORTERM" = "gnome-terminal" ]]; then
     export TERM="xterm-256color"
-elif [[ "$TERM" = "cygwin" ]]; then
-    export TERM="xterm-256color"
 fi
 
 #
