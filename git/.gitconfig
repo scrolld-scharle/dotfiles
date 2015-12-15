@@ -3,3 +3,5 @@
 [user]
 	name = jigsaw
 	email = jigsaw@lpl.com
+[push]
+	default = matching
