@@ -1,0 +1,5 @@
+[core]
+	pager = most
+[user]
+	name = jigsaw
+	email = jigsaw@lpl.com
