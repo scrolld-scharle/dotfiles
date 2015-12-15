@@ -3,7 +3,6 @@ set nocompatible
 set encoding=utf-8
 scriptencoding utf-8
 set history=50      " keep 50 lines of command line history
-set viminfo='20,\"500
 
 if has('win32') || has('win64')
     " Windows wants to use ~/vimfiles as the vim directory, use ~/.vim instead.
@@ -14,6 +13,7 @@ endif
 set undodir=$HOME/.vim/.undo//
 set backupdir=$HOME/.vim/.backup//
 set directory=$HOME/.vim/.swap//
+set viminfo='20,\"1000,n$HOME/.vim/.viminfo
 
 " Colors and editor layout
 if &term=~"win32" || &term=~"cygwin"
