@@ -2,11 +2,14 @@
 # Bash shell behavior configuration
 #
 
+# Append to the history file rather than overwrite it
+shopt -s histappend
+
 # Save history under .bash/ subdirectory
 HISTFILE=~/.bash/history
 
-# Make all commands available in the history scrollback
-HISTSIZE=-1
+# Save 100 most recent commands
+HISTSIZE=100
 
 # Save a LOT of history
 HISTFILESIZE=20000
@@ -14,11 +17,8 @@ HISTFILESIZE=20000
 # Use timestamps in the history file
 HISTTIMEFORMAT="%Y%m%d %T "
 
-# Do not add some commands to history
+# Do not add the following commands to history
 HISTIGNORE="&:ls*"
-
-# Append to the history file rather than overwrite it
-shopt -s histappend
 
 # Check the window size after each command, and update if necessary
 shopt -s checkwinsize
