@@ -61,6 +61,10 @@ set softtabstop=4
 set shiftwidth=4
 set textwidth=79
 
+" Jump to last cursor position upon file re-open
+autocmd BufWinLeave * mkview
+autocmd BufWinEnter * silent loadview
+
 " Enable file type detection
 if has('autocmd')
   filetype plugin indent on
