@@ -2,7 +2,6 @@
 set nocompatible
 set encoding=utf-8
 scriptencoding utf-8
-set nobackup        " do not keep a backup file
 set history=50      " keep 50 lines of command line history
 set viminfo='20,\"500
 
