@@ -38,3 +38,7 @@ if ! shopt -oq posix; then
   fi
 fi
 
+# Do not overwrite exiting files with redirection.
+# Use pipe to override (e.g. command >|existing_file)
+set -o noclobber
+
