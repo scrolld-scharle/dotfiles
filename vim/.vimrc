@@ -36,6 +36,7 @@ set list lcs=tab:»-,trail:· " show unneeded leading and trailing whitespace
 set cursorline      " highlight the current line that the cursor is on
 set showcmd         " display incomplete commands
 set ttyfast         " smoother redrawing
+set mouse=a         " omit line numbers from mouse copy
 
 " Editing behavior
 set backspace=indent,eol,start
