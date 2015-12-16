@@ -30,6 +30,7 @@
         <value type="int" value="13"/>
         <value type="int" value="7"/>
       </property>
+      <property name="length" type="uint" value="7"/>
     </property>
   </property>
   <property name="plugins" type="empty">
