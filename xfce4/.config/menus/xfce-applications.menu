@@ -50,6 +50,7 @@
 	<Menu>
 		<Name>Accessories</Name>
 		<Directory>xfce-accessories.directory</Directory>
+		<DirectoryDir>/home/jigsaw/.local/share/desktop-directories</DirectoryDir>
 		<Layout>
 			<Merge type="menus" />
 			<Filename>Thunar-bulk-rename.desktop</Filename>
