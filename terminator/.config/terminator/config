@@ -1,13 +1,15 @@
 [global_config]
-    window_state = fullscreen
+  window_state = fullscreen
 [keybindings]
 [profiles]
   [[default]]
     scrollbar_position = hidden
-    font = Liberation Mono 14
     use_system_font = False
+    font = Liberation Mono 14
+    scrollback_lines = 25000
     background_image = None
     show_titlebar = False
+    copy_on_selection = True
 [layouts]
   [[default]]
     [[[child1]]]
