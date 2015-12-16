@@ -28,8 +28,17 @@ termcapinfo xterm 'Co#256:AB=\E[48;5;%dm:AF=\E[38;5;%dm'
 # Erase background with the current bg color (bce = "back color erase")
 defbce "on"
 
+# No visual bell
+vbell off
+
 # Clear screen after vim and other fullscreen applications exit
 altscreen on
+
+# Navigate regions with Ctrl-arrow
+bindkey "^[[1;5D" focus left
+bindkey "^[[1;5C" focus right
+bindkey "^[[1;5A" focus up
+bindkey "^[[1;5B" focus down
 
 #
 # Command to enhance the status line by displaying IP address
