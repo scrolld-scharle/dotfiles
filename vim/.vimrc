@@ -27,7 +27,7 @@ endif
 
 set background=dark
 colorscheme lucius
-LuciusBlackHighContrast " darker background than standard theme
+LuciusBlackLowContrast " darker background than standard theme
 
 syntax on
 set laststatus=2    " display path to current file in status line
@@ -39,6 +39,7 @@ set list lcs=tab:»-,trail:· " show unneeded leading and trailing whitespace
 set cursorline      " highlight the current line that the cursor is on
 set showcmd         " display incomplete commands
 set ttyfast         " smoother redrawing
+set mouse=a         " omit line numbers from mouse copy
 
 " Editing behavior
 set backspace=indent,eol,start
@@ -53,6 +54,7 @@ set incsearch       " do incremental searching
 set smartcase       " ignore case of search term when it is all lower
 set incsearch       " show where pattern matches as it is typed
 set hlsearch        " highlight all search matches
+set scrolloff=5     " show +/- 5 lines of context around matches
 " clear higlighted matches by hitting return
 nnoremap <cr> :nohlsearch<cr><cr>
 
@@ -71,12 +73,10 @@ autocmd BufWinLeave * mkview
 autocmd BufWinEnter * silent loadview
 
 " Enable file type detection
-if has('autocmd')
-  filetype plugin indent on
+filetype plugin indent on
 
-    " Detect SConscript file as python
-    autocmd BufRead, BufNewFile SConscript set filetype=python
-endif
+" Detect SConscript file as python
+autocmd BufRead, BufNewFile SConscript set filetype=python
 
 " Open taglist for current buffer using spacebar in command mode
 nnoremap <space> :TlistToggle<cr>

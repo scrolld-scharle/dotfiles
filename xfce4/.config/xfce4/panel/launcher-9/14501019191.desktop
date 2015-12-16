@@ -8,5 +8,6 @@ Terminal=false
 Categories=Utility;X-XFCE;X-Xfce-Toplevel;
 OnlyShowIn=XFCE;
 Name=Terminal Emulator
-Comment=Use the command line
+Comment=Use the command line (Ctrl-RightClick for Preferences)
 X-XFCE-Source=file:///usr/share/applications/exo-terminal-emulator.desktop
+Path=

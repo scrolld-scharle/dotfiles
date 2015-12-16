@@ -284,7 +284,7 @@ if s:style == "light"
     elseif s:contrast == "low"
         hi Normal       guifg=#626262
     else
-        hi Normal       guifg=#444444
+        hi Normal       guifg=#303030
     endif
 else
     if s:contrast == "high"
@@ -306,7 +306,7 @@ else
     if s:contrast_bg == "high"
         hi Normal                       guibg=#121212
     else
-        hi Normal                       guibg=#303030
+        hi Normal                       guibg=#262626
     endif
 endif
 
@@ -424,8 +424,8 @@ if s:style == "light"
         hi Todo         guifg=#875f00   guibg=#ffffaf
     endif
 else
-    hi CursorColumn                 guibg=#444444
-    hi CursorLine                   guibg=#444444
+    hi CursorColumn                 guibg=#303030
+    hi CursorLine                   guibg=#303030
     hi IncSearch    guifg=bg
     hi MatchParen   guifg=bg
     hi Search       guifg=bg
@@ -532,7 +532,7 @@ if s:style == "light"
         hi FoldColumn   guifg=#626262
         hi Folded       guifg=#626262
         hi Pmenu                        guibg=#808080
-        hi PmenuSbar    guifg=#808080   guibg=#444444
+        hi PmenuSbar    guifg=#808080   guibg=#303030
         hi PmenuThumb                   guibg=#9e9e9e
         hi SignColumn   guifg=#626262
         hi StatusLine                   guibg=#808080
@@ -544,14 +544,14 @@ if s:style == "light"
     endif
 else
     hi ColorColumn                  guibg=#3a3a3a
-    hi CursorLineNr guifg=#626262   guibg=#444444
+    hi CursorLineNr guifg=#626262   guibg=#303030
     hi FoldColumn                   guibg=#4e4e4e
     hi Folded                       guibg=#4e4e4e
-    hi LineNr       guifg=#626262   guibg=#444444
+    hi LineNr       guifg=#626262   guibg=#303030
     hi PmenuSel                     guibg=#005f87
     hi SignColumn                   guibg=#4e4e4e
-    hi StatusLineNC guifg=#444444
-    hi TabLineFill  guifg=#444444
+    hi StatusLineNC guifg=#303030
+    hi TabLineFill  guifg=#303030
     hi VertSplit    guifg=#626262
     hi WildMenu                     guibg=#005f87
     if s:contrast == "low"
