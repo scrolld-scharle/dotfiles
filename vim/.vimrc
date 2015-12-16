@@ -68,12 +68,10 @@ autocmd BufWinLeave * mkview
 autocmd BufWinEnter * silent loadview
 
 " Enable file type detection
-if has('autocmd')
-  filetype plugin indent on
+filetype plugin indent on
 
-    " Detect SConscript file as python
-    autocmd BufRead, BufNewFile SConscript set filetype=python
-endif
+" Detect SConscript file as python
+autocmd BufRead, BufNewFile SConscript set filetype=python
 
 " Open taglist for current buffer using spacebar in command mode
 nnoremap <space> :TlistToggle<cr>
