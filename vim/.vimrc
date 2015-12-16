@@ -24,7 +24,7 @@ endif
 
 set background=dark
 colorscheme lucius
-LuciusBlackHighContrast " darker background than standard theme
+LuciusBlackLowContrast " darker background than standard theme
 
 syntax on
 set laststatus=2    " display path to current file in status line
@@ -50,6 +50,7 @@ set incsearch       " do incremental searching
 set smartcase       " ignore case of search term when it is all lower
 set incsearch       " show where pattern matches as it is typed
 set hlsearch        " highlight all search matches
+set scrolloff=5     " show +/- 5 lines of context around matches
 " clear higlighted matches by hitting return
 nnoremap <cr> :nohlsearch<cr><cr>
 
