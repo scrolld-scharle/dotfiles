@@ -24,6 +24,8 @@ endif
 
 set background=dark
 colorscheme lucius
+LuciusBlackHighContrast " darker background than standard theme
+
 syntax on
 set laststatus=2    " display path to current file in status line
 set ruler           " display cursor coordinates in status line
