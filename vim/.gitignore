@@ -1,2 +1,8 @@
+" history cache
 .viminfo
+
+# separate cache necessary for preserving cursor location across file reopen
 .vim/view
+
+# history of directory views
+.vim/.netrwhist
