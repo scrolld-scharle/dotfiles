@@ -25,9 +25,20 @@ if &term=~"win32" || &term=~"cygwin"
     let &t_AF="\e[38;5;%dm"     " tell vim how to clear foreground
 endif
 
+" Pathogen is a simple runtimepath manager, which provides a lightweight method
+" for sandboxing plugins under the .vim/bundle/ subdirectory.
+execute pathogen#infect()
+
+" Disable some unneeded plugins
+let g:pathogen_disabled = []
+call add(g:pathogen_disabled, 'CSApprox')
+call add(g:pathogen_disabled, 'ccvext')
+call add(g:pathogen_disabled, 'mimicpak')
+
+" Colors and appearance
 set background=dark
 colorscheme lucius
-LuciusBlackLowContrast " darker background than standard theme
+LuciusBlackLowContrast
 
 syntax on
 set laststatus=2    " display path to current file in status line
@@ -40,6 +51,13 @@ set cursorline      " highlight the current line that the cursor is on
 set showcmd         " display incomplete commands
 set ttyfast         " smoother redrawing
 set mouse=a         " omit line numbers from mouse copy
+
+" Formatting
+set expandtab
+set tabstop=4
+set softtabstop=4
+set shiftwidth=4
+set textwidth=79
 
 " Editing behavior
 set backspace=indent,eol,start
@@ -60,13 +78,6 @@ nnoremap <cr> :nohlsearch<cr><cr>
 
 " Automatically prune trailing whitespace
 nnoremap <leader>W :%s/\s\+$//<cr>:let @/=''<cr>
-
-" Formatting
-set expandtab
-set tabstop=4
-set softtabstop=4
-set shiftwidth=4
-set textwidth=79
 
 " Jump to last cursor position upon file re-open
 autocmd BufWinLeave * mkview
