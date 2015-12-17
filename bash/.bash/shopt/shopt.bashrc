@@ -17,9 +17,6 @@ HISTFILESIZE=20000
 # Use timestamps in the history file
 HISTTIMEFORMAT="%Y%m%d %T "
 
-# Do not add the following commands to history
-HISTIGNORE="&:ls*"
-
 # Check the window size after each command, and update if necessary
 shopt -s checkwinsize
 
