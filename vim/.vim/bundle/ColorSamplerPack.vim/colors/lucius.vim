@@ -1,7 +1,7 @@
 " ============================================================================
 " Name:     Lucius vim color scheme
 " Author:   Jonathan Filip <jfilip1024@gmail.com>
-" Version:  8.1.4
+" Version:  8.1.2
 " ----------------------------------------------------------------------------
 "
 " Light and dark color scheme for GUI and 256 color terminal.
@@ -88,12 +88,6 @@
 " Setting this will cause the color scheme to use underlined fonts for some
 " items.
 "
-" g:lucius_no_term_bg (default: 0)
-"
-" Setting this will cause the color scheme to not set a background color in
-" the terminal (useful for transparency or terminals with different background
-" colors).
-"
 " ============================================================================
 
 
@@ -136,12 +130,6 @@ if exists("g:lucius_use_underline")
     let s:use_underline = g:lucius_use_underline
 else
     let s:use_underline = 1
-endif
-
-if exists("g:lucius_no_term_bg")
-    let s:no_term_bg = g:lucius_no_term_bg
-else
-    let s:no_term_bg = 0
 endif
 
 
@@ -284,7 +272,7 @@ if s:style == "light"
     elseif s:contrast == "low"
         hi Normal       guifg=#626262
     else
-        hi Normal       guifg=#303030
+        hi Normal       guifg=#444444
     endif
 else
     if s:contrast == "high"
@@ -306,7 +294,7 @@ else
     if s:contrast_bg == "high"
         hi Normal                       guibg=#121212
     else
-        hi Normal                       guibg=#262626
+        hi Normal                       guibg=#303030
     endif
 endif
 
@@ -359,8 +347,8 @@ if s:style == "light"
         hi Type         guifg=#005f87
     endif
 else
-    hi NonText			guifg=#5f875f
-    hi SpecialKey		guifg=#5f5f87
+    hi NonText      guifg=#5f5f87
+    hi SpecialKey   guifg=#5f875f
     if s:contrast == "low"
         hi Comment      guifg=#6c6c6c
         hi Constant     guifg=#afaf87
@@ -424,8 +412,8 @@ if s:style == "light"
         hi Todo         guifg=#875f00   guibg=#ffffaf
     endif
 else
-    hi CursorColumn                 guibg=#303030
-    hi CursorLine                   guibg=#303030
+    hi CursorColumn                 guibg=#444444
+    hi CursorLine                   guibg=#444444
     hi IncSearch    guifg=bg
     hi MatchParen   guifg=bg
     hi Search       guifg=bg
@@ -504,7 +492,7 @@ hi TabLine      guifg=bg
 hi TabLineSel   guifg=fg
 hi WildMenu     guifg=fg
 if s:style == "light"
-    hi ColorColumn                  guibg=#e4e4e4
+    hi ColorColumn                  guibg=#d7d7af
     hi CursorLineNr guifg=#9e9e9e   guibg=#dadada
     hi FoldColumn                   guibg=#bcbcbc
     hi Folded                       guibg=#bcbcbc
@@ -532,7 +520,7 @@ if s:style == "light"
         hi FoldColumn   guifg=#626262
         hi Folded       guifg=#626262
         hi Pmenu                        guibg=#808080
-        hi PmenuSbar    guifg=#808080   guibg=#303030
+        hi PmenuSbar    guifg=#808080   guibg=#444444
         hi PmenuThumb                   guibg=#9e9e9e
         hi SignColumn   guifg=#626262
         hi StatusLine                   guibg=#808080
@@ -543,15 +531,15 @@ if s:style == "light"
         hi VertSplit                    guibg=#808080
     endif
 else
-    hi ColorColumn                  guibg=#3a3a3a
-    hi CursorLineNr guifg=#626262   guibg=#303030
+    hi ColorColumn                  guibg=#87875f
+    hi CursorLineNr guifg=#626262   guibg=#444444
     hi FoldColumn                   guibg=#4e4e4e
     hi Folded                       guibg=#4e4e4e
-    hi LineNr       guifg=#626262   guibg=#303030
+    hi LineNr       guifg=#626262   guibg=#444444
     hi PmenuSel                     guibg=#005f87
     hi SignColumn                   guibg=#4e4e4e
-    hi StatusLineNC guifg=#303030
-    hi TabLineFill  guifg=#303030
+    hi StatusLineNC guifg=#444444
+    hi TabLineFill  guifg=#444444
     hi VertSplit    guifg=#626262
     hi WildMenu                     guibg=#005f87
     if s:contrast == "low"
@@ -688,10 +676,6 @@ endfor
 for s:item in s:undercurl_items
     call s:AddSpCterm(s:item)
 endfor
-
-if s:no_term_bg == 1
-    hi Normal ctermbg=NONE
-endif
 
 
 " ============================================================================

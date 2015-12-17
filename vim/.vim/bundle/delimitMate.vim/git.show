@@ -1,0 +1,9 @@
+commit 8bc47fd1c40cdad9ea1f36c0cf13592c70ea65e9
+Merge: d24ad6b bc97837
+Author: Israel Chauca Fuentes <israelvarios@fastmail.fm>
+Date:   Mon Sep 7 14:58:42 2015 -0400
+
+    Merge pull request #227 from wellle/fix-repeat-and-undo
+    
+    Fix repeat and undo
+
