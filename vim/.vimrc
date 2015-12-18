@@ -98,3 +98,10 @@ let Tlist_WinWidth=40
 let Tlist_Show_Menu=1
 let Tlist_Sort_Type="order"
 
+" There is a problem exec'ing ctags from vim under bash on Windows. Setting
+" the shell to cmd.exe will use the same workaround that is needed for it --
+" use of a temporary bash script.
+if has('win32') || has('win64')
+    set shell=cmd.exe
+endif
+
