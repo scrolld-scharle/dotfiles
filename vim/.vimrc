@@ -9,7 +9,7 @@ if has('win32') || has('win64')
     let &runtimepath = '$HOME/.vim' . ',' . &runtimepath
 endif
 
-" Vim backups. The '//' suffix uses full paths for filenames.
+" Vim working areas. The '//' suffix uses full paths for filenames.
 set undodir=$HOME/.vim/.undo//
 set backupdir=$HOME/.vim/.backup//
 set directory=$HOME/.vim/.swap//
@@ -68,10 +68,10 @@ nnoremap j gj
 nnoremap k gk
 
 " Search behavior
-set incsearch       " do incremental searching
 set smartcase       " ignore case of search term when it is all lower
 set incsearch       " show where pattern matches as it is typed
 set hlsearch        " highlight all search matches
+set scrolljump=5    " lines to scroll when cursor pages screen
 set scrolloff=5     " show +/- 5 lines of context around matches
 " clear higlighted matches by hitting return
 nnoremap <cr> :nohlsearch<cr><cr>
@@ -79,9 +79,11 @@ nnoremap <cr> :nohlsearch<cr><cr>
 " Automatically prune trailing whitespace
 nnoremap <leader>W :%s/\s\+$//<cr>:let @/=''<cr>
 
-" Jump to last cursor position upon file re-open
-autocmd BufWinLeave * mkview
-autocmd BufWinEnter * silent loadview
+" From vimrc_example, jump to the last known cursor position when possible
+autocmd BufReadPost *
+\ if line("'\"") >= 1 && line("'\"") <= line("$") |
+\   exe "normal! g`\"" |
+\ endif
 
 " Enable file type detection
 filetype plugin indent on
