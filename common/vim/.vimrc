@@ -107,3 +107,6 @@ if has('win32') || has('win64')
     set shell=cmd.exe
 endif
 
+" CtrlP tweaks for large codebase
+let g:ctrlp_max_height = 20                 " large monitor can afford more real-estate
+let g:ctrlp_match_window = 'results:200'    " scroll up to 200 results
