@@ -1,4 +1,4 @@
-" history cache
+# history cache
 .viminfo
 
 # separate cache necessary for preserving cursor location across file reopen
@@ -6,3 +6,6 @@
 
 # history of directory views
 .vim/.netrwhist
+
+# auto-generated plugin help files
+**/doc/tags

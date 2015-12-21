@@ -25,15 +25,21 @@ if &term=~"win32" || &term=~"cygwin"
     let &t_AF="\e[38;5;%dm"     " tell vim how to clear foreground
 endif
 
+"
 " Pathogen is a simple runtimepath manager, which provides a lightweight method
 " for sandboxing plugins under the .vim/bundle/ subdirectory.
-execute pathogen#infect()
-
-" Disable some unneeded plugins
+"
+" Some plugins are disabled until they are needed or can be better configured
+"
 let g:pathogen_disabled = []
-call add(g:pathogen_disabled, 'CSApprox')
-call add(g:pathogen_disabled, 'ccvext')
-call add(g:pathogen_disabled, 'mimicpak')
+call add(g:pathogen_disabled, 'ccvext')        "ctags/cscope helper
+call add(g:pathogen_disabled, 'CSApprox')      "256 color helper
+call add(g:pathogen_disabled, 'mimicpak')      "256 color helper
+call add(g:pathogen_disabled, 'pyflakes-vim')  "needs pyflakes module
+call add(g:pathogen_disabled, 'supertab')      "better tab completion
+call add(g:pathogen_disabled, 'taglist')       "superceded by tagbar
+execute pathogen#infect()
+execute pathogen#helptags()
 
 " Colors and appearance
 set background=dark
@@ -91,12 +97,8 @@ filetype plugin indent on
 " Detect SConscript file as python
 autocmd BufRead, BufNewFile SConscript set filetype=python
 
-" Open taglist for current buffer using spacebar in command mode
-nnoremap <space> :TlistToggle<cr>
-let Tlist_Inc_Winwidth=0
-let Tlist_WinWidth=40
-let Tlist_Show_Menu=1
-let Tlist_Sort_Type="order"
+" Open tagbar for current buffer using spacebar in command mode
+nnoremap <space> :TagbarToggle<cr>
 
 " There is a problem exec'ing ctags from vim under bash on Windows. Setting
 " the shell to cmd.exe will use the same workaround that is needed for it --
