@@ -3,7 +3,13 @@
 :: (the ones that are appropriate for Windows)
 ::
 
+@echo off
+
 cd %USERPROFILE%
+
+:: executables
+rmdir %USERPROFILE%\bin /s /q
+mklink /D %USERPROFILE%\bin dotfiles\windows\bin
 
 :: bash
 del /f %USERPROFILE%\.bashrc
@@ -38,12 +44,5 @@ mklink /D %USERPROFILE%\.vim dotfiles\common\vim\.vim
 :: The vim included with git-bash is hobbled
 SET GITVIMDIR=C:\Program Files\Git\usr\bin
 IF EXIST "%GITVIMDIR%\vim.exe" move "%GITVIMDIR%\vim.exe" "%GITVIMDIR%\vim.exe._moved_to_allow_windows_git_"
-
-:: Link ctags and cscope for taglist/tagbar vim plugin support
-SET GOWDIR=C:\Program Files (x86)\Gow\bin
-IF EXIST "%GOWDIR%" (
-    mklink %GOWDIR\ctags.exe dotfiles\windows\bin\ctags-5.7\ctags.exe
-    mklink %GOWDIR\cscope.exe dotfiles\windows\bin\cscope-16.0a\cscope.exe
-)
 
 

@@ -42,3 +42,6 @@ goto :EOF
 :no_git
 :: Set new prompt
 PROMPT %ConEmuPrompt1%%ConEmuPrompt2%%ConEmuPrompt3%
+
+:: If user has a bin/ subdirectory add it to PATH
+if exist "%USERPROFILE%\bin" set PATH=%PATH%;%USERPROFILE%\bin
