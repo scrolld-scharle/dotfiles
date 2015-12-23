@@ -20,6 +20,9 @@ rm -f $HOME/.bash_profile
 rm -f $HOME/.profile
 (cd $HOME/dotfiles && stow --target=.. --dir=common bash)
 
+# Customize readline behavior
+(cd $HOME/dotfiles && stow --target=.. --dir=common readline)
+
 # Install and customize vim
 sudo apt-get -y install \
     cscope \
