@@ -14,6 +14,7 @@ mklink /D %USERPROFILE%\bin dotfiles\windows\bin
 :: bash
 del /f %USERPROFILE%\.bashrc
 del /f %USERPROFILE%\.bash_profile
+del /f %USERPROFILE%\.bash_history
 mklink %USERPROFILE%\.bashrc dotfiles\common\bash\.bashrc
 mklink %USERPROFILE%\.bash_profile dotfiles\common\bash\.bash_profile
 rmdir %USERPROFILE%\.bash /s /q
