@@ -1,0 +1,132 @@
+#!/bin/sh
+
+#
+# Install user applications (including graphical desktop) and apply
+# configuration using stow, a symlink farm manager, to manage the symlinks.
+#
+# Search online for "Using GNU Stow to manage dotfiles".
+#
+
+set -eux
+
+# Install stow, customize git
+sudo apt-get -y install stow
+(cd $HOME/dotfiles && stow git)
+
+# Customize bash, anything referred to by user bash
+# customization scripts should be installed here.
+sudo apt-get -y install most
+rm -f $HOME/.bashrc
+rm -f $HOME/.bash_profile
+rm -f $HOME/.profile
+(cd $HOME/dotfiles && stow bash)
+
+# Install and customize vim
+sudo apt-get -y install \
+    cscope \
+    ctags \
+    vim
+(cd $HOME/dotfiles && stow vim)
+
+# Install and customize screen
+sudo apt-get -y install screen
+(cd $HOME/dotfiles && stow screen)
+
+#
+# Install and customize the graphical desktop: xfce
+#
+
+# Xorg and friends
+sudo apt-get -y install \
+    x11-xserver-utils \
+    xfonts-base \
+    xinit \
+    xserver-xorg \
+    xserver-xorg-core
+
+# Xfce4 desktop
+sudo apt-get -y install \
+    gnome-icon-theme-full \
+    xfce4-panel \
+    xfce4-screenshooter \
+    xfce4-settings \
+    xfce4-session \
+    xfce4-taskmanager \
+    xfdesktop4 \
+    xfwm4
+
+# Xfce add-ons: PDF viewer, notepad clone, menu editor,
+# utility to allow non-root users to shutdown/restart,
+# and a graphical file explorer.
+sudo apt-get -y install \
+    evince \
+    leafpad \
+    menulibre \
+    policykit-1 \
+    thunar \
+    thunar-volman
+rm -f $HOME/.config/xfce4
+(cd $HOME/dotfiles && stow xfce4)
+
+# Blacklist and remove the floppy kernel module, so that xfce
+# desktop does not display an unusable floppy drive icon
+echo "blacklist floppy" >/etc/modprobe.d/blacklist-floppy.conf
+rmmod floppy
+update-initramfs -u
+rm -rf /media/floppy /media/floppy0
+sed -i "s,/dev/fd0.*,," /etc/fstab
+
+#
+# Install and customize graphical login greeter
+#
+sudo apt-get -y install lightdm lightdm-gtk-greeter
+
+# Disable guest session
+sudo printf \
+    "[SeatDefaults]\nallow-guest=False\n" \
+    >/usr/share/lightdm/lightdm.conf.d/50-no-guest.conf
+
+# Copy an existing background over the non-existent
+# (since a miminal install was performed) default location
+sudo cp -prf \
+    /usr/share/backgrounds/xfce/xfce-blue.jpg \
+    /usr/share/backgrounds/warty-final-ubuntu.png
+
+# Install and customize terminator (a 256-color terminal)
+sudo apt-get -y install \
+    terminator \
+    ttf-liberation
+(cd $HOME/dotfiles && stow terminator)
+
+#
+# Python patch to achieve RightClick paste. Use Ctrl-RightClick
+# to bring up context menu.
+#
+# See feature request at answers.launchpad.net/terminator/+question/241771
+#
+(cd /usr/share && cat <<EOF | sudo patch -p3
+--- /usr/share/terminator/terminatorlib/terminal.py    2014-08-07 18:59:28.000000000 -0400
++++ /usr/share/terminator/terminatorlib/terminal.rightclick_paste.py    2015-12-16 10:56:41.896384943 -0500
+@@ -868,10 +868,12 @@
+             self.paste_clipboard(True)
+             return(True)
+         elif event.button == 3:
+-            # rightclick should display a context menu if Ctrl is not pressed
+-            if event.state & gtk.gdk.CONTROL_MASK == 0:
++            # rightclick pastes or, when ctrl is held, opens menu
++            if event.state & gtk.gdk.CONTROL_MASK == gtk.gdk.CONTROL_MASK:
+                 self.popup_menu(widget, event)
+-                return(True)
++            else:
++                self.paste_clipboard(True)
++            return(True)
+
+         return(False)
+EOF
+)
+
+# Fix ssh resource permisions
+[[ -d ~/.ssh ]] && chmod 700 ~/.ssh
+[[ -f ~/.ssh/id_rsa ]] && chmod 600 ~/.ssh/id_rsa
+[[ -f ~/.ssh/id_rsa.pub ]] && chmod 644 ~/.ssh/id_rsa.pub
+
