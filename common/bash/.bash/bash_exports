@@ -1,5 +1,7 @@
-# Machine-specific environment variables
-NAME=$(hostname)
-[[ -d ~/.bash/exports/${NAME} && -f ~/.bash/exports/${NAME}/bash_exports ]] \
-    && . ~/.bash/exports/${NAME}/bash_exports
+#
+# Bash exported environment variables
+#
+
+[[ -d ~/.bash/exports && -f ~/.bash/exports/bash_exports ]] \
+    && . ~/.bash/exports/bash_exports
 
