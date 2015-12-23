@@ -8,17 +8,13 @@
 alias sudo='sudo '
 
 #
-# --color=auto  colorize when output to TTY
-#
-alias ls='ls --color=auto'
-
-#
 # -a    all entries
 # -l    long listing
 # -F    special suffix chars (e.g. '/' for directories)
 # -v    natural number listing
 #       colorize when output to TTY
 #
+alias ls='ls -Fv --color=auto'
 alias ll='ls -alFv --color=auto'
 
 #
