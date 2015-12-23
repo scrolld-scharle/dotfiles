@@ -19,6 +19,10 @@ mklink %USERPROFILE%\.bash_profile dotfiles\common\bash\.bash_profile
 rmdir %USERPROFILE%\.bash /s /q
 mklink /D %USERPROFILE%\.bash dotfiles\common\bash\.bash
 
+:: readline
+del /f %USERPROFILE%\.inputrc
+mklink %USERPROFILE%\.inputrc dotfiles\common\readline\.bashrc
+
 :: cmd.exe and plink
 del /f %USERPROFILE%\.cmdrc.cmd
 mklink %USERPROFILE%\.cmdrc.cmd dotfiles\windows\cmd\.cmdrc.cmd
