@@ -5,11 +5,13 @@
 # Prevent freezing the terminal with Ctrl-s
 stty -ixon || /bin/true
 
-[[ -f ~/.bash/aliases/aliases.bashrc ]] && . ~/.bash/aliases/aliases.bashrc
+[[ -f ~/.bash/bash_options ]] && . ~/.bash/bash_options
 
-[[ -f ~/.bash/colors/colors.bashrc ]] && . ~/.bash/colors/colors.bashrc
+[[ -f ~/.bash/bash_path ]] && . ~/.bash/bash_path
 
-[[ -f ~/.bash/env/env.bashrc ]] && . ~/.bash/env/env.bashrc
+[[ -f ~/.bash/bash_aliases ]] && . ~/.bash/bash_aliases
 
-[[ -f ~/.bash/shopt/shopt.bashrc ]] && . ~/.bash/shopt/shopt.bashrc
+[[ -f ~/.bash/bash_exports ]] && . ~/.bash/bash_exports
+
+[[ -f ~/.bash/bash_prompt ]] && . ~/.bash/bash_prompt
 
