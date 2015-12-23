@@ -21,7 +21,7 @@ mklink /D %USERPROFILE%\.bash dotfiles\common\bash\.bash
 
 :: readline
 del /f %USERPROFILE%\.inputrc
-mklink %USERPROFILE%\.inputrc dotfiles\common\readline\.bashrc
+mklink %USERPROFILE%\.inputrc dotfiles\common\readline\.inputrc
 
 :: cmd.exe and plink
 del /f %USERPROFILE%\.cmdrc.cmd
