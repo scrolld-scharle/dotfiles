@@ -17,6 +17,9 @@ HISTFILESIZE=20000
 # Use timestamps in the history file
 HISTTIMEFORMAT="%Y%m%d %T "
 
+# Merge history from all shells
+PROMPT_COMMAND="history -a; $PROMPT_COMMAND"
+
 # Check the window size after each command, and update if necessary
 shopt -s checkwinsize
 
