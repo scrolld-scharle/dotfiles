@@ -65,6 +65,9 @@ set softtabstop=4
 set shiftwidth=4
 set textwidth=79
 
+" Enable file type detection
+filetype plugin indent on
+
 " Editing behavior
 set backspace=indent,eol,start
 " Make Y behave like other capitals
@@ -91,8 +94,9 @@ autocmd BufReadPost *
 \   exe "normal! g`\"" |
 \ endif
 
-" Enable file type detection
-filetype plugin indent on
+" Jump to start of git commit message, rather than remembered position
+autocmd FileType gitcommit
+\ autocmd! BufEnter COMMIT_EDITMSG call setpos('.', [0, 1, 1, 0])
 
 " Detect SConscript file as python
 autocmd BufRead, BufNewFile SConscript set filetype=python
@@ -108,5 +112,5 @@ if has('win32') || has('win64')
 endif
 
 " CtrlP tweaks for large codebase
-let g:ctrlp_max_height = 20                 " large monitor can afford more real-estate
+let g:ctrlp_max_height = 25                 " large monitor can afford more real-estate
 let g:ctrlp_match_window = 'results:200'    " scroll up to 200 results
