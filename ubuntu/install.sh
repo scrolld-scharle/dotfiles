@@ -15,7 +15,6 @@ sudo apt-get -y install stow
 
 # Customize bash, anything referred to by user bash
 # customization scripts should be installed here.
-sudo apt-get -y install most
 rm -f $HOME/.bashrc
 rm -f $HOME/.bash_profile
 rm -f $HOME/.profile

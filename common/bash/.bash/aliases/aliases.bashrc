@@ -24,3 +24,9 @@ alias grep='grep -n --color=auto'
 
 #alias ssh='if [ "$(ssh-add -l)" = "The agent has no identities." ]; then ssh-add; fi; ssh "$@"'
 
+#
+# Change directory aliases
+#
+alias ..='cd ..'
+alias ...='cd ..\..'
+alias ....='cd ..\..\..'
