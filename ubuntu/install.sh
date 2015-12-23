@@ -11,26 +11,25 @@ set -eux
 
 # Install stow, customize git
 sudo apt-get -y install stow
-(cd $HOME/dotfiles && stow git)
+(cd $HOME/dotfiles && stow --target=.. --dir=common git)
 
 # Customize bash, anything referred to by user bash
 # customization scripts should be installed here.
 rm -f $HOME/.bashrc
 rm -f $HOME/.bash_profile
 rm -f $HOME/.profile
-(cd $HOME/dotfiles && stow bash)
+(cd $HOME/dotfiles && stow --target=.. --dir=common bash)
 
 # Install and customize vim
 sudo apt-get -y install \
     cscope \
     ctags \
     vim
-(cd $HOME/dotfiles && stow vim)
+(cd $HOME/dotfiles && stow --target=.. --dir=common vim)
 
 # Install and customize screen
 sudo apt-get -y install screen
-(cd $HOME/dotfiles && stow screen)
-
+(cd $HOME/dotfiles && stow --target=.. --dir=ubuntu screen)
 #
 # Install and customize the graphical desktop: xfce
 #
@@ -65,7 +64,7 @@ sudo apt-get -y install \
     thunar \
     thunar-volman
 rm -f $HOME/.config/xfce4
-(cd $HOME/dotfiles && stow xfce4)
+(cd $HOME/dotfiles && stow --target=.. --dir=ubuntu xfce4)
 
 # Blacklist and remove the floppy kernel module, so that xfce
 # desktop does not display an unusable floppy drive icon
@@ -95,7 +94,7 @@ sudo cp -prf \
 sudo apt-get -y install \
     terminator \
     ttf-liberation
-(cd $HOME/dotfiles && stow terminator)
+(cd $HOME/dotfiles && stow --target=.. --dir=ubuntu terminator)
 
 #
 # Python patch to achieve RightClick paste. Use Ctrl-RightClick
