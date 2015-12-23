@@ -1,0 +1,41 @@
+#
+# Readline customization for Bash shell
+#
+
+# Include system-wide settings
+$include /etc/inputrc
+
+# Use vi for inline command editing
+set editing-mode vi
+
+# Show all completions on tab press
+set show-all-if-ambiguous on
+
+# Show all completions at once
+set page-completions off
+
+# Do not show hidden files unless text begins with a '.'
+set match-hidden-files off
+
+# Prompt for completions if > 200
+set completion-query-items 200
+
+# Ignore case in completions
+set completion-ignore-case on
+
+# Append a '/' to completed directory symlinks
+set mark-symlinked-directories on
+
+# Show extra file information in completions
+set visible-stats on
+
+# Colorize completions based on filetype
+set colored-stats on
+
+# Use text that has already been entered during completions
+set skip-completed-text on
+
+# Use text that has already been entered for history search
+"\e[B": history-search-forward
+"\e[A": history-search-backward
+
