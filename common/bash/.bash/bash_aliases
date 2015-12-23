@@ -34,5 +34,5 @@ alias grep='grep -n --color=auto'
 #
 alias ~='cd ~'
 alias ..='cd ..'
-alias ...='cd ..\..'
-alias ....='cd ..\..\..'
+alias ...='cd ../..'
+alias ....='cd ../../..'
