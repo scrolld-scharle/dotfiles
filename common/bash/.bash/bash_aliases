@@ -3,6 +3,11 @@
 #
 
 #
+# Allow sudo to pickup user's aliases
+#
+alias sudo='sudo '
+
+#
 # --color=auto  colorize when output to TTY
 #
 alias ls='ls --color=auto'
@@ -27,6 +32,7 @@ alias grep='grep -n --color=auto'
 #
 # Change directory aliases
 #
+alias ~='cd ~'
 alias ..='cd ..'
 alias ...='cd ..\..'
 alias ....='cd ..\..\..'
