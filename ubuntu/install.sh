@@ -21,6 +21,7 @@ rm -f $HOME/.profile
 (cd $HOME/dotfiles && stow --target=.. --dir=common bash)
 
 # Customize readline behavior
+rm -f $HOME/.inputrc
 (cd $HOME/dotfiles && stow --target=.. --dir=common readline)
 
 # Install and customize vim
