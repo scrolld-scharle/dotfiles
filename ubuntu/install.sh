@@ -63,16 +63,16 @@ sudo apt-get -y install \
     policykit-1 \
     thunar \
     thunar-volman
-rm -f $HOME/.config/xfce4
+rm -f $HOME/.config/xfce4 || /bin/true
 (cd $HOME/dotfiles && stow --target=.. --dir=ubuntu xfce4)
 
 # Blacklist and remove the floppy kernel module, so that xfce
 # desktop does not display an unusable floppy drive icon
-echo "blacklist floppy" >/etc/modprobe.d/blacklist-floppy.conf
-rmmod floppy
-update-initramfs -u
-rm -rf /media/floppy /media/floppy0
-sed -i "s,/dev/fd0.*,," /etc/fstab
+echo "blacklist floppy" | sudo tee /etc/modprobe.d/blacklist-floppy.conf
+sudo rmmod floppy || /bin/true
+sudo update-initramfs -u
+sudo rm -rf /media/floppy /media/floppy0 || /bin/true
+sudo sed -i "s,/dev/fd0.*,," /etc/fstab
 
 #
 # Install and customize graphical login greeter
@@ -80,9 +80,9 @@ sed -i "s,/dev/fd0.*,," /etc/fstab
 sudo apt-get -y install lightdm lightdm-gtk-greeter
 
 # Disable guest session
-sudo printf \
+printf \
     "[SeatDefaults]\nallow-guest=False\n" \
-    >/usr/share/lightdm/lightdm.conf.d/50-no-guest.conf
+    | sudo tee /usr/share/lightdm/lightdm.conf.d/50-no-guest.conf
 
 # Copy an existing background over the non-existent
 # (since a miminal install was performed) default location
@@ -102,6 +102,7 @@ sudo apt-get -y install \
 #
 # See feature request at answers.launchpad.net/terminator/+question/241771
 #
+sudo apt-get -y install patch
 (cd /usr/share && cat <<EOF | sudo patch -p3
 --- /usr/share/terminator/terminatorlib/terminal.py    2014-08-07 18:59:28.000000000 -0400
 +++ /usr/share/terminator/terminatorlib/terminal.rightclick_paste.py    2015-12-16 10:56:41.896384943 -0500
