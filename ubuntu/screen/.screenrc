@@ -52,16 +52,17 @@ backtick 101 3600 3600 hostname -I
 # Informational status line at bottom of window.
 # '%' is escape character, anything unescaped is literal.
 #
-#   %{+ Yk}         bright yellow on black
+#   %{= kY}         change to black background, bright yellow foreground
+#   %{+b}           add bold attribute to text
 #   %H              hostname
 #   %101`           execute backtick command with id 101
 #   %-w             all previous windows before current
-#   %{+b}%{- ky}    bold black on yellow
-#   %n%f %t         number, flag, title of current windows (e.g. "2 bash")
-#   %{-b}%{+ Yk}    non-bold bright yellow on black
+#   %{+ Yk}         add bright yellow background, black foreground
+#   %n %t           number, title of current windows (e.g. "2 bash")
+#   %{-}            remove (pop) most recent appearance modification
 #   %+w             all next windows after current
 #   %=              right justify subsequent characters
 #   %D %M %d        Tue Dec 15
 #   %C%a            11:05am
 #
-hardstatus alwayslastline "%{+ Yk}%H - %101` |  %-w%{+b}%{- kY}%n %t%{-b}%{+ Yk}%+w %= %D %M %d  %C %a "
+hardstatus alwayslastline "%{= kY}%{+b}%H - %101` |  %-w%{+ Yk}%n %t%{-}%+w %= %D %M %d  %C %a "
