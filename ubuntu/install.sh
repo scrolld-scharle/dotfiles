@@ -17,6 +17,7 @@ sudo apt-get -y install stow
 # customization scripts should be installed here.
 rm -f $HOME/.bashrc
 rm -f $HOME/.bash_profile
+rm -f $HOME/.bash_logout
 rm -f $HOME/.profile
 (cd $HOME/dotfiles && stow --target=.. --dir=common bash)
 
