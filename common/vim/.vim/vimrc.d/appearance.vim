@@ -20,7 +20,6 @@ set ruler           " display cursor coordinates in status line
 set number          " show line number in left margin
 set showmode        " show command mode (eg. INSERT/VISUAL)
 set showcmd         " show extended information about current command in statusline
-set list lcs=tab:»-,trail:· " show unneeded leading and trailing whitespace
 set cursorline      " highlight the current line that the cursor is on
 set ttyfast         " smoother redrawing
 
