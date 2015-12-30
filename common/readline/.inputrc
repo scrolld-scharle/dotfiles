@@ -5,9 +5,6 @@
 # Include system-wide settings
 $include /etc/inputrc
 
-# Use vi for inline command editing
-set editing-mode vi
-
 # Show all completions on tab press
 set show-all-if-ambiguous on
 
