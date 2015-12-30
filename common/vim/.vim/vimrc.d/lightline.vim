@@ -65,7 +65,13 @@ function! CtrlPStatusFunc_Main(focus, byfname, regex, prev, item, next, marked)
 endfunction
 
 function! CtrlPStatusFunc_Prog(str)
-    return lightline#statusline(0
+    return lightline#statusline(0)
 endfunction
 
+" Function to integrate Tagbar with lightline
+let g:tagbar_status_func = 'TagbarStatusFunc'
+function! TagbarStatusFunc(current, source, fname, ...) abort
+    let g:lightline.fname = a:fname
+    return lightline#statusline(0)
+endfunction
 
