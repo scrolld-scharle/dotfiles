@@ -48,6 +48,7 @@ nnoremap <cr> :nohlsearch<cr><cr>
 
 " Do not jump between matching brakets
 set noshowmatch
+let loaded_matchparen=1
 
 " Automatically prune trailing whitespace
 nnoremap <leader>W :%s/\s\+$//<cr>:let @/=''<cr>
