@@ -1,0 +1,71 @@
+"
+" Vim behavior configuration
+"
+
+" Vim working areas. The '//' suffix uses full paths for filenames.
+set undodir=$HOME/.vim/.undo//
+set backupdir=$HOME/.vim/.backup//
+set directory=$HOME/.vim/.swap//
+set viminfo='20,\"1000,n$HOME/.vim/.viminfo
+
+" Keep 50 lines of command line history
+set history=50
+
+" Save/restore undo history per file
+set undofile
+
+" Allow buffers in background that have not been saved
+set hidden
+
+" Unrestricted backspace
+set backspace=indent,eol,start
+
+" Indent/dedent across tab
+set smarttab
+
+" Match many types of opening/closing characters and statements
+runtime macros/matchit.vim
+
+" Make Y behave like other capitals
+map Y y$
+
+" Better up/down on wrapped lines
+nnoremap j gj
+nnoremap k gk
+
+" Omit line numbers from mouse copy
+set mouse=a
+
+" Search behavior
+set smartcase       " ignore case of search term when it is all lower
+set incsearch       " show where pattern matches as it is typed
+set hlsearch        " highlight all search matches
+set scrolljump=5    " lines to scroll when cursor pages screen
+set scrolloff=5     " show +/- 5 lines of context around matches
+
+" clear higlighted matches by hitting return
+nnoremap <cr> :nohlsearch<cr><cr>
+
+" Do not jump between matching brakets
+set noshowmatch
+
+" Automatically prune trailing whitespace
+nnoremap <leader>W :%s/\s\+$//<cr>:let @/=''<cr>
+
+" From vimrc_example, jump to the last known cursor position when possible
+autocmd BufReadPost *
+\ if line("'\"") >= 1 && line("'\"") <= line("$") |
+\   exe "normal! g`\"" |
+\ endif
+
+" Jump to start of git commit message, rather than remembered position
+autocmd FileType gitcommit
+\ autocmd! BufEnter COMMIT_EDITMSG call setpos('.', [0, 1, 1, 0])
+
+" There is a problem exec'ing ctags from vim under bash on Windows. Setting
+" the shell to cmd.exe will use the same workaround that is needed for it --
+" use of a temporary bash script.
+if has('win32') || has('win64')
+    set shell=cmd.exe
+endif
+
