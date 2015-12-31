@@ -20,6 +20,7 @@ rm -f $HOME/.bash_profile
 rm -f $HOME/.bash_logout
 rm -f $HOME/.profile
 (cd $HOME/dotfiles && stow --target=.. --dir=common bash)
+[[ -f $HOME/.bash_history ]] && mv $HOME/.bash_history $HOME/.bash/history
 
 # Customize readline behavior
 rm -f $HOME/.inputrc
@@ -31,10 +32,12 @@ sudo apt-get -y install \
     ctags \
     vim
 (cd $HOME/dotfiles && stow --target=.. --dir=common vim)
+[[ -f $HOME/.viminfo ]] && mv $HOME/.viminfo $HOME/.vim/
 
 # Install and customize screen
 sudo apt-get -y install screen
 (cd $HOME/dotfiles && stow --target=.. --dir=ubuntu screen)
+
 #
 # Install and customize the graphical desktop: xfce
 #
@@ -130,7 +133,7 @@ EOF
 )
 
 # Fix ssh resource permisions
-[[ -d ~/.ssh ]] && chmod 700 ~/.ssh
-[[ -f ~/.ssh/id_rsa ]] && chmod 600 ~/.ssh/id_rsa
-[[ -f ~/.ssh/id_rsa.pub ]] && chmod 644 ~/.ssh/id_rsa.pub
+[[ -d $HOME/.ssh ]] && chmod 700 ~/.ssh
+[[ -f $HOME/.ssh/id_rsa ]] && chmod 600 ~/.ssh/id_rsa
+[[ -f $HOME/.ssh/id_rsa.pub ]] && chmod 644 ~/.ssh/id_rsa.pub
 
