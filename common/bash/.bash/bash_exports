@@ -1,0 +1,7 @@
+#
+# Bash exported environment variables
+#
+
+[[ -d ~/.bash/exports && -f ~/.bash/exports/bash_exports ]] \
+    && . ~/.bash/exports/bash_exports
+

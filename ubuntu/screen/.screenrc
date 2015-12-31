@@ -1,0 +1,68 @@
+# Disable copyright information
+startup_message off
+
+# Default encoding
+encoding UTF-8
+
+# Shorten the time that a message is displayed
+msgwait 0.5
+
+# Increase scrollback size
+defscrollback 25000
+
+# Auto detach on SIGHUP, allows recovery of session after ssh termination
+autodetach on
+
+# Ignore case when searching
+ignorecase on
+
+# Disable C-a s, which freezes the screen
+bind s
+
+# Use bright colors for bold
+attrcolor b ".I"
+
+# Tell screen how to set colors, AB=background, AF=foreground
+termcapinfo xterm 'Co#256:AB=\E[48;5;%dm:AF=\E[38;5;%dm'
+
+# Erase background with the current bg color (bce = "back color erase")
+defbce "on"
+
+# No visual bell
+vbell off
+
+# Clear screen after vim and other fullscreen applications exit
+altscreen on
+
+# Navigate regions with Ctrl-arrow
+bindkey "^[[1;5D" focus left
+bindkey "^[[1;5C" focus right
+bindkey "^[[1;5A" focus up
+bindkey "^[[1;5B" focus down
+
+#
+# Command to enhance the status line by displaying IP address
+#   101     numerical identifier for this backtick command
+#   3600    lifespan, in seconds, for which this command is valid
+#   3600    autorefresh interval, in seconds, for the command
+#
+backtick 101 3600 3600 hostname -I
+
+#
+# Informational status line at bottom of window.
+# '%' is escape character, anything unescaped is literal.
+#
+#   %{= kY}         change to black background, bright yellow foreground
+#   %{+b}           add bold attribute to text
+#   %H              hostname
+#   %101`           execute backtick command with id 101
+#   %-w             all previous windows before current
+#   %{+ Yk}         add bright yellow background, black foreground
+#   %n %t           number, title of current windows (e.g. "2 bash")
+#   %{-}            remove (pop) most recent appearance modification
+#   %+w             all next windows after current
+#   %=              right justify subsequent characters
+#   %D %M %d        Tue Dec 15
+#   %C%a            11:05am
+#
+hardstatus alwayslastline "%{= kY}%{+b}%H - %101` |  %-w%{+ Yk}%n %t%{-}%+w %= %D %M %d  %C %a "
