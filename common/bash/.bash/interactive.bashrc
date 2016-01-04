@@ -3,7 +3,7 @@
 #
 
 # Prevent freezing the terminal with Ctrl-s
-stty -ixon || /bin/true
+stty -ixon 2>/dev/null || /bin/true
 
 [[ -f ~/.bash/bash_options ]] && . ~/.bash/bash_options
 
