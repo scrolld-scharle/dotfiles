@@ -46,7 +46,7 @@ set scrolloff=5     " show +/- 5 lines of context around matches
 " clear higlighted matches by hitting return
 nnoremap <cr> :nohlsearch<cr><cr>
 
-" Do not jump between matching brakets
+" Do not jump between matching brackets
 set noshowmatch
 let loaded_matchparen=1
 
