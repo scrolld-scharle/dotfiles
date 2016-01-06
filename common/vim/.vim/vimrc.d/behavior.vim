@@ -23,8 +23,8 @@ set backspace=indent,eol,start
 " Indent/dedent across tab
 set smarttab
 
-" Remap leader to spacebar
-let mapleader=" "
+" No sounds
+set visualbell
 
 " Match many types of opening/closing characters and statements
 runtime macros/matchit.vim

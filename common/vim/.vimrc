@@ -17,6 +17,10 @@ if has('win32') || has('win64')
     let &runtimepath = '$HOME/.vim' . ',' . &runtimepath
 endif
 
+" Remap leader to spacebar
+nnoremap <space> <nop>
+let mapleader= "\<space>"
+
 "
 " Pathogen is a simple runtimepath manager, which provides a lightweight method
 " for sandboxing plugins under the .vim/bundle/ subdirectory.
