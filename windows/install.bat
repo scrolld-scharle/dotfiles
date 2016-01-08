@@ -47,7 +47,8 @@ mklink %USERPROFILE%\.vimrc dotfiles\common\vim\.vimrc
 mklink /D %USERPROFILE%\.vim dotfiles\common\vim\.vim
 
 :: ssh
-mklink %USERPROFILE%\.ssh\config dotfiles\common\ssh\.ssh\.config
+del /f %USERPROFILE%\.ssh\config
+mklink %USERPROFILE%\.ssh\config ..\dotfiles\common\ssh\.ssh\config
 
 :: The vim included with git-bash is hobbled
 SET GITVIMDIR=C:\Program Files\Git\usr\bin
