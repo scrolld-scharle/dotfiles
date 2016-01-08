@@ -46,6 +46,9 @@ rmdir %USERPROFILE%\vimfiles /s /q
 mklink %USERPROFILE%\.vimrc dotfiles\common\vim\.vimrc
 mklink /D %USERPROFILE%\.vim dotfiles\common\vim\.vim
 
+:: ssh
+mklink %USERPROFILE%\.ssh\config dotfiles\common\ssh\.ssh\.config
+
 :: The vim included with git-bash is hobbled
 SET GITVIMDIR=C:\Program Files\Git\usr\bin
 IF EXIST "%GITVIMDIR%\vim.exe" move "%GITVIMDIR%\vim.exe" "%GITVIMDIR%\vim.exe._moved_to_allow_windows_git_"

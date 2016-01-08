@@ -34,6 +34,12 @@ sudo apt-get -y install \
 (cd $HOME/dotfiles && stow --target=.. --dir=common vim)
 [[ -f $HOME/.viminfo ]] && mv $HOME/.viminfo $HOME/.vim/
 
+# Fix ssh resource permisions and stow custom ssh config
+[[ -d $HOME/.ssh ]] && chmod 700 ~/.ssh
+[[ -f $HOME/.ssh/id_rsa ]] && chmod 600 ~/.ssh/id_rsa
+[[ -f $HOME/.ssh/id_rsa.pub ]] && chmod 644 ~/.ssh/id_rsa.pub
+(cd $HOME/dotfiles && stow --target=.. --dir=common ssh)
+
 # Install and customize screen
 sudo apt-get -y install screen
 (cd $HOME/dotfiles && stow --target=.. --dir=ubuntu screen)
@@ -131,9 +137,4 @@ sudo apt-get -y install patch
          return(False)
 EOF
 )
-
-# Fix ssh resource permisions
-[[ -d $HOME/.ssh ]] && chmod 700 ~/.ssh
-[[ -f $HOME/.ssh/id_rsa ]] && chmod 600 ~/.ssh/id_rsa
-[[ -f $HOME/.ssh/id_rsa.pub ]] && chmod 644 ~/.ssh/id_rsa.pub
 
