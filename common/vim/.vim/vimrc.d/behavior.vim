@@ -41,6 +41,7 @@ set mouse=a
 
 " Search behavior
 set smartcase       " ignore case of search term when it is all lower
+set ignorecase      " needed for smartcase to work
 set incsearch       " show where pattern matches as it is typed
 set hlsearch        " highlight all search matches
 set scrolljump=5    " lines to scroll when cursor pages screen
