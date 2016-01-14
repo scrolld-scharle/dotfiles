@@ -36,8 +36,12 @@ map Y y$
 nnoremap j gj
 nnoremap k gk
 
-" Omit line numbers from mouse copy
-set mouse=a
+" Omit line numbers from mouse copy on Windows
+" If this option is set for Linux, copy to the system clipboard
+" does not work for some reason.
+if has('win32') || has('win64')
+    set mouse+=a
+endif
 
 " Search behavior
 set smartcase       " ignore case of search term when it is all lower
@@ -68,7 +72,7 @@ autocmd FileType gitcommit
 \ autocmd! BufEnter COMMIT_EDITMSG call setpos('.', [0, 1, 1, 0])
 
 " There is a problem exec'ing ctags from vim under bash on Windows. Setting
-" the shell to cmd.exe will use the same workaround that is needed for it --
+" the shell to cmd.exe will use the same workaround that is needed for cmd.exe -
 " use of a temporary bash script.
 if has('win32') || has('win64')
     set shell=cmd.exe
