@@ -36,6 +36,9 @@ map Y y$
 nnoremap j gj
 nnoremap k gk
 
+" Cycle buffers using <leader> Tab
+nnoremap <leader><Tab> :bnext<CR>
+
 " Omit line numbers from mouse copy on Windows
 " If this option is set for Linux, copy to the system clipboard
 " does not work for some reason.
