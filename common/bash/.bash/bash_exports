@@ -2,6 +2,11 @@
 # Bash exported environment variables
 #
 
+# The number of consecutive Ctrl-D's needed to exit a shell
+# This mitigates accidental closure of a shell under GNU Screen
+export IGNOREEOF=1
+
+# Source the machine-specific bash_exports
 [[ -d ~/.bash/exports && -f ~/.bash/exports/bash_exports ]] \
     && . ~/.bash/exports/bash_exports
 
