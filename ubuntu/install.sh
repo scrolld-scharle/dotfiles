@@ -67,11 +67,12 @@ sudo apt-get -y install \
     xfdesktop4 \
     xfwm4
 
-# Xfce add-ons: PDF viewer, notepad clone, menu editor,
-# utility to allow non-root users to shutdown/restart,
-# and a graphical file explorer.
+# Xfce add-ons: PDF viewer, removable-media automounter, notepad clone,
+# menu editor, utility to allow non-root users to shutdown/restart, and a
+# graphical file explorer.
 sudo apt-get -y install \
     evince \
+    gvfs \
     leafpad \
     menulibre \
     policykit-1 \
@@ -111,7 +112,7 @@ sudo apt-get -y install \
 (cd $HOME/dotfiles && stow --target=.. --dir=ubuntu terminator)
 
 #
-# Python patch to achieve RightClick paste. Use Ctrl-RightClick
+# Terminator patch to achieve RightClick paste. Use Ctrl-RightClick
 # to bring up context menu.
 #
 # See feature request at answers.launchpad.net/terminator/+question/241771
