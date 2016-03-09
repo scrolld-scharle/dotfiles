@@ -20,10 +20,11 @@ set textwidth=149   " linebreak after 149 characters
 "   »  Ctrl-V U00BB
 "   «  Ctrl-V U00AB
 "   ·  Ctrl-V U00B7
-"   ↳  Ctrl-V U21B3
+"   ∟  Ctrl-V U221F
+"
 "
 set list lcs=tab:▸-,precedes:»,extends:«,trail:·
-let &showbreak='↳ '
+let &showbreak='∟ '
 
 " Detect SConscript file as python
 autocmd BufRead, BufNewFile SConscript set filetype=python
