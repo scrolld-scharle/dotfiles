@@ -3,7 +3,7 @@
 "
 
 "
-" Disable the following plugins until they are needed and/or can be 
+" Disable the following plugins until they are needed and/or can be
 " better tweaked.
 "
 let g:pathogen_disabled = []

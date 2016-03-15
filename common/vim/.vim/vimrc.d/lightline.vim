@@ -10,20 +10,29 @@ let g:lightline =
 \{
 \   'active':
 \   {
-\      'left': [['mode', 'paste'], ['filename'], ['ctrlpmark']],
+\      'left': [['mode', 'paste'], ['fugitive', 'filename'], ['ctrlpmark']],
 \      'right': [[ 'lineinfo'], ['percent'], ['fileformat', 'fileencoding', 'filetype']]
 \   },
 \   'component_function':
 \   {
-\       'mode': 'LightLineMode',
-\       'filename': 'LightLineFilename',
-\       'ctrlpmark': 'CtrlPMark'
+\       'fugitive'  : 'LightLineFugitive',
+\       'mode'      : 'LightLineMode',
+\       'filename'  : 'LightLineFilename',
+\       'ctrlpmark' : 'CtrlPMark'
 \   }
 \}
 
-" Custom lightline filename function to display full filepath
-function! LightLineFilename()
-    return expand('%:t') == 'ControlP' ? g:lightline.ctrlp_item : expand('%')
+" Custom lightline entry for fugitive plugin
+function! LightLineFugitive()
+    try
+        if expand('%:t') !~? 'Tabgar\|NERD' && &ft !~? 'vimfiler' && exists('*fugitive#head')
+            let mark = ''
+            let _ = fugitive#head()
+            return strlen(_) ? mark._ : ''
+        endif
+    catch
+    endtry
+    return ''
 endfunction
 
 " Custom lightline mode function to integrate with plugins
@@ -31,8 +40,20 @@ function! LightLineMode()
     let filename = expand('%:t')
     return
 \       filename == '__Tagbar__' ? 'Tagbar' :
-\       filename == 'ControlP' ? 'CtrlP' :
-\       lightline#mode()
+\       filename == 'ControlP'   ? 'CtrlP' :
+\       filename =~ 'NERD_tree' ? 'NERDTree' :
+\       winwidth(0) > 60 ? lightline#mode() : ''
+endfunction
+
+" Custom lightline filename function to display full filepath
+function! LightLineFilename()
+    let filename = expand('%:t')
+    return
+\       filename == 'ControlP'   ? g:lightline.ctrlp_item :
+\       filename == '__Tagbar__' ? g:lightline.fname :
+\       filename =~ 'NERD_treee' ? '' :
+\       filename == '' ? '[No Name]' :
+\       expand('%')
 endfunction
 
 " Modify the default CtrlP status lines to integrate with lightline
@@ -58,9 +79,9 @@ endfunction
 
 function! CtrlPStatusFunc_Main(focus, byfname, regex, prev, item, next, marked)
     let g:lightline.ctrlp_regex = a:regex
-    let g:lightline.ctrlp_prev = a:prev
-    let g:lightline.ctrlp_item = a:item
-    let g:lightline.ctrlp_next = a:next
+    let g:lightline.ctrlp_prev  = a:prev
+    let g:lightline.ctrlp_item  = a:item
+    let g:lightline.ctrlp_next  = a:next
     return lightline#statusline(0)
 endfunction
 

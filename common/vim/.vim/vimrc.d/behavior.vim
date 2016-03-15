@@ -23,6 +23,9 @@ set backspace=indent,eol,start
 " Indent/dedent across tab
 set smarttab
 
+" No sounds
+set visualbell
+
 " Match many types of opening/closing characters and statements
 runtime macros/matchit.vim
 
@@ -33,11 +36,19 @@ map Y y$
 nnoremap j gj
 nnoremap k gk
 
-" Omit line numbers from mouse copy
-set mouse=a
+" Cycle buffers using <leader> Tab
+nnoremap <leader><Tab> :bnext<CR>
+
+" Omit line numbers from mouse copy on Windows
+" If this option is set for Linux, copy to the system clipboard
+" does not work for some reason.
+if has('win32') || has('win64')
+    set mouse+=a
+endif
 
 " Search behavior
 set smartcase       " ignore case of search term when it is all lower
+set ignorecase      " needed for smartcase to work
 set incsearch       " show where pattern matches as it is typed
 set hlsearch        " highlight all search matches
 set scrolljump=5    " lines to scroll when cursor pages screen
@@ -46,7 +57,7 @@ set scrolloff=5     " show +/- 5 lines of context around matches
 " clear higlighted matches by hitting return
 nnoremap <cr> :nohlsearch<cr><cr>
 
-" Do not jump between matching brakets
+" Do not jump between matching brackets
 set noshowmatch
 let loaded_matchparen=1
 
@@ -64,7 +75,7 @@ autocmd FileType gitcommit
 \ autocmd! BufEnter COMMIT_EDITMSG call setpos('.', [0, 1, 1, 0])
 
 " There is a problem exec'ing ctags from vim under bash on Windows. Setting
-" the shell to cmd.exe will use the same workaround that is needed for it --
+" the shell to cmd.exe will use the same workaround that is needed for cmd.exe -
 " use of a temporary bash script.
 if has('win32') || has('win64')
     set shell=cmd.exe
