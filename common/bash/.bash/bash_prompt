@@ -1,5 +1,6 @@
 #
 # Bash color configuration
+# TODO: change this filename to bash_color
 #
 
 #
@@ -9,7 +10,9 @@
 # The terminal needs to be set explicitly in order for 256 color capability to be available.
 # The risk is that 256 color is incorrectly set on a terminal that lacks support for it.
 #
-if [[ "$COLORTERM" = "gnome-terminal" ]]; then
+if [[ "$COLORTERM" == "gnome-terminal" ]]; then
+    export TERM="xterm-256color"
+elif [[ "$TERM_PROGRAM" == "iTerm"* ]]; then
     export TERM="xterm-256color"
 fi
 
