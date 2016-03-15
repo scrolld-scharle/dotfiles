@@ -10,7 +10,7 @@
 set -eux
 
 # Install stow, customize git
-sudo apt-get -y install stow
+Sudo apt-get -y install stow
 (cd $HOME/dotfiles && stow --target=.. --dir=common git)
 
 # Customize bash, anything referred to by user bash
@@ -33,6 +33,12 @@ sudo apt-get -y install \
     vim
 (cd $HOME/dotfiles && stow --target=.. --dir=common vim)
 [[ -f $HOME/.viminfo ]] && mv $HOME/.viminfo $HOME/.vim/
+
+# Fix ssh resource permisions and stow custom ssh config
+[[ -d $HOME/.ssh ]] && chmod 700 ~/.ssh
+[[ -f $HOME/.ssh/id_rsa ]] && chmod 600 ~/.ssh/id_rsa
+[[ -f $HOME/.ssh/id_rsa.pub ]] && chmod 644 ~/.ssh/id_rsa.pub
+(cd $HOME/dotfiles && stow --target=.. --dir=common ssh)
 
 # Install and customize screen
 sudo apt-get -y install screen
@@ -61,11 +67,12 @@ sudo apt-get -y install \
     xfdesktop4 \
     xfwm4
 
-# Xfce add-ons: PDF viewer, notepad clone, menu editor,
-# utility to allow non-root users to shutdown/restart,
-# and a graphical file explorer.
+# Xfce add-ons: PDF viewer, removable-media automounter, notepad clone,
+# menu editor, utility to allow non-root users to shutdown/restart, and a
+# graphical file explorer.
 sudo apt-get -y install \
     evince \
+    gvfs \
     leafpad \
     menulibre \
     policykit-1 \
@@ -105,7 +112,7 @@ sudo apt-get -y install \
 (cd $HOME/dotfiles && stow --target=.. --dir=ubuntu terminator)
 
 #
-# Python patch to achieve RightClick paste. Use Ctrl-RightClick
+# Terminator patch to achieve RightClick paste. Use Ctrl-RightClick
 # to bring up context menu.
 #
 # See feature request at answers.launchpad.net/terminator/+question/241771
@@ -131,9 +138,4 @@ sudo apt-get -y install patch
          return(False)
 EOF
 )
-
-# Fix ssh resource permisions
-[[ -d $HOME/.ssh ]] && chmod 700 ~/.ssh
-[[ -f $HOME/.ssh/id_rsa ]] && chmod 600 ~/.ssh/id_rsa
-[[ -f $HOME/.ssh/id_rsa.pub ]] && chmod 644 ~/.ssh/id_rsa.pub
 

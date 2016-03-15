@@ -1,5 +1,6 @@
 [global_config]
   window_state = fullscreen
+  focus = mouse
 [keybindings]
 [profiles]
   [[default]]
