@@ -2,3 +2,5 @@
 - update vim with snippet plugin
 - move bash_prompt to bash_color
 - adapt automount configuration from packer scripts to install.sh for ubuntu and osx
+- integrate bash utilities: erichs/compusure and basecamp/sub
+- bash alias for "plutil -convert xml1 -o - -- <filename>"
