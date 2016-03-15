@@ -5,6 +5,7 @@ TODO
 - integrate bash utilities: erichs/compusure and basecamp/sub
 - bash alias for "plutil -convert xml1 -o - -- <filename>"
 - .wgetrc, .curlrc
+- set LOCALE for ls numerical sort (instead of ASCII)
 
 DONE
 - move bash_prompt to bash_color
