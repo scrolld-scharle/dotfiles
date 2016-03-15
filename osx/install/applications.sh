@@ -1,0 +1,80 @@
+#!/bin/bash
+
+#
+# Use homebrew to install additional applications
+#
+
+set -eu
+
+echo "Installing useful commandline utilities"
+brew install \
+    cscope \
+    ctags \
+    binutils \
+    diffutils \
+    findutils \
+    gnu-indent \
+    gnu-sed \
+    gnu-tar \
+    gnu-which \
+    grep \
+    gzip \
+    rsync \
+    screen \
+    tree \
+    wget
+
+echo "Installing favorite GUI apps"
+brew install \
+    Caskroom/cask/evernote \
+    Caskroom/cask/flux \
+    Caskroom/cask/iterm2 \
+    Caskroom/cask/google-chrome \
+    Caskroom/cask/private-internet-access \
+    Caskroom/cask/thunderbird \
+    Caskroom/cask/vlc
+
+# Check for software updates daily, not just once per week
+sudo defaults write com.apple.SoftwareUpdate ScheduleFrequency -int 1
+
+# Restore iterm2 settings
+rm -f ~/Library/Preferences/com.googlecode.iterm2.plist
+(cd $HOME/dotfiles && stow --target=.. --dir=osx iTerm2)
+
+# Prevent Photos from opening automatically when devices are plugged in
+sudo defaults -currentHost write com.apple.ImageCapture disableHotPlug -bool true
+
+# Disable the all too sensitive backswipe on trackpads
+defaults write com.google.Chrome AppleEnableSwipeNavigateWithScrolls -bool false
+defaults write com.google.Chrome.canary AppleEnableSwipeNavigateWithScrolls -bool false
+
+# Use the system-native print preview dialog
+defaults write com.google.Chrome DisablePrintPreview -bool true
+defaults write com.google.Chrome.canary DisablePrintPreview -bool true
+
+# Expand the print dialog by default
+defaults write com.google.Chrome PMPrintingExpandedStateForPrint2 -bool true
+defaults write com.google.Chrome.canary PMPrintingExpandedStateForPrint2 -bool true
+
+# Open chrome to the extension and app installation pages
+lastpass="https://chrome.google.com/webstore/detail/lastpass-free-password-ma/hdokiejnpimakedhajhdlcegeplioahd?hl=en-US"
+ublockorigin="https://chrome.google.com/webstore/detail/ublock-origin/cjpalhdlnbpafiamejdnhcphjbkeiagm?hl=en-US"
+evernote="https://chrome.google.com/webstore/detail/evernote-web/lbfehkoinhhcknnbdgnnmjhiladcgbol?hl=en-US"
+camelizer="https://chrome.google.com/webstore/detail/the-camelizer/ghnomdcacenbmilgjigehppbamfndblo?hl=en-US"
+snapapp="https://itunes.apple.com/us/app/snap/id418073146?mt=12#"
+open ~/Applications/Google\ Chrome.app --args $lastpass $ublockorigin $evernote $camelizer $snapapp
+
+# Setup the dock
+read -p "Hit RETURN when finished installing apps via Chrome and the App Store..."
+defaults write com.apple.dock persistent-apps -array
+
+dockutil --add '/Applications/Launchpad.app' --position 2
+dockutil --add '~/Applications/iTerm.app' --position 3
+dockutil --add '~/Applications/Google Chrome.app' --position 4
+dockutil --add '~/Applications/Thunderbird.app' --position 5
+dockutil --add '~/Applications/Evernote.app' --position 6
+dockutil --add '/Applications/System Preferences.app' --position 7
+dockutil --add '~/Documents/' --view fan
+
+brew cleanup
+
