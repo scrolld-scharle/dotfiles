@@ -28,8 +28,9 @@ echo "Installing favorite GUI apps"
 brew install \
     Caskroom/cask/evernote \
     Caskroom/cask/flux \
-    Caskroom/cask/iterm2 \
     Caskroom/cask/google-chrome \
+    Caskroom/cask/iterm2 \
+    Caskroom/cask/karabiner \
     Caskroom/cask/private-internet-access \
     Caskroom/cask/thunderbird \
     Caskroom/cask/vlc

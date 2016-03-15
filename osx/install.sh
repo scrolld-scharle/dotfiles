@@ -55,10 +55,12 @@ echo "Installing user configuration for commandline utilities"
 (cd $HOME/dotfiles && stow --target=.. --dir=common git)
 
 # Customize bash
-rm -f $HOME/.bashrc
-rm -f $HOME/.bash_profile
-rm -f $HOME/.bash_logout
-rm -f $HOME/.profile
+rm -rf \
+    $HOME/.bashrc \
+    $HOME/.bash_profile \
+    $HOME/.bash_logout \
+    $HOME/.profile \
+    $HOME/.bash_sessions
 (cd $HOME/dotfiles && stow --target=.. --dir=common bash)
 (cd $HOME/dotfiles && stow --target=.. --dir=osx bash)
 [[ -f $HOME/.bash_history ]] && mv $HOME/.bash_history $HOME/.bash/history

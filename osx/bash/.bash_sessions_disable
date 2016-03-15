@@ -1,4 +1,5 @@
 #
 # The presence of this file will prevent El Capitan from preserving
-# bash session information that is used in Resume restoration
+# bash session information that is used in Resume restoration.
+# See /etc/bashrc_Apple_Terminal
 #
