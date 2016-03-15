@@ -6,7 +6,7 @@
 
 set -eu
 
-echo "Installing useful commandline utilities"
+echo "Installing updated commandline utilities"
 brew install \
     cscope \
     ctags \
@@ -57,7 +57,7 @@ defaults write com.google.Chrome.canary DisablePrintPreview -bool true
 defaults write com.google.Chrome PMPrintingExpandedStateForPrint2 -bool true
 defaults write com.google.Chrome.canary PMPrintingExpandedStateForPrint2 -bool true
 
-# Open chrome to the extension and app installation pages
+# Open chrome to the favorite extension and app installation pages
 lastpass="https://chrome.google.com/webstore/detail/lastpass-free-password-ma/hdokiejnpimakedhajhdlcegeplioahd?hl=en-US"
 ublockorigin="https://chrome.google.com/webstore/detail/ublock-origin/cjpalhdlnbpafiamejdnhcphjbkeiagm?hl=en-US"
 evernote="https://chrome.google.com/webstore/detail/evernote-web/lbfehkoinhhcknnbdgnnmjhiladcgbol?hl=en-US"
@@ -67,8 +67,8 @@ open ~/Applications/Google\ Chrome.app --args $lastpass $ublockorigin $evernote 
 
 # Setup the dock
 read -p "Hit RETURN when finished installing apps via Chrome and the App Store..."
-defaults write com.apple.dock persistent-apps -array
 
+defaults write com.apple.dock persistent-apps -array
 dockutil --add '/Applications/Launchpad.app' --position 2
 dockutil --add '~/Applications/iTerm.app' --position 3
 dockutil --add '~/Applications/Google Chrome.app' --position 4

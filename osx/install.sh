@@ -7,17 +7,18 @@
 # Apply security and privacy settings using OSX commandline utilities.
 #
 # The security, privacy, and convenience enhancing settings adapted from:
-#  https://github.com/drduh/OS-X-Security-and-Privacy-Guide and
-#  https://github.com/herrbischoff/awesome-osx-command-line and
+#  https://github.com/drduh/OS-X-Security-and-Privacy-Guide
+#  https://github.com/herrbischoff/awesome-osx-command-line
 #  https://github.com/donnemartin/dev-setup/blob/master/osx.sh
 #  https://github.com/mathiasbynens/dotfiles/blob/master/.osx
 #
 
 set -eu
 
+echo "Installing applications, security enhancements, and UI customizations"
+
 # Keep-alive: update existing `sudo` time stamp until finished
-echo "Installing addtional applications, security enhancements, and UI customizations"
-while true; do sudo -n true; sleep 600; kill -0 "$$" || exit; done 2>/dev/null &
+while true; do sudo -n true; sleep 600s; kill -0 "$$" || exit; done 2>/dev/null &
 
 # Set the timezone; see `sudo systemsetup -listtimezones` for other values
 sudo systemsetup -settimezone "America/New_York" > /dev/null
@@ -30,7 +31,7 @@ sudo scutil --set LocalHostName ${HOSTNAME}
 sudo defaults write /Library/Preferences/SystemConfiguration/com.apple.smb.server NetBIOSName -string ${HOSTNAME}
 
 echo "Updating installed software"
-#SCB sudo softwareupdate -iva
+sudo softwareupdate -iva
 
 echo "Installing xcode commandline tools"
 [[ -z $(xcode-select -p) ]] && xcode-select --install
@@ -40,8 +41,7 @@ echo "Installing the homebrew kickass package manager for OSX"
     /usr/bin/ruby -e \
     "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
 
-# Install utilities needed for bootstrapping
-echo "Installing needed utilities"
+echo "Installing needed utilities for bootstrap"
 brew install bash coreutils dockutil stow
 
 # Use the updated bash

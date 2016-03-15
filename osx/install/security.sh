@@ -26,7 +26,7 @@ sudo defaults write /Library/Preferences/com.apple.alf stealthenabled -bool true
 sudo defaults write /Library/Preferences/com.apple.driver.AppleIRController DeviceEnabled -int 0
 
 # Prevent signed software from silently allowing incoming connections
-echo "Enabling other minor security protections"
+echo "Enabling other security protections"
 sudo defaults write /Library/Preferences/com.apple.alf allowsignedenabled -bool false
 
 # Prevent launching of captive portal assistant (use web-browser)
