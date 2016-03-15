@@ -1,0 +1,3 @@
+- kill-backward-word on OSX (iTerm control characters)
+- update vim with snippet plugin
+- move bash_prompt to bash_color
