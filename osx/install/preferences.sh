@@ -15,8 +15,8 @@ echo "Setting Finder preferences for grownups"
 defaults write com.apple.finder NewWindowTarget -string "PfLo"
 defaults write com.apple.finder NewWindowTargetPath -string "file://${HOME}"
 
-# Sidebar size medium
-defaults write NSGlobalDomain NSTableViewDefaultSizeMode -int 2
+# Sidebar size small
+defaults write NSGlobalDomain NSTableViewDefaultSizeMode -int 1
 
 # Show extensions, hidden files, Library, and Volumes folder
 defaults write NSGlobalDomain AppleShowAllExtensions -bool true
@@ -151,6 +151,9 @@ defaults write NSGlobalDomain NSNavPanelExpandedStateForSaveMode2 -bool true
 
 # Remove duplicates in the “Open With” menu (also see `lscleanup` alias)
 /System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -kill -r -domain local -domain system -domain user
+
+# Show percentage next to battery on menu bar
+defaults write com.apple.menuextra.battery ShowPercent -string "YES"
 
 # Always show scrollbars
 defaults write NSGlobalDomain AppleShowScrollBars -string "Always"

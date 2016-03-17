@@ -45,6 +45,14 @@ rm -f ~/Library/Preferences/com.googlecode.iterm2.plist
 # Prevent Photos from opening automatically when devices are plugged in
 sudo defaults -currentHost write com.apple.ImageCapture disableHotPlug -bool true
 
+# Disable radio stations in iTunes
+defaults write com.apple.iTunes disableRadio -bool true
+
+# Plain text mode by default in TextEdit
+defaults write com.apple.TextEdit RichText -int 0
+defaults write com.apple.TextEdit PlainTextEncoding -int 4
+defaults write com.apple.TextEdit PlainTextEncodingForWrite -int 4
+
 # Disable the all too sensitive backswipe on trackpads
 defaults write com.google.Chrome AppleEnableSwipeNavigateWithScrolls -bool false
 defaults write com.google.Chrome.canary AppleEnableSwipeNavigateWithScrolls -bool false
