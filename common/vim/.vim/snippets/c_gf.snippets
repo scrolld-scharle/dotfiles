@@ -1,0 +1,49 @@
+# zR to open all folds
+
+snippet func "A public function declaration"
+	RZSTATUS
+	RZ_API
+		${1:`Filename('$1_Function', 'Function')`}
+		(
+			${2:IN}		${3:void*}			${4:Context},
+		)
+	{
+		RZSTATUS			rzStatus			= ${5:RZSTATUS_SUCCESS};
+
+		${0}
+
+		return rzStatus;
+	}
+
+snippet funcp "A private function declaration"
+	static
+	RZSTATUS
+		${1:Function}
+		(
+			${2:IN}		${3:void*}			${4:Context},
+		)
+	{
+		RZSTATUS			rzStatus			= ${5:RZSTATUS_SUCCESS};
+
+		${0}
+
+		return rzStatus;
+	}
+
+snippet arg "A function argument"
+	${1:INOUT}	${2:type}			${3:name},
+
+snippet rz "The RZSTATUS local variable"
+	RZSTATUS			rzStatus			= ${1:RZSTATUS_SUCCESS};
+
+snippet log "A log message"
+	RzLogEx(( ${1:RzLogLevel_Info}, ${2:RzLogCat_RzLib}, "${3:`Filename('$1_Function', 'Function')`} - ${4:called}\n" ));
+
+snippet logrz "A log message reporting the status"
+	RzLogEx(( ${1:RzLogLevel_Info}, ${2:RzLogCat_RzLib}, "${3:`Filename('$1_Function', 'Function')`} - status: %s\n", RzStatusString( rzStatus ) ));
+
+snippet ifok
+	if ( RZ_IS_OK( ${1:function}( ${2:arguments} ), rzStatus ))
+	{
+		${0}
+	}
