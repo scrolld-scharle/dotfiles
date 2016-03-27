@@ -19,6 +19,7 @@ brew install \
     gnu-which \
     grep \
     gzip \
+    nmap \
     rsync \
     screen \
     tree \
@@ -37,6 +38,10 @@ brew install \
 
 # Check for software updates daily, not just once per week
 sudo defaults write com.apple.SoftwareUpdate ScheduleFrequency -int 1
+
+# Restore Karibiner key remappings
+rm -f ~/Library/Preferences/org.pqrs.Karibiner.plist
+(cd $HOME/dotfiles && stow --target=.. --dir=osx Karibiner)
 
 # Restore iterm2 settings
 rm -f ~/Library/Preferences/com.googlecode.iterm2.plist
