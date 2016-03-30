@@ -193,10 +193,6 @@ sudo nvram SystemAudioVolume=" "
 # Increase sound quality for Bluetooth headphones/headsets
 defaults write com.apple.BluetoothAudioAgent "Apple Bitpool Min (editable)" -int 40
 
-# Restore keyboard shortcuts
-rm -f ~/Library/Preferences/com.apple.symbolichotkeys.plist
-(cd $HOME/dotfiles && stow --target=.. --dir=osx KeyboardShortcuts)
-
 # Disable creation of .DS_Store folder on network shares and USB drives
 defaults write com.apple.desktopservices DSDontWriteNetworkStores -bool true
 defaults write com.apple.desktopservices DSDontWriteUSBStores -bool true

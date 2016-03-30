@@ -83,6 +83,11 @@ open ~/Applications/Google\ Chrome.app --args $lastpass $ublockorigin $evernote 
 rm -f ~/Library/Preferences/com.iktm.snap.plist
 (cd $HOME/dotfiles && stow --target=.. --dir=osx snap)
 
+# Restore keyboard shortcuts and start Karabiner and Snap at login
+rm -f ~/Library/Preferences/com.apple.symbolichotkeys.plist
+rm -f ~/Library/Preferences/com.apple.loginitems.plist
+(cd $HOME/dotfiles && stow --target=.. --dir=osx apple)
+
 # Setup the dock
 read -p "Hit RETURN when finished installing apps via Chrome and the App Store..."
 
