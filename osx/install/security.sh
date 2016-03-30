@@ -19,15 +19,16 @@ sudo pmset -a hibernatemode 25
 # Enable firewall, logging, and stealth mode
 echo "Enabling firewall"
 sudo defaults write /Library/Preferences/com.apple.alf globalstate -bool true
+sudo /usr/libexec/ApplicationFirewall/socketfilterfw --setglobalstate on
 sudo defaults write /Library/Preferences/com.apple.alf loggingenabled -bool true
-sudo defaults write /Library/Preferences/com.apple.alf stealthenabled -bool true
+/usr/libexec/ApplicationFirewall/socketfilterfw --setloggingmode on
+sudo defaults write /Library/Preferences/com.apple.alf allowsignedenabled -bool false
+sudo /usr/libexec/ApplicationFirewall/socketfilterfw --setallowsigned off
 
 # Disable IR remote receiver
 sudo defaults write /Library/Preferences/com.apple.driver.AppleIRController DeviceEnabled -int 0
 
-# Prevent signed software from silently allowing incoming connections
 echo "Enabling other security protections"
-sudo defaults write /Library/Preferences/com.apple.alf allowsignedenabled -bool false
 
 # Prevent launching of captive portal assistant (use web-browser)
 sudo defaults write /Library/Preferences/SystemConfiguration/com.apple.captive.control Active -bool false
@@ -45,6 +46,6 @@ sudo defaults write NSGlobalDomain NSDocumentSaveNewDocumentsToCloud -bool false
 sudo defaults write com.apple.CrashReporter DialogType -string "none"
 
 # Set screen lock as soon as the screensaver starts
-sudo defaults write com.apple.screensaver askForPassword -int 1
-sudo defaults write com.apple.screensaver askForPasswordDelay -int 0
+#sudo defaults write com.apple.screensaver askForPassword -int 1
+#sudo defaults write com.apple.screensaver askForPasswordDelay -int 0
 

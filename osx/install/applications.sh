@@ -13,6 +13,7 @@ brew install \
     binutils \
     diffutils \
     findutils \
+    git \
     gnu-indent \
     gnu-sed \
     gnu-tar \
@@ -78,6 +79,10 @@ camelizer="https://chrome.google.com/webstore/detail/the-camelizer/ghnomdcacenbm
 snapapp="https://itunes.apple.com/us/app/snap/id418073146?mt=12#"
 open ~/Applications/Google\ Chrome.app --args $lastpass $ublockorigin $evernote $camelizer $snapapp
 
+# Restore Snap app settings
+rm -f ~/Library/Preferences/com.iktm.snap.plist
+(cd $HOME/dotfiles && stow --target=.. --dir=osx snap)
+
 # Setup the dock
 read -p "Hit RETURN when finished installing apps via Chrome and the App Store..."
 
@@ -88,7 +93,7 @@ dockutil --add '~/Applications/Google Chrome.app' --position 4
 dockutil --add '~/Applications/Thunderbird.app' --position 5
 dockutil --add '~/Applications/Evernote.app' --position 6
 dockutil --add '/Applications/System Preferences.app' --position 7
-dockutil --add '~/Documents/' --view fan
+dockutil --add '~/Documents/' --replacing 'Documents' --view fan
 
 brew cleanup
 
