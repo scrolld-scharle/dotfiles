@@ -71,6 +71,7 @@ brew install vim --override-system-vi
 [[ -f $HOME/.viminfo ]] && mv $HOME/.viminfo $HOME/.vim/
 
 # .ssh/ssh_config
+[[ ! -e $HOME/.ssh ]] && mkdir $HOME/.ssh && chmod 700 $HOME/.ssh
 (cd $HOME/dotfiles && stow --target=.. --dir=common ssh)
 
 # Install and customize screen
