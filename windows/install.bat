@@ -73,7 +73,7 @@ SET GITVIMDIR=C:\Program Files\Git\usr\bin
 IF EXIST "%GITVIMDIR%\vim.exe" move "%GITVIMDIR%\vim.exe" "%GITVIMDIR%\vim.exe._moved_to_allow_windows_git_"
 
 :: install other useful applications
-choco install 7zip f.lux google-chrome-x64 gow notepadplusplus sumatrapdf sysinternals vlc --accept-license --confirm
+choco install 7zip f.lux google-chrome-x64 gow notepadplusplus rsync sumatrapdf sysinternals vlc --accept-license --confirm
 
 :: Remove Windows OneDrive
 set x86="%SYSTEMROOT%\System32\OneDriveSetup.exe"
