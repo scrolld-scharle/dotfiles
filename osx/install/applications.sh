@@ -33,8 +33,8 @@ brew install \
     Caskroom/cask/google-chrome \
     Caskroom/cask/iterm2 \
     Caskroom/cask/karabiner \
-    Caskroom/cask/private-internet-access \
     Caskroom/cask/thunderbird \
+    Caskroom/cask/tunnelblick \
     Caskroom/cask/vlc
 
 # Check for software updates daily, not just once per week
@@ -72,12 +72,13 @@ defaults write com.google.Chrome PMPrintingExpandedStateForPrint2 -bool true
 defaults write com.google.Chrome.canary PMPrintingExpandedStateForPrint2 -bool true
 
 # Open chrome to the favorite extension and app installation pages
-lastpass="https://chrome.google.com/webstore/detail/lastpass-free-password-ma/hdokiejnpimakedhajhdlcegeplioahd?hl=en-US"
-ublockorigin="https://chrome.google.com/webstore/detail/ublock-origin/cjpalhdlnbpafiamejdnhcphjbkeiagm?hl=en-US"
-evernote="https://chrome.google.com/webstore/detail/evernote-web/lbfehkoinhhcknnbdgnnmjhiladcgbol?hl=en-US"
 camelizer="https://chrome.google.com/webstore/detail/the-camelizer/ghnomdcacenbmilgjigehppbamfndblo?hl=en-US"
+evernote="https://chrome.google.com/webstore/detail/evernote-web/lbfehkoinhhcknnbdgnnmjhiladcgbol?hl=en-US"
+lastpass="https://chrome.google.com/webstore/detail/lastpass-free-password-ma/hdokiejnpimakedhajhdlcegeplioahd?hl=en-US"
+piaprofile="https://www.privateinternetaccess.com/openvpn/openvpn.zip"
 snapapp="https://itunes.apple.com/us/app/snap/id418073146?mt=12#"
-open ~/Applications/Google\ Chrome.app --args $lastpass $ublockorigin $evernote $camelizer $snapapp
+ublockorigin="https://chrome.google.com/webstore/detail/ublock-origin/cjpalhdlnbpafiamejdnhcphjbkeiagm?hl=en-US"
+open ~/Applications/Google\ Chrome.app --args $camelizer $evernote $lastpass $piaprofile $snapapp $ublockorigin
 
 # Restore Snap app settings
 rm -f ~/Library/Preferences/com.iktm.snap.plist
