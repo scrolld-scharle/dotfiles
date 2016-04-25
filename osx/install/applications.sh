@@ -33,6 +33,7 @@ brew install \
     Caskroom/cask/google-chrome \
     Caskroom/cask/iterm2 \
     Caskroom/cask/karabiner \
+    Caskroom/cask/mac-linux-usb-loader \
     Caskroom/cask/thunderbird \
     Caskroom/cask/tunnelblick \
     Caskroom/cask/vlc
