@@ -1,0 +1,75 @@
+snippet al "CMake add_library() directive"
+	#
+	# TARGET: ${1:target}
+	#
+	# The $1 static library target
+	#
+	file(GLOB SOURCES "Source/*.c")
+
+	if (${CMAKE_SYSTEM_POSIX})
+		file(GLOB PLATFORM_SOURCES "Source/Posix/*.c")
+	elseif (${CMAKE_SYSTEM_WIN})
+		file(GLOB PLATFORM_SOURCES "Source/Win/*.c")
+	endif()
+
+	add_library($1 ${SOURCES} ${PLATFORM_SOURCES})
+	generate_rubella_sources($1 XML "Rubella_{1}.xml")
+
+	target_include_directories(
+		$1
+		PRIVATE Source
+		PRIVATE $<$<BOOL:${CMAKE_SYSTEM_POSIX}>:${CMAKE_CURRENT_SOURCE_DIR}/Source/Posix>
+		PRIVATE $<$<BOOL:${CMAKE_SYSTEM_WIN}>:${CMAKE_CURRENT_SOURCE_DIR}/Source/Win>
+		)
+
+	target_link_libraries(
+		$1
+		PUBLIC RzLib
+		)
+
+snippet tid "CMake target_include_directories() directive
+	target_include_directories(
+		${1}
+		PRIVATE Source)
+
+snippet tll "CMake target_link_libraries() directive
+	target_link_libraries(
+		${1}
+		PUBLIC RzLib
+		)
+
+snippet ri "CMake directives for declaring a RoninInterface target"
+	#
+	# TARGET: ${1:target}-RoninInterface
+	#
+	# A target that provides the Ronin messaging interface (headers and static library) for the $1 plugin
+	#
+	file(GLOB SOURCES "Source/*.c")
+
+	if (\${CMAKE_SYSTEM_POSIX})
+		file(GLOB PLATFORM_SOURCES "Source/Posix/*.c")
+	elseif (\${CMAKE_SYSTEM_WIN})
+		file(GLOB PLATFORM_SOURCES "Source/Win/*.c")
+	endif()
+
+	add_library($1-RoninInterface ${SOURCES} ${PLATFORM_SOURCES})
+
+	target_include_directories(
+		$1-RoninInterface
+		PUBLIC cache/RoninInterface
+		PRIVATE Source
+		 )
+
+
+	target_link_libraries(
+		$1-RoninInterface
+
+		# Static libs
+		PUBLIC RzLib
+		PUBLIC RnSupportLib-Interface
+
+		# Ronin Interface Libs
+		PUBLIC RzLib-RoninTypesInterface
+		PUBLIC RnSupportLib-RoninTypesInterface
+		)
+
