@@ -3,27 +3,37 @@
 #
 
 #
-# Allow sudo to pickup user's aliases
+# Allow sudo to pickup user's aliases. When the last character of an alias
+# is a space or tab, the next command word is checked for expansion.
 #
 alias sudo='sudo '
 
 #
-# -a    all entries
-# -l    long listing
-# -F    special suffix chars (e.g. '/' for directories)
-# -v    natural number listing
-#       colorize when output to TTY
+# -a        all entries
+# -b        use C escape codes for non-printable characters
+# -l        long listing
+# -F        special suffix chars (e.g. '/' for directories)
+# -v        natural number listing
+# -G or
+# --color   colorize when output to TTY
 #
-alias ls='ls -Fv --color=auto'
-alias ll='ls -alFv --color=auto'
+case ${OSTYPE} in
+    darwin*)
+        color="-G"
+        ;;
+    default)
+        color="--color=auto"
+        ;;
+esac
+
+alias ls='ls -bFv ${color}'
+alias ll='ls -albFv ${color}'
 
 #
 # -n    show line number of matching line
 #       colorize when output to TTY
 #
 alias grep='grep -n --color=auto'
-
-#alias ssh='if [ "$(ssh-add -l)" = "The agent has no identities." ]; then ssh-add; fi; ssh "$@"'
 
 #
 # Change directory aliases
