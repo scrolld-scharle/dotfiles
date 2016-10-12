@@ -22,4 +22,5 @@ set showmode        " show command mode (eg. INSERT/VISUAL)
 set showcmd         " show extended information about current command in statusline
 set cursorline      " highlight the current line that the cursor is on
 set ttyfast         " smoother redrawing
+set lazyredraw      " only redraw screen on keyboard input
 

@@ -1,14 +1,17 @@
 # Disable copyright information
 startup_message off
 
+# Behave like a login shell
+shell -$SHELL
+
+# Disable delay when entering copy mode
+msgminwait 0
+
 # Default encoding
 encoding UTF-8
 
-# Shorten the time that a message is displayed
-msgwait 0.5
-
 # Increase scrollback size
-defscrollback 25000
+defscrollback 75000
 
 # Auto detach on SIGHUP, allows recovery of session after ssh termination
 autodetach on
@@ -33,6 +36,10 @@ vbell off
 
 # Clear screen after vim and other fullscreen applications exit
 altscreen on
+
+# Scrollback navigation
+bindkey "^k" eval "copy" "stuff k"     # Enter copy-mode and scroll back one line
+bindkey "^j" eval "copy" "stuff j"     # Enter copy-mode and scroll forward  one line
 
 # Navigate regions with Ctrl-arrow
 bindkey "^[[1;5D" focus left

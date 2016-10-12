@@ -11,7 +11,7 @@ set expandtab       " always use spaces instead of tabs
 set tabstop=4       " 4-space tabs, can be override per filetype
 set softtabstop=4   " 4-space tabs while editing
 set shiftwidth=4    " 4-space tabs during reindent
-set textwidth=80    " linebreak after 80 characters
+set textwidth=149   " linebreak after 149 characters
 
 "
 " Substitute conspicuous non-printable characters for viewable identifiers
@@ -20,10 +20,11 @@ set textwidth=80    " linebreak after 80 characters
 "   »  Ctrl-V U00BB
 "   «  Ctrl-V U00AB
 "   ·  Ctrl-V U00B7
-"   ↳  Ctrl-V U21B3
+"   ∟  Ctrl-V U221F
+"
 "
 set list lcs=tab:▸-,precedes:»,extends:«,trail:·
-let &showbreak='↳ '
+let &showbreak='∟ '
 
 " Detect SConscript file as python
 autocmd BufRead, BufNewFile SConscript set filetype=python
