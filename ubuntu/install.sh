@@ -10,7 +10,7 @@
 set -eux
 
 # Install stow, customize git
-Sudo apt-get -y install stow
+sudo apt-get -y install stow
 (cd $HOME/dotfiles && stow --target=.. --dir=common git)
 
 # Customize bash, anything referred to by user bash
