@@ -21,13 +21,15 @@ case ${OSTYPE} in
     darwin*)
         color="-G"
         ;;
-    default)
+    *)
         color="--color=auto"
         ;;
 esac
 
-alias ls='ls -bFv ${color}'
-alias ll='ls -albFv ${color}'
+color="--color=auto"
+
+alias ls='ls -bFv '${color}
+alias ll='ls -albFv '${color}
 
 #
 # -n    show line number of matching line
