@@ -26,3 +26,11 @@ DEFAULT="\[\033[0m\]"
 
 export PS1="${DARKGREEN}${PS1_USER}@${PS1_HOST} ${LIGHTGREEN}${PS1_CWD}${DEFAULT}$ "
 
+
+#
+# Set the PROMPT_COMMAND to calculate CWD (to be used by GNU Screen)
+# When used without SCREEN, the prompt looks screwy, so only set if the WINDOW env variable is present
+#
+if [[ -n "${WINDOW}" ]]; then
+    PROMPT_COMMAND='/bin/echo -ne "\033k\033\134\033k`basename ${PWD}`\033\134"'
+fi
