@@ -185,6 +185,9 @@
 			<value name="ComSpec.UncPaths" type="hex" data="01"/>
 			<value name="ComSpec.Path" type="string" data=""/>
 			<value name="EnvironmentSet" type="multi">
+				<line data="# UTF8 code page"/>
+				<line data="chcp utf8"/>
+				<line data=" "/>
 				<line data="# &quot;ll&quot; and &quot;ls&quot; both are colorized long listings"/>
 				<line data="alias ll=ls -al --color=auto $*"/>
 				<line data="alias ls=ls -al --color=auto $*"/>
