@@ -6,7 +6,7 @@
   [[default]]
     scrollbar_position = hidden
     use_system_font = False
-    font = Liberation Mono 14
+    font = Liberation Mono 10
     scrollback_lines = 25000
     background_image = None
     show_titlebar = False
