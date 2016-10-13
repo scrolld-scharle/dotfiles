@@ -5,6 +5,9 @@
 # Include system-wide settings
 $include /etc/inputrc
 
+# Turn off beep for tab-completion
+set bell-style none
+
 # Show all completions on tab press
 set show-all-if-ambiguous on
 
