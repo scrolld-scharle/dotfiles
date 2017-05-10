@@ -16,6 +16,7 @@ del /f %USERPROFILE%\.bashrc
 del /f %USERPROFILE%\.bash_profile
 del /f %USERPROFILE%\.bash_history
 mklink %USERPROFILE%\.bashrc dotfiles\common\bash\.bashrc
+mklink %USERPROFILE%\.bash_logout dotfiles\common\bash\.bash_logout
 mklink %USERPROFILE%\.bash_profile dotfiles\common\bash\.bash_profile
 rmdir %USERPROFILE%\.bash /s /q
 mklink /D %USERPROFILE%\.bash dotfiles\common\bash\.bash
