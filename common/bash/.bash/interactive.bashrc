@@ -15,5 +15,6 @@ stty -ixon 2>/dev/null || true
 
 [[ -f ~/.bash/bash_prompt ]] && . ~/.bash/bash_prompt
 
-eval `ssh-agent` >/dev/null
+[[ -f ~/.bash/bash_completion ]] && . ~/.bash/bash_completion
 
+eval `ssh-agent` >/dev/null
