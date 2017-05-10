@@ -27,7 +27,10 @@ set list lcs=tab:▸-,precedes:»,extends:«,trail:·
 let &showbreak='∟ '
 
 " Detect SConscript file as python
-autocmd BufRead, BufNewFile SConscript set filetype=python
+autocmd BufRead,BufNewFile SConscript set filetype=python
+
+" Detect jtpl files as jinja2
+autocmd BufRead,BufNewFile *.jtpl set filetype=jinja
 
 " Syntax highlight shell scripts for posix (bash) not the original bourne shell
 let g:is_posix = 1
