@@ -34,6 +34,11 @@ sudo apt-get -y install \
 (cd $HOME/dotfiles && stow --target=.. --dir=common vim)
 [[ -f $HOME/.viminfo ]] && mv $HOME/.viminfo $HOME/.vim/
 
+# Install and customize gdb
+rm -f $HOME/.gdbinit
+sudo apt-get -y install gdb
+(cd $HOME/dotfiles && stow --target=.. --dir=common gdb)
+
 # Fix ssh resource permisions and stow custom ssh config
 [[ -d $HOME/.ssh ]] && chmod 700 ~/.ssh
 [[ -f $HOME/.ssh/id_rsa ]] && chmod 600 ~/.ssh/id_rsa
