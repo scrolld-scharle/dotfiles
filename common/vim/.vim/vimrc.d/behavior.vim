@@ -23,14 +23,14 @@ set backspace=indent,eol,start
 " Indent/dedent across tab
 set smarttab
 
-" No sounds
-set visualbell
-
 " Match many types of opening/closing characters and statements
 runtime macros/matchit.vim
 
 " Make Y behave like other capitals
 map Y y$
+
+" No sounds or visual cues for beeps
+set visualbell t_vb=
 
 " Better up/down on wrapped lines
 nnoremap j gj
@@ -38,6 +38,9 @@ nnoremap k gk
 
 " Cycle buffers using <leader> Tab
 nnoremap <leader><Tab> :bnext<CR>
+
+" Show buffer list and allow selection using <leader> b
+nnoremap <leader>b :buffers<CR>:buffer<Space>
 
 " Omit line numbers from mouse copy on Windows
 " If this option is set for Linux, copy to the system clipboard
