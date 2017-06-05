@@ -30,11 +30,15 @@ runtime macros/matchit.vim
 map Y y$
 
 " No sounds or visual cues for beeps
+set noerrorbells
 set visualbell t_vb=
 
 " Better up/down on wrapped lines
 nnoremap j gj
 nnoremap k gk
+
+
+
 
 " Cycle buffers using <leader> Tab
 nnoremap <leader><Tab> :bnext<CR>
