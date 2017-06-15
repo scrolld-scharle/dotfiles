@@ -37,9 +37,6 @@ set visualbell t_vb=
 nnoremap j gj
 nnoremap k gk
 
-
-
-
 " Cycle buffers using <leader> Tab
 nnoremap <leader><Tab> :bnext<CR>
 
@@ -60,6 +57,9 @@ set incsearch       " show where pattern matches as it is typed
 set hlsearch        " highlight all search matches
 set scrolljump=5    " lines to scroll when cursor pages screen
 set scrolloff=5     " show +/- 5 lines of context around matches
+
+" Always ignore binary files
+set wildignore+=*.so,*.o,*.pyc
 
 " clear higlighted matches by hitting return
 nnoremap <cr> :nohlsearch<cr><cr>
