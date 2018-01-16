@@ -73,10 +73,3 @@ backtick 101 3600 3600 hostname -I
 #   %C%a            11:05am
 #
 hardstatus alwayslastline "%{= kY}%{+b}%H - %101` |  %-w%{+ Yk}%n %t%{-}%+w %= %D %M %d  %C %a "
-
-# Create four default screens in CWD
-screen -t explore
-screen -t code
-screen -t build
-screen -t test
-

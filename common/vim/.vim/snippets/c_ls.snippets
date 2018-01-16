@@ -1,0 +1,66 @@
+# zR to open all folds
+
+snippet func "A public function declaration"
+	LSSTATUS
+	LS_API
+		${1:`Filename('$1_Function', 'Function')`}
+		(
+			${2:IN}		${3:void*}			${4:Context},
+		)
+	{
+		LSSTATUS			nStatus			= ${5:LSSTATUS_SUCCESS};
+
+		${0}
+
+		return nStatus;
+	}
+
+snippet funcp "A private function declaration"
+	static
+	LSSTATUS
+		${1:Function}
+		(
+			${2:IN}		${3:void*}			${4:Context},
+		)
+	{
+		LSSTATUS			nStatus			= ${5:LSSTATUS_SUCCESS};
+
+		${0}
+
+		return nStatus;
+	}
+
+snippet arg "A function argument"
+	${1:INOUT}	${2:type}				${3:name},
+
+snippet nStatus "The LSSTATUS local variable"
+	LSSTATUS			nStatus			= ${1:LSSTATUS_SUCCESS};
+
+snippet log "A log message"
+	LsLog( "${1}\n", ${2} );
+
+snippet logs "A log message reporting the status"
+	LsLogStatus( ${1:FunctionName}, nStatus );
+
+snippet ifs "An if conditional testing success"
+	if ( LSSTATUS_SUCCESS == nStatus )
+	{
+		${0}
+	}
+
+snippet ifns "An if conditional testing failure"
+	if ( LSSTATUS_SUCCESS != nStatus )
+	{
+		${0}
+	}
+
+snippet calloc "Calloc() allocation and free"
+	${1:variable} = LsCalloc( 1, sizeof(${2:type}));
+	if ( NULL != $1 )
+	{
+		${0:/* code */}
+	}
+	if ( NULL != $1 )
+	{
+		(void) LsFreeEx( (uint8_t**) $1, sizeof($2) );
+	}

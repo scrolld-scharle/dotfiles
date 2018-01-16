@@ -27,7 +27,14 @@ set list lcs=tab:▸-,precedes:»,extends:«,trail:·
 let &showbreak='∟ '
 
 " Detect SConscript file as python
-autocmd BufRead, BufNewFile SConscript set filetype=python
+autocmd BufRead,BufNewFile SConscript set filetype=python
+
+" Detect jtpl files as C code
+autocmd BufRead,BufNewFile *.jtpl set filetype=cpp
 
 " Syntax highlight shell scripts for posix (bash) not the original bourne shell
 let g:is_posix = 1
+
+" Disable unbalanced bracket highlighting in C. It's broken for compound literals.
+let g:c_no_bracket_error = 1
+let g:c_no_curly_error = 1

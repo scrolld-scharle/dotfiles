@@ -23,14 +23,15 @@ set backspace=indent,eol,start
 " Indent/dedent across tab
 set smarttab
 
-" No sounds
-set visualbell
-
 " Match many types of opening/closing characters and statements
 runtime macros/matchit.vim
 
 " Make Y behave like other capitals
 map Y y$
+
+" No sounds or visual cues for beeps
+set noerrorbells
+set visualbell t_vb=
 
 " Better up/down on wrapped lines
 nnoremap j gj
@@ -38,6 +39,9 @@ nnoremap k gk
 
 " Cycle buffers using <leader> Tab
 nnoremap <leader><Tab> :bnext<CR>
+
+" Show buffer list and allow selection using <leader> b
+nnoremap <leader>b :buffers<CR>:buffer<Space>
 
 " Omit line numbers from mouse copy on Windows
 " If this option is set for Linux, copy to the system clipboard
@@ -53,6 +57,9 @@ set incsearch       " show where pattern matches as it is typed
 set hlsearch        " highlight all search matches
 set scrolljump=5    " lines to scroll when cursor pages screen
 set scrolloff=5     " show +/- 5 lines of context around matches
+
+" Always ignore binary files
+set wildignore+=*.so,*.o,*.pyc
 
 " clear higlighted matches by hitting return
 nnoremap <cr> :nohlsearch<cr><cr>

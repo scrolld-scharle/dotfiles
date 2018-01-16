@@ -1,75 +1,72 @@
-snippet al "CMake add_library() directive"
+snippet ali "CMake add_library() INTERFACE directive"
 	#
-	# TARGET: ${1:target}
+	# TARGET: ${1:Target}-Interface
+	#
+	# The $1 interface (headers-only) target
+	#
+	add_library($1-Interface INTERFACE)
+	target_include_directories($1-Interface INTERFACE Source)
+
+	target_link_libraries(
+		$1-Interface
+
+		INTERFACE RzLib-Interface
+		)
+
+snippet als "CMake add_library() STATIC directive"
+	#
+	# TARGET: ${1:Target}-Static
 	#
 	# The $1 static library target
 	#
-	file(GLOB SOURCES "Source/*.c")
+	cmbuild_sources(GLOB sources "Source")
+	rubella_generated_sources(rubella_sources XML "Rubella_$1.xml")
 
-	if (${CMAKE_SYSTEM_POSIX})
-		file(GLOB PLATFORM_SOURCES "Source/Posix/*.c")
-	elseif (${CMAKE_SYSTEM_WIN})
-		file(GLOB PLATFORM_SOURCES "Source/Win/*.c")
-	endif()
-
-	add_library($1 ${SOURCES} ${PLATFORM_SOURCES})
-	generate_rubella_sources($1 XML "Rubella_{1}.xml")
-
-	target_include_directories(
-		$1
-		PRIVATE Source
-		PRIVATE $<$<BOOL:${CMAKE_SYSTEM_POSIX}>:${CMAKE_CURRENT_SOURCE_DIR}/Source/Posix>
-		PRIVATE $<$<BOOL:${CMAKE_SYSTEM_WIN}>:${CMAKE_CURRENT_SOURCE_DIR}/Source/Win>
-		)
+	add_library($1-Static STATIC ${sources} ${rubella_sources})
+	target_include_directories($1-Static PUBLIC Source)
 
 	target_link_libraries(
-		$1
-		PUBLIC RzLib
+		$1-Static
+
+		PUBLIC $1-Interface
+		PUBLIC RzLib-Static
 		)
 
-snippet tid "CMake target_include_directories() directive
+snippet tid "CMake target_include_directories() directive"
 	target_include_directories(
-		${1}
+		$1
 		PRIVATE Source)
 
-snippet tll "CMake target_link_libraries() directive
+snippet tll "CMake target_link_libraries() directive"
 	target_link_libraries(
-		${1}
+		$1
 		PUBLIC RzLib
 		)
 
-snippet ri "CMake directives for declaring a RoninInterface target"
+snippet ratl "ronin_add_types_library_static() directive"
 	#
-	# TARGET: ${1:target}-RoninInterface
+	# TARGET: ${1:Target}-Types-Static
 	#
-	# A target that provides the Ronin messaging interface (headers and static library) for the $1 plugin
+	# A target that provides the Ronin types for $1
 	#
-	file(GLOB SOURCES "Source/*.c")
-
-	if (\${CMAKE_SYSTEM_POSIX})
-		file(GLOB PLATFORM_SOURCES "Source/Posix/*.c")
-	elseif (\${CMAKE_SYSTEM_WIN})
-		file(GLOB PLATFORM_SOURCES "Source/Win/*.c")
-	endif()
-
-	add_library($1-RoninInterface ${SOURCES} ${PLATFORM_SOURCES})
-
-	target_include_directories(
-		$1-RoninInterface
-		PUBLIC cache/RoninInterface
-		PRIVATE Source
-		 )
-
+	ronin_add_types_library_static($1-Types-Static Ronin_$1Types.xml)
 
 	target_link_libraries(
-		$1-RoninInterface
-
-		# Static libs
-		PUBLIC RzLib
-		PUBLIC RnSupportLib-Interface
-
-		# Ronin Interface Libs
-		PUBLIC RzLib-RoninTypesInterface
-		PUBLIC RnSupportLib-RoninTypesInterface
+		$1-ApiLib-Static
+		
+		PUBLIC RnSupportLib-Types-Static
 		)
 
+snippet raal "ronin_add_apilib_library_static() directive"
+	#
+	# TARGET: ${1:Target}-ApiLib-Static
+	#
+	# A target that provides the Ronin ApiLib Interface (RPC stubs for callers) static library for $1
+	#
+	ronin_add_apilib_library_static($1-ApiLib-Static Ronin_$1.xml)
+
+	target_link_libraries(
+		$1-ApiLib-Static
+		
+		PUBLIC $1-Types-Static
+		)

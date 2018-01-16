@@ -1,15 +1,7 @@
 #
-# Operating system and/or machine-specific bash exported environment variables
+# Machine-specific bash exported environment variables
 #
 
-[[ -d ~/bin ]] && export PATH=$PATH:${HOME}/bin
-
-# Machine name "ubuntu"
 NAME=$(hostname)
 [[ -d ~/.bash/exports/${NAME} && -f ~/.bash/exports/${NAME}/bash_exports ]] \
     && . ~/.bash/exports/${NAME}/bash_exports
-
-# Operating system is osx (which bash refers to as "darwinNN")
-[[ "$OSTYPE" == "darwin"* && -f ~/.bash/exports/osx/bash_exports ]] \
-    && . ~/.bash/exports/osx/bash_exports
-
