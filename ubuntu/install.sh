@@ -10,7 +10,7 @@
 set -eux
 
 # Install stow, customize git
-Sudo apt-get -y install stow
+sudo apt-get -y install stow
 (cd $HOME/dotfiles && stow --target=.. --dir=common git)
 
 # Customize bash, anything referred to by user bash
@@ -33,6 +33,11 @@ sudo apt-get -y install \
     vim
 (cd $HOME/dotfiles && stow --target=.. --dir=common vim)
 [[ -f $HOME/.viminfo ]] && mv $HOME/.viminfo $HOME/.vim/
+
+# Install and customize gdb
+rm -f $HOME/.gdbinit
+sudo apt-get -y install gdb
+(cd $HOME/dotfiles && stow --target=.. --dir=common gdb)
 
 # Fix ssh resource permisions and stow custom ssh config
 [[ -d $HOME/.ssh ]] && chmod 700 ~/.ssh

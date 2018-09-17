@@ -11,7 +11,7 @@ set expandtab       " always use spaces instead of tabs
 set tabstop=4       " 4-space tabs, can be override per filetype
 set softtabstop=4   " 4-space tabs while editing
 set shiftwidth=4    " 4-space tabs during reindent
-set textwidth=80    " linebreak after 80 characters
+set textwidth=149   " linebreak after 149 characters
 
 "
 " Substitute conspicuous non-printable characters for viewable identifiers
@@ -20,13 +20,21 @@ set textwidth=80    " linebreak after 80 characters
 "   »  Ctrl-V U00BB
 "   «  Ctrl-V U00AB
 "   ·  Ctrl-V U00B7
-"   ↳  Ctrl-V U21B3
+"   ∟  Ctrl-V U221F
+"
 "
 set list lcs=tab:▸-,precedes:»,extends:«,trail:·
-let &showbreak='↳ '
+let &showbreak='∟ '
 
 " Detect SConscript file as python
-autocmd BufRead, BufNewFile SConscript set filetype=python
+autocmd BufRead,BufNewFile SConscript set filetype=python
+
+" Detect jtpl files as C code
+autocmd BufRead,BufNewFile *.jtpl set filetype=cpp
 
 " Syntax highlight shell scripts for posix (bash) not the original bourne shell
 let g:is_posix = 1
+
+" Disable unbalanced bracket highlighting in C. It's broken for compound literals.
+let g:c_no_bracket_error = 1
+let g:c_no_curly_error = 1

@@ -1,0 +1,7 @@
+#
+# Bash exported environment variables
+#
+
+for f in $(find ~/.bash/bash_completion.d -type f); do
+    . $f
+done

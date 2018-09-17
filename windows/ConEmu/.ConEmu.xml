@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <key name="Software">
 	<key name="ConEmu">
-		<key name=".Vanilla" modified="2015-12-24 15:08:24" build="150813">
+		<key name=".Vanilla" modified="2016-10-14 15:10:14" build="150813">
 			<value name="StartType" type="hex" data="02"/>
 			<value name="CmdLine" type="string" data=""/>
 			<value name="StartTasksFile" type="string" data=""/>
@@ -68,8 +68,8 @@
 			<value name="FadeInactiveHigh" type="hex" data="d0"/>
 			<value name="ConVisible" type="hex" data="00"/>
 			<value name="UseInjects" type="hex" data="01"/>
-			<value name="SetDefaultTerminal" type="hex" data="00"/>
-			<value name="SetDefaultTerminalStartup" type="hex" data="00"/>
+			<value name="SetDefaultTerminal" type="hex" data="01"/>
+			<value name="SetDefaultTerminalStartup" type="hex" data="01"/>
 			<value name="SetDefaultTerminalStartupTSA" type="hex" data="00"/>
 			<value name="DefaultTerminalAgressive" type="hex" data="01"/>
 			<value name="DefaultTerminalNoInjects" type="hex" data="00"/>
@@ -151,12 +151,12 @@
 			<value name="AutoSaveSizePos" type="hex" data="01"/>
 			<value name="Cascaded" type="hex" data="01"/>
 			<value name="IntegralSize" type="hex" data="00"/>
-			<value name="WindowMode" type="dword" data="00000520"/>
+			<value name="WindowMode" type="dword" data="00000521"/>
 			<value name="ConWnd X" type="dword" data="00000000"/>
-			<value name="ConWnd Y" type="dword" data="0000008a"/>
+			<value name="ConWnd Y" type="dword" data="00000000"/>
 			<value name="LastMonitor" type="hex" data="30,e9,14,00,00,00,00,00"/>
-			<value name="ConWnd Width" type="dword" data="00000060"/>
-			<value name="ConWnd Height" type="dword" data="00000047"/>
+			<value name="ConWnd Width" type="dword" data="0000003f"/>
+			<value name="ConWnd Height" type="dword" data="0000002d"/>
 			<value name="16bit Height" type="dword" data="00000000"/>
 			<value name="QuakeStyle" type="hex" data="00"/>
 			<value name="Restore2ActiveMon" type="hex" data="00"/>
@@ -185,12 +185,15 @@
 			<value name="ComSpec.UncPaths" type="hex" data="01"/>
 			<value name="ComSpec.Path" type="string" data=""/>
 			<value name="EnvironmentSet" type="multi">
-				<line data="# &quot;ll&quot; and &quot;ls&quot; both are colorized long listings"/>
-				<line data="alias ll=ls -al --color=auto $*"/>
-				<line data="alias ls=ls -al --color=auto $*"/>
+				<line data="# Set UTF-8 code page"/>
+				<line data="# TODO: This causes problems for ninja status output and, worse, hangs children cl.exe"/>
+				<line data="# chcp utf-8"/>
 				<line data=" "/>
-				<line data="# shorthand for up one directory"/>
-				<line data="alias ..=cd .."/>
+				<line data="#"/>
+				<line data="# There is also a Ctrl-C handling problem intrinsic to git-bash."/>
+				<line data="# See github.com/git-for-windows/issues/227"/>
+				<line data="# "/>
+				<line data=" "/>
 				<line data=" "/>
 			</value>
 			<value name="CTS.Intelligent" type="hex" data="01"/>
@@ -399,7 +402,7 @@
 			<value name="Update.DownloadPath" type="string" data="%TEMP%\ConEmu"/>
 			<value name="Update.LeavePackages" type="hex" data="00"/>
 			<value name="Update.PostUpdateCmd" type="string" data="echo Last successful update&gt;ConEmuUpdate.info &amp;&amp; date /t&gt;&gt;ConEmuUpdate.info &amp;&amp; time /t&gt;&gt;ConEmuUpdate.info"/>
-			<key name="HotKeys" modified="2015-12-24 15:08:24" build="150813">
+			<key name="HotKeys" modified="2016-10-14 15:10:14" build="150813">
 				<value name="KeyMacroVersion" type="hex" data="02"/>
 				<value name="Multi.Modifier" type="dword" data="0000005b"/>
 				<value name="Multi.ArrowsModifier" type="dword" data="0000005b"/>
@@ -578,9 +581,9 @@
 				<value name="DndRKey" type="hex" data="a2"/>
 				<value name="WndDragKey" type="dword" data="00121101"/>
 			</key>
-			<key name="Tasks" modified="2015-12-24 15:08:24" build="150813">
+			<key name="Tasks" modified="2016-10-14 15:10:14" build="150813">
 				<value name="Count" type="dword" data="0000000d"/>
-				<key name="Task1" modified="2015-12-24 15:08:24" build="150813">
+				<key name="Task1" modified="2016-10-14 15:10:14" build="150813">
 					<value name="Name" type="string" data="{Shells::cmd}"/>
 					<value name="Flags" type="dword" data="00000002"/>
 					<value name="Hotkey" type="dword" data="00121143"/>
@@ -589,7 +592,7 @@
 					<value name="Active" type="dword" data="00000000"/>
 					<value name="Count" type="dword" data="00000001"/>
 				</key>
-				<key name="Task2" modified="2015-12-24 15:08:24" build="150813">
+				<key name="Task2" modified="2016-10-14 15:10:14" build="150813">
 					<value name="Name" type="string" data="{Shells::cmd (Admin)}"/>
 					<value name="Flags" type="dword" data="00000000"/>
 					<value name="Hotkey" type="dword" data="10121143"/>
@@ -598,7 +601,7 @@
 					<value name="Active" type="dword" data="00000000"/>
 					<value name="Count" type="dword" data="00000001"/>
 				</key>
-				<key name="Task3" modified="2015-12-24 15:08:24" build="150813">
+				<key name="Task3" modified="2016-10-14 15:10:14" build="150813">
 					<value name="Name" type="string" data="{Shells::cmd-32}"/>
 					<value name="Flags" type="dword" data="00000000"/>
 					<value name="Hotkey" type="dword" data="00000000"/>
@@ -607,7 +610,7 @@
 					<value name="Active" type="dword" data="00000000"/>
 					<value name="Count" type="dword" data="00000001"/>
 				</key>
-				<key name="Task4" modified="2015-12-24 15:08:24" build="150813">
+				<key name="Task4" modified="2016-10-14 15:10:14" build="150813">
 					<value name="Name" type="string" data="{Shells::cmd 64/32}"/>
 					<value name="Flags" type="dword" data="00000000"/>
 					<value name="Hotkey" type="dword" data="00000000"/>
@@ -617,7 +620,7 @@
 					<value name="Active" type="dword" data="00000001"/>
 					<value name="Count" type="dword" data="00000002"/>
 				</key>
-				<key name="Task5" modified="2015-12-24 15:08:24" build="150813">
+				<key name="Task5" modified="2016-10-14 15:10:14" build="150813">
 					<value name="Name" type="string" data="{Shells::Git bash}"/>
 					<value name="Flags" type="dword" data="00000000"/>
 					<value name="Hotkey" type="dword" data="00121154"/>
@@ -626,7 +629,7 @@
 					<value name="Active" type="dword" data="00000000"/>
 					<value name="Count" type="dword" data="00000001"/>
 				</key>
-				<key name="Task6" modified="2015-12-24 15:08:24" build="150813">
+				<key name="Task6" modified="2016-10-14 15:10:14" build="150813">
 					<value name="Name" type="string" data="{Shells::Git Bash (Admin)}"/>
 					<value name="Flags" type="dword" data="00000000"/>
 					<value name="Hotkey" type="dword" data="10121154"/>
@@ -635,7 +638,7 @@
 					<value name="Active" type="dword" data="00000000"/>
 					<value name="Count" type="dword" data="00000001"/>
 				</key>
-				<key name="Task7" modified="2015-12-24 15:08:24" build="150813">
+				<key name="Task7" modified="2016-10-14 15:10:14" build="150813">
 					<value name="Name" type="string" data="{Shells::bash}"/>
 					<value name="Flags" type="dword" data="00000000"/>
 					<value name="Hotkey" type="dword" data="00000000"/>
@@ -644,7 +647,7 @@
 					<value name="Active" type="dword" data="00000000"/>
 					<value name="Count" type="dword" data="00000001"/>
 				</key>
-				<key name="Task8" modified="2015-12-24 15:08:24" build="150813">
+				<key name="Task8" modified="2016-10-14 15:10:14" build="150813">
 					<value name="Name" type="string" data="{Shells::PowerShell}"/>
 					<value name="Flags" type="dword" data="00000000"/>
 					<value name="Hotkey" type="dword" data="00000000"/>
@@ -653,7 +656,7 @@
 					<value name="Active" type="dword" data="00000000"/>
 					<value name="Count" type="dword" data="00000001"/>
 				</key>
-				<key name="Task9" modified="2015-12-24 15:08:24" build="150813">
+				<key name="Task9" modified="2016-10-14 15:10:14" build="150813">
 					<value name="Name" type="string" data="{Shells::PowerShell (Admin)}"/>
 					<value name="Flags" type="dword" data="00000000"/>
 					<value name="Hotkey" type="dword" data="00000000"/>
@@ -662,7 +665,7 @@
 					<value name="Active" type="dword" data="00000000"/>
 					<value name="Count" type="dword" data="00000001"/>
 				</key>
-				<key name="Task10" modified="2015-12-24 15:08:24" build="150813">
+				<key name="Task10" modified="2016-10-14 15:10:14" build="150813">
 					<value name="Name" type="string" data="{Putty}"/>
 					<value name="Flags" type="dword" data="00000000"/>
 					<value name="Hotkey" type="dword" data="00000000"/>
@@ -671,7 +674,7 @@
 					<value name="Active" type="dword" data="00000000"/>
 					<value name="Count" type="dword" data="00000001"/>
 				</key>
-				<key name="Task11" modified="2015-12-24 15:08:24" build="150813">
+				<key name="Task11" modified="2016-10-14 15:10:14" build="150813">
 					<value name="Name" type="string" data="{Tests::Show ANSI colors}"/>
 					<value name="Flags" type="dword" data="00000000"/>
 					<value name="Hotkey" type="dword" data="00000000"/>
@@ -680,7 +683,7 @@
 					<value name="Active" type="dword" data="00000000"/>
 					<value name="Count" type="dword" data="00000001"/>
 				</key>
-				<key name="Task12" modified="2015-12-24 15:08:24" build="150813">
+				<key name="Task12" modified="2016-10-14 15:10:14" build="150813">
 					<value name="Name" type="string" data="{Scripts::Chocolatey (Admin)}"/>
 					<value name="Flags" type="dword" data="00000000"/>
 					<value name="Hotkey" type="dword" data="00000000"/>
@@ -689,7 +692,7 @@
 					<value name="Active" type="dword" data="00000000"/>
 					<value name="Count" type="dword" data="00000001"/>
 				</key>
-				<key name="Task13" modified="2015-12-24 15:08:24" build="150813">
+				<key name="Task13" modified="2016-10-14 15:10:14" build="150813">
 					<value name="Name" type="string" data="{Shells::ipython}"/>
 					<value name="Flags" type="dword" data="00000000"/>
 					<value name="Hotkey" type="dword" data="00000000"/>
@@ -699,12 +702,12 @@
 					<value name="Count" type="dword" data="00000001"/>
 				</key>
 			</key>
-			<key name="Apps" modified="2015-12-24 15:08:24" build="150813">
+			<key name="Apps" modified="2016-10-14 15:10:14" build="150813">
 				<value name="Count" type="dword" data="00000000"/>
 			</key>
-			<key name="Colors" modified="2015-12-24 15:08:24" build="150813">
+			<key name="Colors" modified="2016-10-14 15:10:14" build="150813">
 				<value name="Count" type="dword" data="00000001"/>
-				<key name="Palette1" modified="2015-12-24 15:08:24" build="150813">
+				<key name="Palette1" modified="2016-10-14 15:10:14" build="150813">
 					<value name="Name" type="string" data="#Attached:cmd"/>
 					<value name="ExtendColors" type="hex" data="00"/>
 					<value name="ExtendColorIdx" type="hex" data="0e"/>
