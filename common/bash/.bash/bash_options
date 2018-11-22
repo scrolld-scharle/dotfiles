@@ -8,17 +8,12 @@ shopt -s histappend
 # Save history under .bash/ subdirectory
 HISTFILE=~/.bash/history
 
-# Save 100 most recent commands
-HISTSIZE=100
-
-# Save a LOT of history
-HISTFILESIZE=20000
+# Unlimited history
+HISTSIZE=-1
+HISTFILESIZE=-1
 
 # Use timestamps in the history file
 HISTTIMEFORMAT="%Y%m%d %T "
-
-# Merge history from all shells
-PROMPT_COMMAND="history -a; $PROMPT_COMMAND"
 
 # Check the window size after each command, and update if necessary
 shopt -s checkwinsize
@@ -41,4 +36,3 @@ fi
 # Do not overwrite exiting files with redirection.
 # Use pipe to override (e.g. command >|existing_file)
 set -o noclobber
-

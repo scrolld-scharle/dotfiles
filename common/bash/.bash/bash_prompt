@@ -2,6 +2,9 @@
 # Bash color configuration
 #
 
+# Merge history from all shells
+PROMPT_COMMAND="history -a;$PROMPT_COMMAND"
+
 #
 # The method of detecting and declaring color capabilities in a terminal is somewhat contested.
 # Search the internet for '256 colors in vim' and the ncurses FAQ for "Making Color Work"
@@ -26,11 +29,11 @@ DEFAULT="\[\033[0m\]"
 
 export PS1="${DARKGREEN}${PS1_USER}@${PS1_HOST} ${LIGHTGREEN}${PS1_CWD}${DEFAULT}$ "
 
-
 #
 # Set the PROMPT_COMMAND to calculate CWD (to be used by GNU Screen)
 # When used without SCREEN, the prompt looks screwy, so only set if the WINDOW env variable is present
 #
 if [[ -n "${WINDOW}" ]]; then
     PROMPT_COMMAND='/bin/echo -ne "\033k\033\134\033k`basename ${PWD}`\033\134"'
+    PROMPT_COMMAND="history -a;${PROMPT_COMMAND:+${PROMPT_COMMAND} ;}";
 fi

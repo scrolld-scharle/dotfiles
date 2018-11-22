@@ -5,3 +5,5 @@
 NAME=$(hostname)
 [[ -d ~/.bash/exports/${NAME} && -f ~/.bash/exports/${NAME}/bash_exports ]] \
     && . ~/.bash/exports/${NAME}/bash_exports
+
+export PATH=$PATH:~/bin
