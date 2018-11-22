@@ -31,7 +31,7 @@ sudo scutil --set LocalHostName ${HOSTNAME}
 sudo defaults write /Library/Preferences/SystemConfiguration/com.apple.smb.server NetBIOSName -string ${HOSTNAME}
 
 echo "Updating installed software"
-sudo softwareupdate -iva
+sudo softwareupdate -ia
 
 echo "Installing xcode commandline tools"
 [[ -z $(xcode-select -p) ]] && xcode-select --install
@@ -40,6 +40,7 @@ echo "Installing the homebrew kickass package manager for OSX"
 [[ -z $(which brew) ]] && \
     /usr/bin/ruby -e \
     "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
+brew update
 
 echo "Installing needed utilities for bootstrap"
 brew install bash coreutils dockutil stow
@@ -66,7 +67,7 @@ rm -rf \
 [[ -f $HOME/.bash_history ]] && mv $HOME/.bash_history $HOME/.bash/history
 
 # Install and customize vim
-brew install vim --override-system-vi
+brew install vim --with-override-system-vi
 (cd $HOME/dotfiles && stow --target=.. --dir=common vim)
 [[ -f $HOME/.viminfo ]] && mv $HOME/.viminfo $HOME/.vim/
 
@@ -75,7 +76,7 @@ brew install vim --override-system-vi
 (cd $HOME/dotfiles && stow --target=.. --dir=common ssh)
 
 # Install and customize screen
-brew install homebrew/dupes/screen
+brew install screen
 (cd $HOME/dotfiles && stow --target=.. --dir=ubuntu screen)
 
 # Customize readline behavior
@@ -89,6 +90,12 @@ brew install homebrew/dupes/screen
 
 # Apply additional preferences
 . install/preferences.sh
+
+# Cleanup homebrew cache
+brew prune
+brew cleanup -s
+rm -rf $(brew --cache)
+brew doctor
 
 echo "***"
 echo "*** INSTALLATION COMPLETE."

@@ -167,8 +167,10 @@ defaults write com.apple.LaunchServices LSQuarantine -bool false
 # Disable the warning before emptying the Trash
 defaults write com.apple.finder WarnOnEmptyTrash -bool false
 
-# Disable Resume system-wide
+# Disable Resume system-wide. Must deny OS access to the resume file
 defaults write com.apple.systempreferences NSQuitAlwaysKeepsWindows -bool false
+find ~/Library/Preferences/ByHost/ -name 'com.apple.loginwindow*' ! -size 0 -exec tee {} \; </dev/null
+find ~/Library/Preferences/ByHost/ -name 'com.apple.loginwindow*' ! -exec chflags uimmutable {} \;
 
 # Disable notification center
 sudo launchctl unload -w /System/Library/LaunchAgents/com.apple.notificationcenterui.plist

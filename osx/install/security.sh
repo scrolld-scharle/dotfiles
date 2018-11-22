@@ -48,4 +48,3 @@ sudo defaults write com.apple.CrashReporter DialogType -string "none"
 # Set screen lock as soon as the screensaver starts
 #sudo defaults write com.apple.screensaver askForPassword -int 1
 #sudo defaults write com.apple.screensaver askForPasswordDelay -int 0
-
