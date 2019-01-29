@@ -15,7 +15,6 @@ brew install \
     ctags \
     binutils \
     diffutils \
-    docker-completion \
     dos2unix \
     findutils \
     gdb \
@@ -32,16 +31,19 @@ brew install \
     lnav \
     ncdu \
     nmap \
+    p7zip \
     pidof \
     pstree \
-    p7zip \
+    pyenv \
+    readline \
     rsync \
     screen \
     socat \
     ssh-copy-id \
     the_silver_searcher \
     tree \
-    wget
+    wget \
+    xz
 
 echo "Installing sshfs"
 brew cask install osxfuse
@@ -50,10 +52,8 @@ brew install sshfs
 echo "Installing favorite GUI apps"
 brew cask install \
     beyond-compare \
-    docker \
     flux \
     iterm2 \
-    little-snitch \
     powershell \
     pycharm \
     thunderbird \

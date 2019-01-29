@@ -6,15 +6,15 @@
 
 set -eux
 
-# Enable FileVault fulldisk encryption
-echo "Enabling FileVault disk encryption"
-fdestatus=$(sudo fdesetup status)
-[[ "$fdestatus" == *"is Off"* && "$fdestatus" != *"but"* ]] && \
-    sudo fdesetup enable --user ${USER}
-
-# Evict FileVault keys from memory during hibernation
-sudo pmset -a destroyfvkeyonstandby 1
-sudo pmset -a hibernatemode 25
+## Enable FileVault fulldisk encryption
+#echo "Enabling FileVault disk encryption"
+#fdestatus=$(sudo fdesetup status)
+#[[ "$fdestatus" == *"is Off"* && "$fdestatus" != *"but"* ]] && \
+#    sudo fdesetup enable --user ${USER}
+#
+## Evict FileVault keys from memory during hibernation
+#sudo pmset -a destroyfvkeyonstandby 1
+#sudo pmset -a hibernatemode 25
 
 # Enable firewall, logging, and stealth mode
 echo "Enabling firewall"
@@ -24,10 +24,6 @@ sudo defaults write /Library/Preferences/com.apple.alf loggingenabled -bool true
 /usr/libexec/ApplicationFirewall/socketfilterfw --setloggingmode on
 sudo defaults write /Library/Preferences/com.apple.alf allowsignedenabled -bool false
 sudo /usr/libexec/ApplicationFirewall/socketfilterfw --setallowsigned off
-
-# Install domain root CA
-#  -d Add to admin certificate store, -r result, -k keychain
-# sudo security add-trusted-cert -d -r trustRoot -k "/Library/Keychains/System.keychain" dotfiles_private/rootca/spencerburdette.com.root.cert.pem
 
 # Disable IR remote receiver
 sudo defaults write /Library/Preferences/com.apple.driver.AppleIRController DeviceEnabled -int 0
