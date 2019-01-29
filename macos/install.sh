@@ -36,7 +36,7 @@ sudo softwareupdate -ia
 echo "Installing xcode commandline tools"
 [[ -z $(xcode-select -p) ]] && xcode-select --install
 
-echo "Installing the homebrew kickass package manager for OSX"
+echo "Installing the homebrew kickass package manager for MacOS"
 [[ -z $(which brew) ]] && \
     /usr/bin/ruby -e \
     "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
@@ -63,7 +63,7 @@ rm -rf \
     $HOME/.profile \
     $HOME/.bash_sessions
 (cd $HOME/dotfiles && stow --target=.. --dir=common bash)
-(cd $HOME/dotfiles && stow --target=.. --dir=osx bash)
+(cd $HOME/dotfiles && stow --target=.. --dir=macos bash)
 [[ -f $HOME/.bash_history ]] && mv $HOME/.bash_history $HOME/.bash/history
 
 # Install and customize vim

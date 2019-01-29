@@ -66,7 +66,7 @@ sudo defaults write com.apple.SoftwareUpdate ScheduleFrequency -int 1
 
 # Restore iterm2 settings
 rm -f ~/Library/Preferences/com.googlecode.iterm2.plist
-(cd $HOME/dotfiles && stow --target=.. --dir=osx iTerm2)
+(cd $HOME/dotfiles && stow --target=.. --dir=macos iTerm2)
 
 # Prevent Photos from opening automatically when devices are plugged in
 sudo defaults -currentHost write com.apple.ImageCapture disableHotPlug -bool true
