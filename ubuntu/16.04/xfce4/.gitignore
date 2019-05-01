@@ -1,0 +1,13 @@
+# Updates with state of last window position
+**/xfconf/xfce-perchannel-xml/thunar.xml
+
+# Desktop appearance
+xfce-perchannel-xml/xfce4-desktop.xml
+
+# Behavior-specific cache
+.local/share/recently-used.xbel
+
+# User-specific desktop icons
+**/desktop/icons*
+
+
