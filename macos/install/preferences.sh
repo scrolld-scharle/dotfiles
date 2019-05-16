@@ -40,6 +40,10 @@ defaults write com.apple.Finder QuitMenuItem -bool true
 # Disable the warning when changing a file extension
 defaults write com.apple.finder FXEnableExtensionChangeWarning -bool false
 
+# Set default finder location to HOME
+defaults write com.apple.finder NewWindowTarget -string "PfLo" && \
+defaults write com.apple.finder NewWindowTargetPath -string "file://${HOME}"
+
 # When performing a search, search the current folder by default
 defaults write com.apple.finder FXDefaultSearchScope -string "SCcf"
 
@@ -106,6 +110,9 @@ find "${HOME}/Library/Application Support/Dock" -name "*-*.db" -maxdepth 1 -dele
 # Desktop and UI settings
 #
 echo "Setting Desktop and other UI settings"
+
+# Set standby delay to 24h
+sudo pmset -a standbydelay 86400
 
 # Disable “natural” (Lion-style) scrolling
 defaults write NSGlobalDomain com.apple.swipescrolldirection -bool false
@@ -185,6 +192,7 @@ defaults write NSGlobalDomain NSAutomaticQuoteSubstitutionEnabled -bool false
 
 # Prevent Time Machine from offering each plugged in disk as a backup destination
 defaults write com.apple.TimeMachine DoNotOfferNewDisksForBackup -bool true
+sudo defaults write /Library/Preferences/com.apple.TimeMachine DoNotOfferNewDisksForBackup -bool true
 
 # Very fast key repeat rate
 defaults write NSGlobalDomain KeyRepeat -int 0.02

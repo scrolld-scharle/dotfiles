@@ -20,10 +20,13 @@ echo "Installing applications, security enhancements, and UI customizations"
 # Keep-alive: update existing `sudo` time stamp until finished
 while true; do sudo -n true; sleep 600s; kill -0 "$$" || exit; done 2>/dev/null &
 
+# Kill any open system prefs windows
+osascript -e 'tell application "System Preferences" to quit'
+
 # Set the timezone; see `sudo systemsetup -listtimezones` for other values
 sudo systemsetup -settimezone "America/New_York" > /dev/null
 
-HOSTNAME="macbook-pro-2009"
+HOSTNAME="macos-10-14"
 echo "Setting computer name to ${HOSTNAME}"
 sudo scutil --set ComputerName ${HOSTNAME}
 sudo scutil --set HostName ${HOSTNAME}
@@ -67,7 +70,7 @@ rm -rf \
 [[ -f $HOME/.bash_history ]] && mv $HOME/.bash_history $HOME/.bash/history
 
 # Install and customize vim
-brew install vim --with-override-system-vi
+brew install vim
 (cd $HOME/dotfiles && stow --target=.. --dir=common vim)
 [[ -f $HOME/.viminfo ]] && mv $HOME/.viminfo $HOME/.vim/
 
@@ -92,7 +95,6 @@ brew install screen
 . install/preferences.sh
 
 # Cleanup homebrew cache
-brew prune
 brew cleanup -s
 rm -rf $(brew --cache)
 brew doctor

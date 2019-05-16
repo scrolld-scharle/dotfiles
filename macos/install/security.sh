@@ -25,6 +25,11 @@ sudo defaults write /Library/Preferences/com.apple.alf loggingenabled -bool true
 sudo defaults write /Library/Preferences/com.apple.alf allowsignedenabled -bool false
 sudo /usr/libexec/ApplicationFirewall/socketfilterfw --setallowsigned off
 
+# Disable disk image verification
+defaults write com.apple.frameworks.diskimages skip-verify -bool true
+defaults write com.apple.frameworks.diskimages skip-verify-locked -bool true
+defaults write com.apple.frameworks.diskimages skip-verify-remote -bool true
+
 # Disable IR remote receiver
 sudo defaults write /Library/Preferences/com.apple.driver.AppleIRController DeviceEnabled -int 0
 
@@ -32,6 +37,9 @@ echo "Enabling other security protections"
 
 # Prevent launching of captive portal assistant (use web-browser)
 sudo defaults write /Library/Preferences/SystemConfiguration/com.apple.captive.control Active -bool false
+
+# Disable AirDrop
+defaults write com.apple.NetworkBrowser DisableAirDrop -bool YES
 
 # Disable BonJour
 sudo defaults write /System/Library/LaunchDaemons/com.apple.mDNSResponder ProgramArguments -array-add "-NoMulticastAdvertisements" || true
@@ -44,6 +52,9 @@ sudo defaults write NSGlobalDomain NSDocumentSaveNewDocumentsToCloud -bool false
 
 # Disable the crash reporter
 sudo defaults write com.apple.CrashReporter DialogType -string "none"
+
+# Enable SSH
+sudo systemsetup -setremotelogin on
 
 # Set screen lock as soon as the screensaver starts
 #sudo defaults write com.apple.screensaver askForPassword -int 1

@@ -51,14 +51,13 @@ brew install sshfs
 
 echo "Installing favorite GUI apps"
 brew cask install \
+    balenaetcher \
     beyond-compare \
     flux \
     iterm2 \
+    lastpass \
     powershell \
     pycharm \
-    thunderbird \
-    virtualbox \
-    virtualbox-extension-pack \
     vlc
 
 # Check for software updates daily, not just once per week
@@ -94,6 +93,5 @@ defaults write com.google.Chrome.canary PMPrintingExpandedStateForPrint2 -bool t
 defaults write com.apple.dock persistent-apps -array
 dockutil --add '/Applications/Launchpad.app' --position 2
 dockutil --add '/Applications/iTerm.app' --position 3
-dockutil --add '/Applications/Thunderbird.app' --position 4
 dockutil --add '/Applications/System Preferences.app' --position 5
 dockutil --add '~/Documents/' --replacing 'Documents' --view fan
