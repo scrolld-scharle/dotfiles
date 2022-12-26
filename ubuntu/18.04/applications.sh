@@ -8,6 +8,8 @@ sudo apt -y update
 sudo apt -y upgrade
 
 sudo apt install -y         \
+    ctags                   \
+    exfat-utils             \
     flameshot               \
     gajim                   \
     gnome-disk-utility      \

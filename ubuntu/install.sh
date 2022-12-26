@@ -20,12 +20,10 @@ sudo apt -y install         \
     binutils-multiarch      \
     build-essential         \
     cscope                  \
-    ctags                   \
     curl                    \
     deborphan               \
     diffutils               \
     dos2unix                \
-    exfat-utils             \
     gdb                     \
     git                     \
     git-crypt               \
