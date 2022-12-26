@@ -7,14 +7,14 @@
 set -eux
 
 ## Enable FileVault fulldisk encryption
-#echo "Enabling FileVault disk encryption"
-#fdestatus=$(sudo fdesetup status)
-#[[ "$fdestatus" == *"is Off"* && "$fdestatus" != *"but"* ]] && \
-#    sudo fdesetup enable --user ${USER}
-#
-## Evict FileVault keys from memory during hibernation
-#sudo pmset -a destroyfvkeyonstandby 1
-#sudo pmset -a hibernatemode 25
+echo "Enabling FileVault disk encryption"
+fdestatus=$(sudo fdesetup status)
+[[ "$fdestatus" == *"is Off"* && "$fdestatus" != *"but"* ]] && \
+    sudo fdesetup enable --user ${USER}
+
+# Evict FileVault keys from memory during hibernation
+sudo pmset -a destroyfvkeyonstandby 1
+sudo pmset -a hibernatemode 25
 
 # Enable firewall, logging, and stealth mode
 echo "Enabling firewall"
@@ -29,6 +29,16 @@ sudo /usr/libexec/ApplicationFirewall/socketfilterfw --setallowsigned off
 defaults write com.apple.frameworks.diskimages skip-verify -bool true
 defaults write com.apple.frameworks.diskimages skip-verify-locked -bool true
 defaults write com.apple.frameworks.diskimages skip-verify-remote -bool true
+
+# Deactivate remote management service and remote desktop
+sudo /System/Library/CoreServices/RemoteManagement/ARDAgent.app/Contents/Resources/kickstart -deactivate -stop
+sudo /System/Library/CoreServices/RemoteManagement/ARDAgent.app/Contents/Resources/kickstart -deactivate -configure -access -off
+sudo rm -rf /var/db/RemoteManagement
+sudo defaults delete /Library/Preferenences/com.apple.RemoteDesktop.plist || true
+defaults delete ~/Library/Application\ Support/Apple/Remote\ Desktop/ || true
+sudo rm -rf /Library/Application \ Support/Apple/Remote\ Desktop/
+rm -rf ~/Library/Application\ Support/Remote\ Desktop/
+rm -rf ~/Library/Containers/com.apple.RemoteDesktop
 
 # Disable IR remote receiver
 sudo defaults write /Library/Preferences/com.apple.driver.AppleIRController DeviceEnabled -int 0

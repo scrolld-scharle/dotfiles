@@ -34,19 +34,20 @@ sudo scutil --set LocalHostName ${HOSTNAME}
 sudo defaults write /Library/Preferences/SystemConfiguration/com.apple.smb.server NetBIOSName -string ${HOSTNAME}
 
 echo "Updating installed software"
-sudo softwareupdate -ia
+sudo softwareupdate -ia --restart
 
 echo "Installing xcode commandline tools"
 [[ -z $(xcode-select -p) ]] && xcode-select --install
 
 echo "Installing the homebrew kickass package manager for MacOS"
 [[ -z $(which brew) ]] && \
+    echo -e "\n" | \
     /usr/bin/ruby -e \
     "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
 brew update
 
 echo "Installing needed utilities for bootstrap"
-brew install bash coreutils dockutil stow
+brew install bash coreutils dockutil stow wget
 
 # Use the updated bash
 newshell="$(brew --prefix)/bin/bash"
@@ -85,6 +86,31 @@ brew install screen
 # Customize readline behavior
 (cd $HOME/dotfiles && stow --target=.. --dir=common readline)
 
+# Install todotxt
+(cd $HOME/dotfiles && stow --target=.. --dir=common todotxt)
+
+# Install pyenv and a handful of python versions
+if [[ -n "$MACOS_INSTALL_PYENV" ]]; then
+    [[ ! -d ~/.pyenv ]] && curl https://pyenv.run | bash
+
+    # github.com/pyenv/pyenv/issues/1746 (Build failed on macos Big Sur)
+    export CFLAGS="-I$(brew --prefix openssl)/include -I$(brew --prefix bzip2)/include -I$(brew --prefix readline)/include -I$(xcrun
+    --show-sdk-path)/usr/include"
+    export LDFLAGS="-L$(brew --prefix openssl)/lib -L$(brew --prefix readline)/lib -L$(brew --prefix zlib)/lib -L$(brew --prefix bzip2)/lib -L$(xcrun
+    --show-sdk-path)/usr/lib"
+
+    PATCH_URL=https://github.com/python/cpython/commit/8ea6353.patch\?full_index\=1
+
+    (pyenv update)
+    (pyenv install --patch 3.6.5 < <(curl -sSL ${PATCH_URL}))   # Ubuntu 18.04
+    (pyenv install 3.8.5)                                       # Ubuntu 20.04
+    (pyenv install --patch 3.6.7 < <(curl -sSL ${PATCH_URL}))   # Macos Mojave
+    (pyenv install --patch 3.7.3 < <(curl -sSL ${PATCH_URL}))   # Macos Catalina
+    (pyenv install 3.9.1)                                       # Macos Big Sur
+else
+    "Skipping pyenv install, use MACOS_INSTALL_PYENV=1 to enable"
+fi
+
 # Install and customize additional applications
 . install/applications.sh
 
@@ -95,9 +121,10 @@ brew install screen
 . install/preferences.sh
 
 # Cleanup homebrew cache
+brew prune || true
 brew cleanup -s
 rm -rf $(brew --cache)
-brew doctor
+brew doctor || true
 
 echo "***"
 echo "*** INSTALLATION COMPLETE."
