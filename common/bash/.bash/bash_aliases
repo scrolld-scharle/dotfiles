@@ -27,7 +27,9 @@ case ${OSTYPE} in
 esac
 
 alias ls='ls -bFv '${color}
-alias ll='ls -albFv '${color}
+alias ll='ls -alhbFv '${color}
+
+alias tableflip="python -c \"print(b'(\xe2\x95\xaf\xc2\xb0\xe2\x96\xa1\xc2\xb0\xef\xbc\x89\xe2\x95\xaf\xef\xb8\xb5 \xe2\x94\xbb\xe2\x94\x81\xe2\x94\xbb'.decode('utf-8'))\""
 
 #
 # -n    show line number of matching line
@@ -36,9 +38,52 @@ alias ll='ls -albFv '${color}
 alias grep='grep -n --color=auto'
 
 #
+# Easily forgettable valgrind options
+#
+alias valgrind='valgrind --leak-check=full --show-leak-kinds=all --track-origins=yes --track-fds=yes'
+
+#
+# Todo cli and completion
+#
+alias todo='todo.sh -d ~/.config/todotxt/todo.cfg'
+complete -F _todo todo
+
+#
 # Change directory aliases
 #
 alias ~='cd ~'
 alias ..='cd ..'
 alias ...='cd ../..'
 alias ....='cd ../../..'
+
+#
+# Improved 'less' output
+# From topbug.net/blog/2016/09/27/make-gnu-less-more-powerful
+# (Technically this is an export, but behaves like an alias)
+#
+# --quit-if-one-screen: exit if file can be displayed in one screen
+# --ignore-case: searches in less ignore case
+# --status-column: on left to indicate lines that match
+# --LONG-PROMPT: less perplexing prompt
+# --RAW-CONTROL-CHARS: ANSI color in raw form
+# --HILITE-UNREAD: highlight first unread line after scrolling
+# --tabs=4: assume 4 char tab width
+# --no-init: prevent screen clearing after exit
+# --window=-4: leave N lines of overlap when paging
+#
+export LESS='--quit-if-one-screen --ignore-case --status-column --LONG-PROMPT --RAW-CONTROL-CHARS --HILITE-UNREAD --tabs=4 --no-init --window=-4'
+
+#
+# Colors for less
+#
+export LESS_TERMCAP_mb=$'\E[1;31m'      # begin bold
+export LESS_TERMCAP_md=$'\E[1;36m'      # begin blink
+export LESS_TERMCAP_me=$'\E[0m'         # reset bold/blink
+export LESS_TERMCAP_so=$'\E[01;44;33m'  # begin reverse video
+export LESS_TERMCAP_se=$'\E[0m'         # reset reverse video
+export LESS_TERMCAP_us=$'\E[1;32m'      # begin underline
+export LESS_TERMCAP_ue=$'\E[0m'         # reset underline
+
+if type pygmentize >/dev/null 2>&1; then
+    export LESSCOLORIZER='pygmentize'
+fi

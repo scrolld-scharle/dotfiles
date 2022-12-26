@@ -1,0 +1,5 @@
+#
+# Environment variable specific to build machine, unfortunately named 'ubuntu'.
+#
+
+export PATH=$PATH:~/bin:~/android-toolchain/bin:/home/a/android-toolchain64/bin:/home/a/android-sdk-linux/platform-tools

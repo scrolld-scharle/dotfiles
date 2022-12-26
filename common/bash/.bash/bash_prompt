@@ -2,9 +2,6 @@
 # Bash color configuration
 #
 
-# Merge history from all shells
-PROMPT_COMMAND="history -a;$PROMPT_COMMAND"
-
 #
 # The method of detecting and declaring color capabilities in a terminal is somewhat contested.
 # Search the internet for '256 colors in vim' and the ncurses FAQ for "Making Color Work"
@@ -12,7 +9,7 @@ PROMPT_COMMAND="history -a;$PROMPT_COMMAND"
 # The terminal needs to be set explicitly in order for 256 color capability to be available.
 # The risk is that 256 color is incorrectly set on a terminal that lacks support for it.
 #
-if [[ "$COLORTERM" = "gnome-terminal" ]]; then
+if [[ "$COLORTERM" = "gnome-terminal" || "$COLORTERM" = "truecolor" || "$TERM" = "screen" ]]; then
     export TERM="xterm-256color"
 fi
 
@@ -25,15 +22,27 @@ PS1_HOST="\h"
 PS1_CWD="\w"
 DARKGREEN="\[\033[32m\]"
 LIGHTGREEN="\[\033[1;32m\]"
+LIGHTBLUE="\[\033[1;34m\]"
 DEFAULT="\[\033[0m\]"
 
-export PS1="${DARKGREEN}${PS1_USER}@${PS1_HOST} ${LIGHTGREEN}${PS1_CWD}${DEFAULT}$ "
+GIT_PS1_SHOWCOLORHINTS=true
+GIT_PS1_SHOWDIRTYSTATE=true
+
+prompt="${LIGHTGREEN}${PS1_USER}@${PS1_HOST} ${LIGHTBLUE}${PS1_CWD}${DEFAULT}"
+
+if type -t __git_ps1 >/dev/null; then
+    PROMPT_COMMAND='__git_ps1 "${prompt}" "$ "'
+else
+    PS1="${prompt}$ "
+fi
+
+# Merge history from all shells
+PROMPT_COMMAND="history -a;${PROMPT_COMMAND:+${PROMPT_COMMAND} ;}"
 
 #
 # Set the PROMPT_COMMAND to calculate CWD (to be used by GNU Screen)
 # When used without SCREEN, the prompt looks screwy, so only set if the WINDOW env variable is present
 #
 if [[ -n "${WINDOW}" ]]; then
-    PROMPT_COMMAND='/bin/echo -ne "\033k\033\134\033k`basename ${PWD}`\033\134"'
-    PROMPT_COMMAND="history -a;${PROMPT_COMMAND:+${PROMPT_COMMAND} ;}";
+    PROMPT_COMMAND="${PROMPT_COMMAND}"'/bin/echo -ne "\033k\033\134\033k"$(basename "${PWD}")"\033\134"'
 fi

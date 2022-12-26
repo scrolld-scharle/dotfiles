@@ -1,0 +1,9 @@
+#
+# Machine-specific bash exported environment variables
+#
+
+NAME=$(hostname)
+[[ -d ~/.bash/bash_exports.d/${NAME} && -f ~/.bash/bash_exports.d/${NAME}/bash_exports ]] \
+    && . ~/.bash/bash_exports.d/${NAME}/bash_exports
+
+export PATH=$PATH:~/.local/bin
