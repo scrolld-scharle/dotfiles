@@ -5,6 +5,9 @@
 # Include system-wide settings
 $include /etc/inputrc
 
+# Do not preserve newlines when pasting multi-line commands
+set enable-bracketed-paste on
+
 # Turn off beep for tab-completion
 set bell-style none
 
@@ -23,6 +26,9 @@ set completion-query-items 200
 # Ignore case in completions
 set completion-ignore-case on
 
+# Use ellipsis to mask portions of long filenames that match
+set completion-prefix-display-length 3
+
 # Append a '/' to completed directory symlinks
 set mark-symlinked-directories on
 
@@ -39,3 +45,6 @@ set skip-completed-text on
 "\e[B": history-search-forward
 "\e[A": history-search-backward
 
+# Home/End keys
+"\e[1~": beginning-of-line
+"\e[4~": end-of-line
