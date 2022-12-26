@@ -1,10 +1,20 @@
 [global_config]
-  always_split_with_profile = True
   focus = mouse
-  hide_from_taskbar = True
-  putty_paste_style = True
   window_state = fullscreen
+  always_split_with_profile = True
+  putty_paste_style = True
 [keybindings]
+[profiles]
+  [[default]]
+    cursor_color = "#aaaaaa"
+    font = Liberation Mono 10
+    show_titlebar = False
+    scrollbar_position = hidden
+    scrollback_lines = 25000
+    use_system_font = False
+    use_theme_colors = True
+    copy_on_selection = True
+    rewrap_on_resize = False
 [layouts]
   [[default]]
     [[[child1]]]
@@ -14,13 +24,3 @@
       parent = ""
       type = Window
 [plugins]
-[profiles]
-  [[default]]
-    copy_on_selection = True
-    cursor_color = "#aaaaaa"
-    font = Liberation Mono 10
-    scrollback_lines = 25000
-    scrollbar_position = hidden
-    show_titlebar = False
-    use_system_font = False
-    use_theme_colors = True

@@ -4,23 +4,26 @@
 # Ubuntu 18.04 specific configuration
 #
 
-set -eux
+set -eu
 
-# Xfce4
-rm -rf $HOME/.config/xfce4 || /bin/true
-(cd $HOME/dotfiles && stow --target=.. --dir=ubuntu/18.04 xfce4)
+rm -f ~/.dmrc
 
-# Terminator
-(cd $HOME/dotfiles && stow --target=.. --dir=ubuntu/18.04 terminator)
+apps="autostart flameshot remmina redshift terminator xfce4"
+for app in $apps; do
+    rm -rf $HOME/.config/${app} || /bin/true
+    (cd $HOME/dotfiles && stow --target=.. --dir=ubuntu/18.04 ${app})
+done
 
-# Sign the virtualbox driver for EFI Secure Boot. The Ubuntu-provided
-# package would do this automatically, bug this was obtained from
-# oracle's PPA. It will require a reboot.
-sudo openssl req -new -x509 -newkey rsa:2048 -keyout /root/vboxdrv_signing.priv -outform DER -out /root/vboxdrv_signing.der -nodes -days 36500 -subj "/CN=JigsawDriverSign/"
-sudo  /usr/src/linux-headers-$(uname -r)/scripts/sign-file sha256 /root/vboxdrv_signing.priv /root/vboxdrv_signing.der $(modinfo -n vboxdrv)
-sudo mokutil --import /root/vboxdrv_signing.der
+#
+# Plumb the remmina snap
+#
+sudo snap connect remmina:avahi-observe :avahi-observe
+sudo snap connect remmina:cups-control :cups-control
+sudo snap connect remmina:mount-observe :mount-observe
+sudo snap connect remmina:password-manager-service :password-manager-service
 
-
-echo "***"
-echo "REBOOT REQUIRED TO ENROLL MOK"
-echo "***"
+#
+# Fix for Dell touchpads registering two separate devices
+#
+sudo rm /usr/share/X11/xorg.conf.d/51-synaptics-quirks.conf
+(cd $HOME/dotfiles && sudo stow --target=/usr/ --dir=ubuntu/18.04 xorg)
