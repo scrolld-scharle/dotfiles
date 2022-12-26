@@ -1,3 +1,7 @@
+
+# Set TERM env variable
+term screen-256color
+
 # Disable copyright information
 startup_message off
 
