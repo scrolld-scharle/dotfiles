@@ -1,11 +1,13 @@
 [user]
-	name = developer
-	email = developer@home.com
+    name = developer
+    email = developer@home.com
 [push]
-	default = matching
+    default = matching
 [branch]
-	autosetuprebase = always
+    autosetuprebase = always
 [diff]
-	submodule = log
+    submodule = log
 [stats]
-	submodulesummary = 1
+    submodulesummary = 1
+[core]
+    editor=vim
