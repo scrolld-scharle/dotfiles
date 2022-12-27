@@ -152,7 +152,9 @@ fi
 [[ -f $HOME/.ssh/id_rsa.pub ]] && chmod 644 ~/.ssh/id_rsa.pub
 (cd $HOME/dotfiles && stow --target=.. --dir=common ssh)
 
-if [[ -n "$UBUNTU_INSTALL_PYENV" ]]; then
+# Avoid an unbound variable error
+UBUNTU_INSTALL_PYENV_IS_SET=${UBUNTU_INSTALL_PYENV:-}
+if [[ -n ${UBUNTU_INSTALL_PYENV_IS_SET} ]]; then
     # Install and customize pyenv
     [[ ! -d ~/.pyenv ]] && curl https://pyenv.run | bash
     (pyenv update)
@@ -195,6 +197,6 @@ EOF
 fi
 
 sudo deborphan | xargs sudo apt -y remove --purge
-sudo apt autoremove
-sudo apt purge
-sudo apt clean
+sudo apt -y autoremove
+sudo apt -y purge
+sudo apt -y clean
