@@ -37,10 +37,10 @@ xfconf-query -c xfce4-keyboard-shortcuts -p "/commands/custom/Print" --create --
 xfconf-query -c xfce4-keyboard-shortcuts -p "/commands/custom/Super_L" --create --type string --set "xfce4-find-cursor"
 
 # Theme and desktop preferences
-xfconf-query -c xfwm4 -p "/general/workspace_count" --create --type int --set 4
+xfconf-query -c xfwm4 -p "/general/workspace_count" --set 4
 xfconf-query -c xfwm4 -p "/general/cycle_workspaces" --set true
 xfconf-query -c xfwm4 -p "/general/wrap_cycle" --set false
-xfconf-query -c xfwm4 -p "/general/prevent_focus_stealing" --create --type bool --set true
+xfconf-query -c xfwm4 -p "/general/prevent_focus_stealing" --set true
 xfconf-query -c xfwm4 -p "/Net/ThemeName" --set "Greybird-dark"
 
 # Power manager on battery and AC
@@ -51,15 +51,23 @@ xfconf-query -c xfce4-power-manager -p "/xfce4-power-manager/blank-on-ac" --set 
 xfconf-query -c xfce4-power-manager -p "/xfce4-power-manager/dpms-on-ac-sleep" --set 0
 xfconf-query -c xfce4-power-manager -p "/xfce4-power-manager/dpms-on-ac-off" --set 0
 
-# Workspace switcher and logout widget
-#xfce4-panel --add=pager # Determine how to make it 4 desktops
-#xfce4-panel --add=separator
-#xfce4-panel --add=power_logout_thingy
-#xfce4-panel --add=separator
+# Add workspace switcher and logout action widget to top bar
+xfce4-panel --add=pager         # ID 11
+xfce4-panel --add=actions       # ID 12
+xfce4-panel --add=separator     # ID 13
+xfce4-panel --add=separator     # ID 14
+xfce4-panel --add=separator     # ID 15
 
-#Modify the order of "panel-0" (the top bar) by atomically resetting the list on /panels/panel-0/plugin-ids
+xfconf-query -c xfce4-panel -p "/plugins/plugin-10/digital-format" --set "%a %d %bm %H:%M"
+xfconf-query -c xfce4-panel -p "/plugins/plugin-10/timezone" --set "EST"
 
-## Wallpapers
+# This is a bit fragile, each new panel gets a new ID so assume the additions above start at 11
+# Also setting a list on the commandline is kludgey.
+xfconf-query -c xfce4-panel -p "/panels/panel-0/plugin-ids" \
+    --set 1  --set 2  --set 3  --set 4  \
+    --set 11 --set 13 --set 5  --set 6  \
+    --set 7  --set 8  --set 9  --set 14 \
+    --set 10 --set 13 --set 12
 
-
+## TODO: Wallpapers
 
