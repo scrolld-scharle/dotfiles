@@ -2,8 +2,14 @@
 # Customizations for the DELL XPS 15 7590 Laptop
 #
 
-# Set resolution to something approaching readable
-sudo xrandr --output eDP-1 --mode 2560x1440
+
+#
+# Setting a persistent resolution is tricky, xrandr is ephemeral.
+# The display settings app needs to be opened to setup initial xfconf values
+# at which time the values can be set persistently.
+xrandr -s 2560x1440
+(xfce4-display-settings &) && sleep 2s && pkill --signal SIGKILL xfce4-display
+xfconf-query -c displays -p /Default/eDP-1/Resolution --create --type string --set "2560x1440"
 
 #
 # ACPI tables are broken for brightness control
