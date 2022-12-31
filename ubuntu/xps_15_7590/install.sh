@@ -2,7 +2,6 @@
 # Customizations for the DELL XPS 15 7590 Laptop
 #
 
-
 #
 # Setting a persistent resolution is tricky, xrandr is ephemeral.
 # The display settings app needs to be opened to setup initial xfconf values
@@ -20,3 +19,13 @@ xfconf-query -c displays -p /Default/eDP-1/Resolution --create --type string --s
 sudo add-apt-repository -y ppa:apandada1/brightness-controller
 sudo apt -y update
 sudo apt install -y brightness-controller
+
+#
+# Fix for Dell touchpads registering three separate devices
+#
+xfconf-query -c pointers -p "/PS2_Synaptics_Touchpad/Properties/Device_Enabled" --set 0 || true
+xfconf-query -c pointers -p "/SYNA239300_06CB7A13_Mouse/Properties/Device_Enabled" --set 0 || true
+
+# Fix screen flickering for Gen9 Intel processors (?!)
+sudo sed -E -i 's/(GRUB_CMDLINE_LINUX_DEFAULT)=\"(.*)\"/\1=\"\2 i915.enable_dc=0 intel_idle.max_cstate=2\"/g' /etc/default/grub
+update-grub
