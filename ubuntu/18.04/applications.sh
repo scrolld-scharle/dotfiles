@@ -11,7 +11,6 @@ sudo apt install -y         \
     ctags                   \
     exfat-utils             \
     flameshot               \
-    gajim                   \
     gnome-disk-utility      \
     google-chrome-stable    \
     gvfs                    \

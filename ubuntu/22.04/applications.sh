@@ -8,18 +8,18 @@ sudo apt -y update
 sudo apt -y upgrade
 
 sudo apt install -y         \
-    universal-ctags         \
     exfatprogs              \
     flameshot               \
-    gajim                   \
     gnome-disk-utility      \
     google-chrome-stable    \
     gvfs                    \
     redshift                \
     redshift-gtk            \
     snap                    \
+    universal-ctags         \
     virtualbox
 
 sudo snap install clion --classic
+sudo snap install element-desktop
 sudo snap install remmina       # RDP client
 sudo snap install vlc

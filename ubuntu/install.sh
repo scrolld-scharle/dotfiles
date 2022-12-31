@@ -16,6 +16,7 @@ sudo apt -y install localepurge
 
 sudo apt -y install         \
     adb                     \
+    apt-transport-https     \
     autofs                  \
     binutils-multiarch      \
     build-essential         \
