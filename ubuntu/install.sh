@@ -25,6 +25,7 @@ sudo apt -y install         \
     deborphan               \
     diffutils               \
     dos2unix                \
+    fd-find                 \
     gdb                     \
     git                     \
     git-crypt               \
@@ -108,8 +109,7 @@ sudo sed -i 's/kernel.sysrq = .*/kernel.sysrq = 1/g' /etc/sysctl.d/10-magic-sysr
 # Customize git
 (cd $HOME/dotfiles && stow --target=.. --dir=common git)
 
-# Customize bash, anything referred to by user bash
-# customization scripts should be installed here.
+# Customize bash, anything referred to by user bash scripts should be installed here.
 rm -f $HOME/.bashrc
 rm -f $HOME/.bash_profile
 rm -f $HOME/.bash_logout
