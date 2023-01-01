@@ -82,8 +82,6 @@ version=$(lsb_release -sr)
 scriptdir=$(dirname "$0")
 versiondir="${scriptdir}/${version}"
 
-mkdir -p ~/.local/bin
-
 # Install any version-specific applications
 if [ -d ${versiondir} ]; then
     . ${versiondir}/applications.sh

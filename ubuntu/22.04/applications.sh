@@ -23,3 +23,6 @@ sudo snap install clion --classic
 sudo snap install element-desktop
 sudo snap install remmina       # RDP client
 sudo snap install vlc
+
+# Cleanup the duplicate entry that is created
+sudo rm -rf /etc/apt/sources.list.d/archive_uri-http_dl_google_com_linux_chrome*
