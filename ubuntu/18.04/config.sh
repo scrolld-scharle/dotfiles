@@ -8,7 +8,7 @@ set -eu
 
 rm -f ~/.dmrc
 
-apps="autostart flameshot remmina redshift terminator"
+apps="autostart flameshot remmina redshift terminator variety"
 for app in $apps; do
     rm -rf $HOME/.config/${app} || /bin/true
     (cd $HOME/dotfiles && stow --target=.. --dir=ubuntu/18.04 ${app})

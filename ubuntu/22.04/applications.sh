@@ -18,6 +18,7 @@ sudo apt install -y         \
     redshift-gtk            \
     snap                    \
     universal-ctags         \
+    variety                 \
     virtualbox
 
 sudo snap install clion --classic
