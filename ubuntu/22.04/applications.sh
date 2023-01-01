@@ -13,6 +13,7 @@ sudo apt install -y         \
     gnome-disk-utility      \
     google-chrome-stable    \
     gvfs                    \
+    net-tools               \
     redshift                \
     redshift-gtk            \
     snap                    \
