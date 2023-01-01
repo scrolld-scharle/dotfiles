@@ -56,6 +56,7 @@ xfconf-query -c xfwm4 -p "/general/workspace_count" --set 4
 xfconf-query -c xfwm4 -p "/general/cycle_workspaces" --set true
 xfconf-query -c xfwm4 -p "/general/wrap_cycle" --set false
 xfconf-query -c xfwm4 -p "/general/prevent_focus_stealing" --set true
+xfconf-query -c thunar-volman -p "/autobrowse/enable" --set false
 xfconf-query -c xsettings -p "/Net/ThemeName" --set "Greybird-dark"
 
 # Power manager on battery and AC
