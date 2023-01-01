@@ -30,7 +30,7 @@ sudo snap connect remmina:password-manager-service :password-manager-service
 # Prevent the super key from auto-binding to raise the start menu
 cat >|~/.config/autostart/xcape-super-binding.desktop << EOF
 [Desktop Entry]
-hidden=true
+Hidden=true
 EOF
 
 # Application super-key (Windows key) shortcuts
@@ -43,11 +43,13 @@ xfconf-query -c xfce4-keyboard-shortcuts -p "/commands/custom/<Alt>F3" --create 
 
 # Print screen application and cursor highlight keyboard shortcuts
 xfconf-query -c xfce4-keyboard-shortcuts -p "/commands/custom/Print" --create --type string --set "flameshot gui"
-xfconf-query -c xfce4-keyboard-shortcuts -p "/commands/custom/Super_L" --create --type string --set "xfce4-find-cursor"
+xfconf-query -c xfce4-keyboard-shortcuts -p "/commands/custom/<Super>space" --create --type string --set "xfce4-find-cursor"
 
 # Workspace and window movement
 xfconf-query -c xfce4-keyboard-shortcuts -p "/xfwm4/custom/<Primary><Super>Left" --create --type string --set "left_workspace_key"
 xfconf-query -c xfce4-keyboard-shortcuts -p "/xfwm4/custom/<Primary><Super>Right" --create --type string --set "right_workspace_key"
+xfconf-query -c xfce4-keyboard-shortcuts -p "/xfwm4/custom/<Primary><Alt>Left" --create --type string --set "true"      # Cannot be same as above
+xfconf-query -c xfce4-keyboard-shortcuts -p "/xfwm4/custom/<Primary><Alt>Right" --create --type string --set "true"
 xfconf-query -c xfce4-keyboard-shortcuts -p "/xfwm4/custom/<Shift><Super>Left" --create --type string --set "move_window_left_workspace_key"
 xfconf-query -c xfce4-keyboard-shortcuts -p "/xfwm4/custom/<Shift><Super>Right" --create --type string --set "move_window_right_workspace_key"
 
@@ -67,23 +69,25 @@ xfconf-query -c xfce4-power-manager -p "/xfce4-power-manager/blank-on-ac" --set 
 xfconf-query -c xfce4-power-manager -p "/xfce4-power-manager/dpms-on-ac-sleep" --set 0
 xfconf-query -c xfce4-power-manager -p "/xfce4-power-manager/dpms-on-ac-off" --set 0
 
-# Add workspace switcher and logout action widget to top bar
-xfce4-panel --add=pager         # ID 11
-xfce4-panel --add=actions       # ID 12
-xfce4-panel --add=separator     # ID 13
-xfce4-panel --add=separator     # ID 14
-xfce4-panel --add=separator     # ID 15
-
 xfconf-query -c xfce4-panel -p "/plugins/plugin-10/digital-format" --set "%a %d %b %H:%M"
 xfconf-query -c xfce4-panel -p "/plugins/plugin-10/timezone" --create --type string --set "EST"
 
-# This is a bit fragile, each new panel gets a new ID so assume the additions above start at 11
-# Also setting a list on the commandline is kludgey.
-xfconf-query -c xfce4-panel -p "/panels/panel-0/plugin-ids" \
-    --set 1  --set 2  --set 3  --set 4  \
-    --set 11 --set 13 --set 5  --set 6  \
-    --set 7  --set 8  --set 9  --set 14 \
-    --set 10 --set 13 --set 12
+# Add workspace switcher and logout action widget to top bar.
+# Each new panel gets a new ID so confirm that the additions above start at 11.
+panel_count=$(xfconf-query -c xfce4-panel -p "/panels/panel-0/plugin-ids" | tail -n +3 | wc -l)
+if [ "${panel_count}" -lt "11" ]; then
+    xfce4-panel --add=pager         # ID 11
+    xfce4-panel --add=actions       # ID 12
+    xfce4-panel --add=separator     # ID 13
+    xfce4-panel --add=separator     # ID 14
+    xfce4-panel --add=separator     # ID 15
+
+    xfconf-query -c xfce4-panel -p "/panels/panel-0/plugin-ids" \
+        --set 1  --set 2  --set 3  --set 4  \
+        --set 11 --set 13 --set 5  --set 6  \
+        --set 7  --set 8  --set 9  --set 14 \
+        --set 10 --set 13 --set 12
+fi
 
 ## TODO: Wallpapers
 
