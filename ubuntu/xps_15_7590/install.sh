@@ -23,7 +23,7 @@ sudo apt install -y brightness-controller
 #
 # Fix for Dell touchpads registering three separate devices
 #
-xfconf-query -c pointers -p "/PS2_Synaptics_Touchpad/Properties/Device_Enabled" --create --type int --set 0
+xfconf-query -c pointers -p "/PS2_Synaptics_TouchPad/Properties/Device_Enabled" --create --type int --set 0
 xfconf-query -c pointers -p "/SYNA239300_06CB7A13_Mouse/Properties/Device_Enabled" --create --type int --set 0
 
 # Fix screen flickering for Gen9 Intel processors (?!)
