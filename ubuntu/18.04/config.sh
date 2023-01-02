@@ -60,6 +60,11 @@ xfconf-query -c xfwm4 -p "/general/wrap_cycle" --set false
 xfconf-query -c xfwm4 -p "/general/prevent_focus_stealing" --set true
 xfconf-query -c thunar-volman -p "/autobrowse/enable" --set false
 xfconf-query -c xsettings -p "/Net/ThemeName" --set "Greybird-dark"
+xfconf-query -c xfce4-desktop -p "/desktop-icons/primary" --set true
+xfconf-query -c xfce4-desktop -p "/desktop-icons/file-icons/show-home" --set false
+xfconf-query -c xfce4-desktop -p "/desktop-icons/file-icons/show-trash" --set false
+xfconf-query -c xfce4-desktop -p "/desktop-icons/file-icons/show-filesystem" --set true
+xfconf-query -c xfce4-desktop -p "/desktop-icons/file-icons/show-removable" --set true
 
 # Power manager on battery and AC
 xfconf-query -c xfce4-power-manager -p "/xfce4-power-manager/blank-on-battery" --set 10
@@ -73,7 +78,7 @@ xfconf-query -c xfce4-panel -p "/plugins/plugin-10/digital-format" --set "%a %d 
 xfconf-query -c xfce4-panel -p "/plugins/plugin-10/timezone" --create --type string --set "EST"
 
 # Add workspace switcher and logout action widget to top bar.
-# Each new panel gets a new ID so confirm that the additions above start at 11.
+# Each new panel gets a new ID so confirm that the additions start at 11.
 panel_count=$(xfconf-query -c xfce4-panel -p "/panels/panel-0/plugin-ids" | tail -n +3 | wc -l)
 if [ "${panel_count}" -lt "11" ]; then
     xfce4-panel --add=pager         # ID 11
@@ -89,5 +94,13 @@ if [ "${panel_count}" -lt "11" ]; then
         --set 10 --set 13 --set 12
 fi
 
-## TODO: Wallpapers
+# Setup wallpapers if available.
+# Kinda lame: just look for wallpapers.tar.xz next to parent directory of dotfiles
+script_dir=$(dirname $(reaadlink $0))
+wallpapers=${script_dir}/../../wallpapers.tar.xz
+
+if [ -f ${wallpapers} ]; then
+    cp ${wallpapers} ~/Pictures/
+    (cd ~/Pictures && tar -xvpf $(basename ${wallpapers}))
+fi
 

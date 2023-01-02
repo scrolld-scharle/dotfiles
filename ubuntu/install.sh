@@ -195,6 +195,16 @@ EOF
     fi
 fi
 
+# Setup wallpapers if available.
+# Kinda lame: just look for wallpapers.tar.xz next to parent directory of dotfiles
+script_dir=$(dirname $(readlink -f $0))
+wallpapers=${script_dir}/../../wallpapers.tar.xz
+
+if [ -f ${wallpapers} ]; then
+    cp ${wallpapers} ~/Pictures/
+    (cd ~/Pictures && tar -xvpf $(basename ${wallpapers}))
+fi
+
 sudo deborphan | xargs sudo apt -y remove --purge
 sudo apt -y autoremove
 sudo apt -y purge
