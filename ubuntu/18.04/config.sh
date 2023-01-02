@@ -27,12 +27,6 @@ sudo snap connect remmina:password-manager-service :password-manager-service
 # These properties manifest as XML under $XDG_CONFIG_DIR/xfce4/xfconf/xfce4-perchannel-xml.
 #
 
-# Prevent the super key from auto-binding to raise the start menu
-cat >|~/.config/autostart/xcape-super-binding.desktop << EOF
-[Desktop Entry]
-Hidden=true
-EOF
-
 # Application super-key (Windows key) shortcuts
 xfconf-query -c xfce4-keyboard-shortcuts -p "/commands/custom/<Super>1" --create --type string --set "terminator"
 xfconf-query -c xfce4-keyboard-shortcuts -p "/commands/custom/<Super>2" --create --type string --set "google-chrome"
@@ -58,9 +52,9 @@ xfconf-query -c xfwm4 -p "/general/workspace_count" --set 4
 xfconf-query -c xfwm4 -p "/general/cycle_workspaces" --set true
 xfconf-query -c xfwm4 -p "/general/wrap_cycle" --set false
 xfconf-query -c xfwm4 -p "/general/prevent_focus_stealing" --set true
-xfconf-query -c thunar-volman -p "/autobrowse/enable" --set false
+xfconf-query -c thunar-volman -p "/autobrowse/enabled" --set false
 xfconf-query -c xsettings -p "/Net/ThemeName" --set "Greybird-dark"
-xfconf-query -c xfce4-desktop -p "/desktop-icons/primary" --set true
+xfconf-query -c xfce4-desktop -p "/desktop-icons/primary" --create --type bool --set true
 xfconf-query -c xfce4-desktop -p "/desktop-icons/file-icons/show-home" --set false
 xfconf-query -c xfce4-desktop -p "/desktop-icons/file-icons/show-trash" --set false
 xfconf-query -c xfce4-desktop -p "/desktop-icons/file-icons/show-filesystem" --set true
@@ -92,15 +86,5 @@ if [ "${panel_count}" -lt "11" ]; then
         --set 11 --set 13 --set 5  --set 6  \
         --set 7  --set 8  --set 9  --set 14 \
         --set 10 --set 13 --set 12
-fi
-
-# Setup wallpapers if available.
-# Kinda lame: just look for wallpapers.tar.xz next to parent directory of dotfiles
-script_dir=$(dirname $(reaadlink $0))
-wallpapers=${script_dir}/../../wallpapers.tar.xz
-
-if [ -f ${wallpapers} ]; then
-    cp ${wallpapers} ~/Pictures/
-    (cd ~/Pictures && tar -xvpf $(basename ${wallpapers}))
 fi
 

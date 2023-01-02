@@ -209,3 +209,6 @@ sudo deborphan | xargs sudo apt -y remove --purge
 sudo apt -y autoremove
 sudo apt -y purge
 sudo apt -y clean
+
+echo "+ SUCCESSFUL INSTALL"
+echo "+ YOU MAY NEED TO LOGOUT AND/OR REBOOT FOR ALL CHANGES TO TAKE EFFECT"

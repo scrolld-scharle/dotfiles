@@ -28,4 +28,4 @@ xfconf-query -c pointers -p "/SYNA239300_06CB7A13_Mouse/Properties/Device_Enable
 
 # Fix screen flickering for Gen9 Intel processors (?!)
 sudo sed -E -i 's/(GRUB_CMDLINE_LINUX_DEFAULT)=\"(.*)\"/\1=\"\2 i915.enable_dc=0 intel_idle.max_cstate=2\"/g' /etc/default/grub
-update-grub
+sudo update-grub
