@@ -14,6 +14,7 @@ sudo apt install -y         \
     google-chrome-stable    \
     gvfs                    \
     net-tools               \
+    ristretto               \
     redshift                \
     redshift-gtk            \
     snap                    \
