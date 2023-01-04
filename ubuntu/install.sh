@@ -36,6 +36,7 @@ sudo apt -y install         \
     gvfs                    \
     iperf                   \
     ipython3                \
+    keepass2                \
     kleopatra               \
     libbz2-dev              \
     libffi-dev              \
