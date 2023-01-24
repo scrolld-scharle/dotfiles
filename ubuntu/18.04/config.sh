@@ -8,7 +8,7 @@ set -eu
 
 rm -f ~/.dmrc
 
-apps="autostart flameshot remmina redshift terminator variety"
+apps="autostart flameshot keepass2 remmina redshift terminator variety"
 for app in $apps; do
     rm -rf $HOME/.config/${app} || /bin/true
     (cd $HOME/dotfiles && stow --target=.. --dir=ubuntu/18.04 ${app})
@@ -21,6 +21,18 @@ sudo snap connect remmina:avahi-observe :avahi-observe
 sudo snap connect remmina:cups-control :cups-control
 sudo snap connect remmina:mount-observe :mount-observe
 sudo snap connect remmina:password-manager-service :password-manager-service
+
+# Setup Visual Studio Code extensions, if available.
+# Kinda lame: just look for vsix.tar.xz next to parent directory of dotfiles
+script_dir=$(dirname $(readlink -f $0))
+vsix=${script_dir}/../../vsix.tar.xz
+
+if [ -f ${vsix} ]; then
+    mkdir -p ~/src/
+    cp ${vsix} ~/src/
+    (cd ~/src && tar -xvpf $(basename ${vsix}))
+    for v in $(ls ~/src/vsix); do echo $v; code --install-extension ~/src/vsix/$v; done
+fi
 
 #
 # Directly set customizations, preferences, and keyboard shortcuts.

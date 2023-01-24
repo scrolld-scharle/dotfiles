@@ -20,6 +20,6 @@ sudo apt install -y         \
     snap                    \
     virtualbox
 
-sudo snap install clion --classic
+sudo snap install code --classic
 sudo snap install remmina       # RDP client
 sudo snap install vlc
