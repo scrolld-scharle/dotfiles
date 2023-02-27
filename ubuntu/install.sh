@@ -25,10 +25,10 @@ sudo apt -y install         \
     deborphan               \
     diffutils               \
     dos2unix                \
+    expect                  \
     fd-find                 \
     gdb                     \
     git                     \
-    git-crypt               \
     glibc-doc               \
     gpg                     \
     gparted                 \
@@ -45,6 +45,7 @@ sudo apt -y install         \
     liblz-dev               \
     liblzma5                \
     liblzma-dev             \
+    libnss3-tools           \
     libreadline-dev         \
     libssl-dev              \
     libsqlite3-dev          \
@@ -59,18 +60,14 @@ sudo apt -y install         \
     python3-venv            \
     rsync                   \
     scdaemon                \
-    screen                  \
     silversearcher-ag       \
     ssh                     \
-    sshfs                   \
-    screen                  \
     socat                   \
     sqlite3                 \
     stow                    \
     strace                  \
     tree                    \
     terminator              \
-    thunderbird             \
     tmux                    \
     unzip                   \
     wget                    \
@@ -128,82 +125,12 @@ rm -f $HOME/.inputrc
 rm -f $HOME/.gdbinit
 (cd $HOME/dotfiles && stow --target=.. --dir=common gdb)
 
-# Customize screen and tmux
-(cd $HOME/dotfiles && stow --target=.. --dir=ubuntu screen)
+# Customize tmux
 (cd $HOME/dotfiles && stow --target=.. --dir=ubuntu tmux)
-
-# Install todotxt
-(cd $HOME/dotfiles && stow --target=.. --dir=common todotxt)
-
-[[ -f $HOME/dotfiles/common/gpg/pubkeys.asc ]] && gpg --import $HOME/dotfiles/common/gpg/pubkeys.asc
-
-#
-# Unlock the encrypted data, if possible
-#
-if ! (cd $HOME/dotfiles && git-crypt unlock); then
-    echo "WARNING: Unable to decrypt sensitive key files. Add needed PGP keypair to gpg-agent."
-else
-    gpg --import $HOME/dotfiles/common/gpg/privkeys.asc
-fi
-
-# Fix ssh resource permisions and stow custom ssh config
-[[ -d $HOME/.ssh ]] && chmod 700 ~/.ssh
-[[ -f $HOME/.ssh/id_rsa ]] && chmod 600 ~/.ssh/id_rsa
-[[ -f $HOME/.ssh/id_rsa.pub ]] && chmod 644 ~/.ssh/id_rsa.pub
-(cd $HOME/dotfiles && stow --target=.. --dir=common ssh)
-
-# Avoid an unbound variable error
-UBUNTU_INSTALL_PYENV_IS_SET=${UBUNTU_INSTALL_PYENV:-}
-if [[ -n ${UBUNTU_INSTALL_PYENV_IS_SET} ]]; then
-    # Install and customize pyenv
-    [[ ! -d ~/.pyenv ]] && curl https://pyenv.run | bash
-    (pyenv update)
-    (pyenv install 3.6.5)   # Ubuntu 18.04
-    (pyenv install 3.8.5)   # Ubuntu 20.04
-    (pyenv install 3.6.7)   # Macos Mojave
-    (pyenv install 3.7.3)   # Macos Catalina
-    (pyenv install 3.9.1)   # Macos Big Sur
-    (pyenv install 3.8.9)   # Macos Monterey
-else
-    echo "Skipping pyenv install. Use UBUNTU_INSTALL_PYENV=1 to enable"
-fi
 
 # Perform version-specific customization
 if [ -d ${versiondir} ]; then
     . ${versiondir}/config.sh
-fi
-
-# Configure automounts
-if [[ -d ubuntu/autofs/etc ]]; then
-    sudo mkdir -p /import
-    sudo bash -c "echo '/import /etc/auto.import uid=1000,gid=1000,--timeout=30,--ghost' >> /etc/auto.master"
-    (cd $HOME/dotfiles && sudo cp -prf ubuntu/autofs/etc/auto.* /etc/)
-
-    sudo mkdir -p /root/.ssh
-
-    if [ -f $HOME/.ssh/id_rsa ]; then
-        sudo cp -prf /home/developer/.ssh/id_rsa /root/.ssh/developer.red.id_rsa
-        sudo chmod 600 /root/.ssh/developer.red.id_rsa
-        sudo ssh-keygen -p -f /root/.ssh/developer.red.id_rsa
-
-        sudo bash -c "cat >| /root/.ssh/config" << EOF
-# This defeats MITM detection, but makes auto sshfs mounts easier
-UserKnownHostsFile=/dev/null
-StrictHostKeyChecking=no
-EOF
-
-        sudo service autofs restart
-    fi
-fi
-
-# Setup wallpapers if available.
-# Kinda lame: just look for wallpapers.tar.xz next to parent directory of dotfiles
-script_dir=$(dirname $(readlink -f $0))
-wallpapers=${script_dir}/../../wallpapers.tar.xz
-
-if [ -f ${wallpapers} ]; then
-    cp ${wallpapers} ~/Pictures/
-    (cd ~/Pictures && tar -xvpf $(basename ${wallpapers}))
 fi
 
 sudo deborphan | xargs sudo apt -y remove --purge

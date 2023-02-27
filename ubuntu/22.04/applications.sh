@@ -19,8 +19,7 @@ sudo apt install -y         \
     redshift-gtk            \
     snap                    \
     universal-ctags         \
-    variety                 \
-    virtualbox
+    variety
 
 sudo snap install clion --classic
 sudo snap install element-desktop

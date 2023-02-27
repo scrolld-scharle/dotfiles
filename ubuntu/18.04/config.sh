@@ -22,18 +22,6 @@ sudo snap connect remmina:cups-control :cups-control
 sudo snap connect remmina:mount-observe :mount-observe
 sudo snap connect remmina:password-manager-service :password-manager-service
 
-# Setup Visual Studio Code extensions, if available.
-# Kinda lame: just look for vsix.tar.xz next to parent directory of dotfiles
-script_dir=$(dirname $(readlink -f $0))
-vsix=${script_dir}/../../vsix.tar.xz
-
-if [ -f ${vsix} ]; then
-    mkdir -p ~/src/
-    cp ${vsix} ~/src/
-    (cd ~/src && tar -xvpf $(basename ${vsix}))
-    for v in $(ls ~/src/vsix); do echo $v; code --install-extension ~/src/vsix/$v; done
-fi
-
 #
 # Directly set customizations, preferences, and keyboard shortcuts.
 # These properties manifest as XML under $XDG_CONFIG_DIR/xfce4/xfconf/xfce4-perchannel-xml.
@@ -63,7 +51,6 @@ xfconf-query -c xfce4-keyboard-shortcuts -p "/xfwm4/custom/<Shift><Super>Right" 
 xfconf-query -c xfwm4 -p "/general/workspace_count" --set 4
 xfconf-query -c xfwm4 -p "/general/cycle_workspaces" --set true
 xfconf-query -c xfwm4 -p "/general/wrap_cycle" --set false
-xfconf-query -c xfwm4 -p "/general/prevent_focus_stealing" --set true
 xfconf-query -c thunar-volman -p "/autobrowse/enabled" --set false
 xfconf-query -c xsettings -p "/Net/ThemeName" --set "Greybird-dark"
 xfconf-query -c xfce4-desktop -p "/desktop-icons/primary" --create --type bool --set true
