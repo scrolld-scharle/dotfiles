@@ -112,23 +112,23 @@ done
 cd -
 
 # Clone composure bash scripts
-(cd ~/.local && rm -rf composure && git clone git@gitlab.lpl.us:jigsaw/composure.git)
+(cd ~/.local && rm -rf composure && git clone git@gitlab.lpl.us:scharle/composure.git)
 
 # Configure automounts
 if [ ! -e /etc/auto.import ]; then
     sudo mkdir -p /import
     sudo bash -c "echo '/import /etc/auto.import uid=1000,gid=1000,--timeout=30,--ghost' >> /etc/auto.master"
     sudo bash -c "cat >| /etc/auto.import" << EOF
-cylon -fstype=fuse,rw,nodev,noatime,allow_other,IdentityFile=/root/.ssh/jigsaw.red.id_rsa :sshfs\#jigsaw@cylon.lpl.ca\:/home/
-software -fstype=fuse,rw,nodev,noatime,allow_other,IdentityFile=/root/.ssh/jigsaw.red.id_rsa :sshfs\#jigsaw@cylon.lpl.ca\:/home/_Public/_Software
+cylon -fstype=fuse,rw,nodev,noatime,allow_other,IdentityFile=/root/.ssh/scharle.red.id_rsa :sshfs\#scharle@cylon.lpl.ca\:/home/
+software -fstype=fuse,rw,nodev,noatime,allow_other,IdentityFile=/root/.ssh/scharle.red.id_rsa :sshfs\#scharle@cylon.lpl.ca\:/home/_Public/_Software
 EOF
 
     sudo mkdir -p /root/.ssh
 
     if [ -f ${HOME}/.ssh/id_rsa ]; then
-        sudo cp -prf ${HOME}/.ssh/id_rsa /root/.ssh/jigsaw.red.id_rsa
-        sudo chmod 600 /root/.ssh/jigsaw.red.id_rsa
-        sudo ssh-keygen -p -f /root/.ssh/jigsaw.red.id_rsa
+        sudo cp -prf ${HOME}/.ssh/id_rsa /root/.ssh/scharle.red.id_rsa
+        sudo chmod 600 /root/.ssh/scharle.red.id_rsa
+        sudo ssh-keygen -p -f /root/.ssh/scharle.red.id_rsa
 
         sudo bash -c "cat >| /root/.ssh/config" << EOF
 # This defeats MITM detection, but makes auto sshfs mounts easier
