@@ -124,6 +124,10 @@ rm -f $HOME/.gdbinit
 # Customize tmux
 (cd $HOME/dotfiles && stow --target=.. --dir=ubuntu tmux)
 
+# Show system logs during boot
+sudo sed -E -i 's/(GRUB_CMDLINE_LINUX_DEFAULT)=\"(.*)\"/\1=\"\"/g' /etc/default/grub
+sudo update-grub
+
 # Perform version-specific customization
 if [ -d ${versiondir} ]; then
     . ${versiondir}/config.sh
