@@ -62,21 +62,21 @@ xfconf-query -c xfce4-power-manager -p "/xfce4-power-manager/dpms-on-ac-off" --s
 xfconf-query -c xfce4-panel -p "/plugins/plugin-10/digital-format" --set "%a %d %b %H:%M"
 xfconf-query -c xfce4-panel -p "/plugins/plugin-10/timezone" --create --type string --set "EST"
 
-#xfce4-panel --add=pager         # ID 11
-#xfce4-panel --add=actions       # ID 12
-#xfce4-panel --add=separator     # ID 13
-#xfce4-panel --add=separator     # ID 14
-#xfce4-panel --add=separator     # ID 15
-#
-#xfconf-query -c xfce4-panel -p "/panels/panel-0/plugin-ids" \
-#    --set 1  --set 2  --set 3  --set 4  \
-#    --set 11 --set 13 --set 5  --set 6  \
-#    --set 7  --set 8  --set 9  --set 14 \
-#    --set 10 --set 13 --set 12
 #
 # Add workspace switcher and logout action widget to top bar.
 # Each new panel gets a new ID so confirm that the additions start at 11.
-#panel_count=$(xfconf-query -c xfce4-panel -p "/panels/panel-0/plugin-ids" | tail -n +3 | wc -l)
-#if [ "${panel_count}" -lt "11" ]; then
-#fi
+panel_count=$(xfconf-query -c xfce4-panel -p "/panels/panel-1/plugin-ids" | tail -n +3 | wc -l)
+if [ "${panel_count}" -lt "11" ]; then
+    xfce4-panel --add=pager         # ID 11
+    xfce4-panel --add=actions       # ID 12
+    xfce4-panel --add=separator     # ID 13
+    xfce4-panel --add=separator     # ID 14
+    xfce4-panel --add=separator     # ID 15
+
+    xfconf-query -c xfce4-panel -p "/panels/panel-1/plugin-ids" \
+        --set 1  --set 2  --set 3  --set 4  \
+        --set 11 --set 13 --set 5  --set 6  \
+        --set 7  --set 8  --set 9  --set 14 \
+        --set 10 --set 13 --set 12
+fi
 
