@@ -36,11 +36,9 @@ sudo apt -y install         \
     gvfs                    \
     iperf                   \
     ipython3                \
-    keepass2                \
     kleopatra               \
     libbz2-dev              \
     libffi-dev              \
-    libllvm11               \
     liblz1                  \
     liblz-dev               \
     liblzma5                \
@@ -49,9 +47,7 @@ sudo apt -y install         \
     libreadline-dev         \
     libssl-dev              \
     libsqlite3-dev          \
-    libtinfo5               \
     manpages-posix-dev      \
-    netcat                  \
     ncdu                    \
     nmap                    \
     pv                      \

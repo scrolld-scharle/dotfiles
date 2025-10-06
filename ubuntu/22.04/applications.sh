@@ -13,7 +13,10 @@ sudo apt install -y         \
     gnome-disk-utility      \
     google-chrome-stable    \
     gvfs                    \
+    libllvm11               \
+    libtinfo5               \
     net-tools               \
+    netcat                  \
     ristretto               \
     redshift                \
     redshift-gtk            \
