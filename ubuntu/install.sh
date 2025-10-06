@@ -98,9 +98,6 @@ sudo rm -f /etc/apt/apt.conf.d/98timeout
 #
 sudo sed -i 's/kernel.sysrq = .*/kernel.sysrq = 1/g' /etc/sysctl.d/10-magic-sysrq.conf
 
-# Customize git
-(cd $HOME/dotfiles && stow --target=.. --dir=common git)
-
 # Customize bash, anything referred to by user bash scripts should be installed here.
 rm -f $HOME/.bashrc
 rm -f $HOME/.bash_profile
@@ -133,7 +130,7 @@ if [ -d ${versiondir} ]; then
     . ${versiondir}/config.sh
 fi
 
-sudo deborphan | xargs sudo apt -y remove --purge
+#sudo deborphan | xargs sudo apt -y remove --purge
 sudo apt -y autoremove
 sudo apt -y purge
 sudo apt -y clean
