@@ -114,6 +114,9 @@ rm -f $HOME/.inputrc
 (cd $HOME/dotfiles && stow --target=.. --dir=common vim)
 [[ -f $HOME/.viminfo ]] && mv $HOME/.viminfo $HOME/.vim/
 
+# Customize git
+(cd $HOME/dotfiles && stow --target=.. --dir=common git)
+
 # Customize gdb
 rm -f $HOME/.gdbinit
 (cd $HOME/dotfiles && stow --target=.. --dir=common gdb)

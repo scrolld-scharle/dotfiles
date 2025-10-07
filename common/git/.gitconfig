@@ -1,0 +1,13 @@
+[user]
+    name = scharle
+    email = scharle@spencerburdette.com
+[push]
+    default = matching
+[branch]
+    autosetuprebase = always
+[diff]
+    submodule = log
+[stats]
+    submodulesummary = 1
+[core]
+    editor=vim
