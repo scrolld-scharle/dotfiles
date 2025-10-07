@@ -81,9 +81,11 @@ if [ -d ${versiondir} ]; then
     . ${versiondir}/applications.sh
 fi
 
-# Dell XPS 15 7590 is a special snowflake
+# Dell XPS 15 7590 and Macbook are special snowflakes
 if (sudo dmidecode --string system-product-name | grep -q 'XPS 15 7590'); then
     . xps_15_7590/install.sh
+elif (sudo dmidecode --string system-product-name | grep -q 'MacBookPro11'); then
+    . macbook_pro_11/install.sh
 fi
 
 # Customize apt, cannot use stow to point root symlinks into user dir :(
@@ -132,6 +134,9 @@ sudo update-grub
 if [ -d ${versiondir} ]; then
     . ${versiondir}/config.sh
 fi
+
+# snowflake command for macbook
+xinput set-prop bcm5974 "libinput Natural Scrolling Enabled" 0
 
 #sudo deborphan | xargs sudo apt -y remove --purge
 sudo apt -y autoremove

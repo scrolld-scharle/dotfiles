@@ -22,6 +22,7 @@ sudo apt install -y         \
     remmina-plugin-rdp      \
     remmina-plugin-vnc      \
     snap                    \
+    thunar-archive-plugin   \
     universal-ctags         \
     variety                 \
     vlc
