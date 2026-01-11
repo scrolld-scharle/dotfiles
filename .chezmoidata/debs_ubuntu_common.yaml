@@ -37,6 +37,7 @@ debs:
     - pv
     - python3-autopep8
     - python3-pip
+    - python3-pygments
     - python3-venv
     - rsync
     - scdaemon

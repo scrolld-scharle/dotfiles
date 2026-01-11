@@ -1,0 +1,4 @@
+[".gdbinit"]
+    type = "file"
+    url = "https://github.com/cyrus-and/gdb-dashboard/raw/master/.gdbinit"
+    refreshPeriod = "168h"
