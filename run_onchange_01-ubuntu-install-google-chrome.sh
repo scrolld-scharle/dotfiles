@@ -6,11 +6,11 @@ google_pubkey="EB4C 1BFD 4F04 2F6D DDCC  EC91 7721 F63B D38B 4796"
 if ! apt-key list | grep -q "${google_pubkey}"; then
     wget -q -O - https://dl-ssl.google.com/linux/linux_signing_key.pub | sudo apt-key add -
     sudo add-apt-repository -y "deb [arch=amd64] http://dl.google.com/linux/chrome/deb/ stable main"
-
-    # Cleanup the duplicate entry that is created
-    sudo rm -rf /etc/apt/sources.list.d/archive_uri-http_dl_google_com_linux_chrome*
 fi
 
 sudo nala update
 sudo nala install google-chrome-stable -y
+
+# Cleanup the duplicate entry that is created
+sudo rm -rf /etc/apt/sources.list.d/archive_uri-http_dl_google_com_linux_chrome*
 
