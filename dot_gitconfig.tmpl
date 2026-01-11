@@ -1,6 +1,6 @@
 [user]
-    name = scharle
-    email = scharle@spencerburdette.com
+    email = {{ .email | quote }}
+    name = {{ .email | replaceAllRegex "[@].*" "" | quote }}
 [push]
     default = matching
 [branch]
@@ -11,3 +11,5 @@
     submodulesummary = 1
 [core]
     editor=vim
+[safe]
+    directory = *

@@ -14,7 +14,7 @@
 {{/* Prompt user for email if interactive */}}
 {{- $email := "developer@developer.com" -}}
 {{- if stdinIsATTY -}}
-{{-   $email := promptString "Email address" -}}
+{{-   $email = promptString "Email address" -}}
 {{-   writeToStdout (printf "Using %s as email address\n" $email) -}}
 {{- end -}}
 
