@@ -13,7 +13,5 @@ debs:
     - remmina-plugin-rdp
     - remmina-plugin-vnc
     - thunar-archive-plugin
-    - snap                    
-    - universal-ctags         
     - variety
     - vlc
