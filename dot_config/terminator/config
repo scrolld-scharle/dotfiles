@@ -6,13 +6,15 @@
 [keybindings]
 [profiles]
   [[default]]
-    font = Liberation Mono 14
+    cursor_color = "#aaaaaa"
+    font = Liberation Mono 10
     show_titlebar = False
     scrollbar_position = hidden
     scrollback_lines = 25000
     use_system_font = False
     use_theme_colors = True
     copy_on_selection = True
+    rewrap_on_resize = False
 [layouts]
   [[default]]
     [[[child1]]]
