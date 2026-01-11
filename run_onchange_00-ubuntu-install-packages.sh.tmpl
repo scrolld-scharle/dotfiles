@@ -2,10 +2,10 @@
 #!/bin/bash
 set -eu
 
-sudo apt update
-sudo apt -y upgrade
+sudo nala update
+sudo nala upgrade -y
 
-sudo apt install -y \
+sudo nala install -y \
   {{ $debs := .debs.common }}
   {{- range $i, $deb := $debs -}}
     {{ $deb }} \

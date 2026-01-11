@@ -3,11 +3,17 @@ debs:
     - exfatprogs              
     - flameshot               
     - gnome-disk-utility      
+    - gvfs
     - net-tools               
     - netcat-openbsd
     - ristretto               
     - redshift                
     - redshift-gtk            
+    - remmina
+    - remmina-plugin-rdp
+    - remmina-plugin-vnc
+    - thunar-archive-plugin
     - snap                    
     - universal-ctags         
     - variety
+    - vlc
