@@ -5,8 +5,8 @@
 # Append to the history file rather than overwrite it
 shopt -s histappend
 
-# Save history under .bash/ subdirectory
-HISTFILE=~/.bash/history
+# Save history under .bash.d/ subdirectory
+HISTFILE=~/.bash.d/history
 
 # Unlimited history
 HISTSIZE=-1
@@ -36,3 +36,4 @@ fi
 # Do not overwrite exiting files with redirection.
 # Use pipe to override (e.g. command >|existing_file)
 set -o noclobber
+

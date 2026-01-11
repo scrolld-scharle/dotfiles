@@ -1,0 +1,20 @@
+#
+# .bash_logout
+#
+# Bash file sourced during exit of bash login session
+#
+# Bash shells are a permutations of [non-]login / [non-]interactive.
+#
+# Login shells source .bash_profile, interactive shells source .bashrc
+#      
+#   interactive & login      	| an ssh login
+#   interactive & non-login  	| starting a shell from an existing session
+#   non-interactive & login  	| login with ssh passing a *local* script, very rare
+#   non-interactive & non-login | launched via "sh -c '...'"
+#
+# These dotfiles introduce a non-standard (but cleaner!) bash.d/ hierarchy
+#
+
+# Source the custom logout script
+[[ -f ~/.bash.d/logout.bashrc ]] && . ~/.bash/logout.bashrc
+

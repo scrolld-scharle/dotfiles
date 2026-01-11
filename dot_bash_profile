@@ -1,0 +1,22 @@
+#
+# .bash_profile
+#
+# Bash shells are a permutations of [non-]login / [non-]interactive.
+#
+# Login shells source .bash_profile, interactive shells source .bashrc
+#      
+#   interactive & login      	| an ssh login
+#   interactive & non-login  	| starting a shell from an existing session
+#   non-interactive & login  	| login with ssh passing a *local* script, very rare
+#   non-interactive & non-login | launched via "sh -c '...'"
+#
+# These dotfiles introduce a non-standard (but cleaner!) bash.d/ hierarchy
+#
+
+# Source the custom login configuration
+[[ -f ~/.bash/login.bashrc ]] && . ~/.bash/login.bashrc
+
+# If the shell is interactive, source the custom interactive configuration
+if [[ $- == *i* ]]; then
+    [[ -f ~/.bash/interactive.bashrc ]] && . ~/.bash/interactive.bashrc
+fi

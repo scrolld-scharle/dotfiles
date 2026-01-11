@@ -43,12 +43,6 @@ alias grep='grep -n --color=auto'
 alias valgrind='valgrind --leak-check=full --show-leak-kinds=all --track-origins=yes --track-fds=yes'
 
 #
-# Todo cli and completion
-#
-alias todo='todo.sh -d ~/.config/todotxt/todo.cfg'
-complete -F _todo todo
-
-#
 # Change directory aliases
 #
 alias ~='cd ~'

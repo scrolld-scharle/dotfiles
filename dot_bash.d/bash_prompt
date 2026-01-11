@@ -46,3 +46,4 @@ PROMPT_COMMAND="history -a;${PROMPT_COMMAND:+${PROMPT_COMMAND} ;}"
 if [[ -n "${WINDOW}" ]]; then
     PROMPT_COMMAND="${PROMPT_COMMAND}"'/bin/echo -ne "\033k\033\134\033k"$(basename "${PWD}")"\033\134"'
 fi
+

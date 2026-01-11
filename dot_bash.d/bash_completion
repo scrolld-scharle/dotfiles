@@ -1,0 +1,17 @@
+#
+# Bash exported environment variables
+#
+
+# Ensure the system completion scripts are sourced
+[[ $PS1 && -f /usr/share/bash-completion/bash_completion ]] && \
+    . /usr/share/bash-completion/bash_completion
+
+if [[ "${OSTYPE}" == "darwin"* ]] && which brew >/dev/null; then
+    for f in "$(brew --prefix)"/etc/bash_completion.d/*; do
+        [ -f "$f" ] && . "$f"
+    done
+fi
+
+for f in $(find ~/.bash.d/bash_completion.d -type f); do
+    . "$f"
+done
