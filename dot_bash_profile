@@ -14,9 +14,9 @@
 #
 
 # Source the custom login configuration
-[[ -f ~/.bash/login.bashrc ]] && . ~/.bash/login.bashrc
+[[ -f ~/.bash.d/login.bashrc ]] && . ~/.bash.d/login.bashrc
 
 # If the shell is interactive, source the custom interactive configuration
 if [[ $- == *i* ]]; then
-    [[ -f ~/.bash/interactive.bashrc ]] && . ~/.bash/interactive.bashrc
+    [[ -f ~/.bash.d/interactive.bashrc ]] && . ~/.bash.d/interactive.bashrc
 fi

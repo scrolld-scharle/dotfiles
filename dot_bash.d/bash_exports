@@ -6,3 +6,6 @@
 # This mitigates accidental closure of a shell under GNU Screen
 export IGNOREEOF=1
 
+# This really should be standard
+export PATH=${PATH}:~/.local/bin
+
