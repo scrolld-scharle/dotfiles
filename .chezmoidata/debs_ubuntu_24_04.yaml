@@ -1,0 +1,13 @@
+debs:
+  "24.04":
+    - exfatprogs              
+    - flameshot               
+    - gnome-disk-utility      
+    - net-tools               
+    - netcat-openbsd
+    - ristretto               
+    - redshift                
+    - redshift-gtk            
+    - snap                    
+    - universal-ctags         
+    - variety

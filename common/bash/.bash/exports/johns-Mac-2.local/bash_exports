@@ -1,5 +1,0 @@
-#
-# Environment variable specific to OSX build machine
-#
-
-export PATH=$PATH:~/src/cmake-3.5.2/bin

@@ -1,0 +1,31 @@
+{{- if eq .os_distro "linux-ubuntu" -}}
+#!/bin/bash
+set -eu
+
+sudo apt update
+sudo apt -y upgrade
+
+sudo apt install -y \
+  {{ $debs := .debs.common }}
+  {{- range $i, $deb := $debs -}}
+    {{ $deb }} \
+  {{ end -}}
+
+  {{- with $distro_ver_debs := index .debs .distro_ver -}}
+    {{ range $i, $deb := index $distro_ver_debs -}}
+    {{ $deb }}
+      {{- if ne ($i) (sub (len $distro_ver_debs) 1) -}}
+        {{ " \\" }}
+      {{ end -}}
+    {{- end }}
+  {{- else }}
+
+printf "Unsupported Ubuntu version: %s" {{ .distro_ver }}
+exit 1
+  {{ end }}
+
+{{- else }}
+printf "Unsupported distro: %s" {{ .os_distro }}
+exit 1
+{{ end -}}
+

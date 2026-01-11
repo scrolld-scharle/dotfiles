@@ -1,9 +1,0 @@
-#
-# Bash exported environment variables
-#
-
-# Source all available addons
-for f in $(find ~/.bash/bash_addons.d -type f); do
-    . "$f"
-done
-

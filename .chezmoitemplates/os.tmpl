@@ -1,0 +1,13 @@
+{{/* Create a compound variable <os>-<distro>-<distrover>. e.g. linux-ubuntu-24_04 */}}
+{{- $os_distro := "unknown" -}}
+{{- $distro_ver := "unknown" -}}
+{{- $os_distro_ver := "unknown" -}}
+{{- if .chezmoi.osRelease | hasKey "id" -}}
+{{-   $distro := .chezmoi.osRelease.id -}}
+{{-   $os_distro = printf "%s-%s" .chezmoi.os $distro -}}
+{{-	if .chezmoi.osRelease | hasKey "versionID" -}}
+{{-	  $distro_ver = .chezmoi.osRelease.versionID | replaceAllRegex "[.]" "-" -}}
+{{-	  $os_distro_ver = printf "%s-%s" $os_distro $distro_ver -}}
+{{-	end -}}
+{{- end }}
+

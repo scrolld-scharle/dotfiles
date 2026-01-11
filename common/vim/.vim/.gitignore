@@ -1,8 +1,0 @@
-# history cache
-.viminfo
-
-# history of directory views
-.vim/.netrwhist
-
-# auto-generated plugin help files
-**/doc/tags
