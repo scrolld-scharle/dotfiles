@@ -13,7 +13,7 @@
 #
 
 # Cannot use '-u' since DISPLAY var might be unbound
-set -ex
+set -e
 
 # If the user is logged into a desktop session, kill the panel and restore at the end
 if [ -n "${DISPLAY}" ]; then
@@ -57,6 +57,10 @@ xfconf-query -n -c xfce4-power-manager -p "/xfce4-power-manager/dpms-on-battery-
 xfconf-query -n -c xfce4-power-manager -p "/xfce4-power-manager/blank-on-ac" --set 0 --type int
 xfconf-query -n -c xfce4-power-manager -p "/xfce4-power-manager/dpms-on-ac-sleep" --set 0 --type int
 xfconf-query -n -c xfce4-power-manager -p "/xfce4-power-manager/dpms-on-ac-off" --set 0 --type int
+
+#
+# DO NOT MODIFY xfce4-panel CHANNEL HERE, MODIFY xfce4-panel.xml DIRECTLY
+#
 
 # Restore the panel if in a live session
 if [ -n "${DISPLAY}" ]; then
