@@ -26,3 +26,5 @@ sudo apt install -y -q nala
 
 # Install a minimal xfce desktop
 sudo nala install -y --no-install-recommends xubuntu-core
+
+sudo service lightdm restart
