@@ -5,7 +5,9 @@
 #
 # There are clumsy commands xfce4-panel commands to modify the panel configuration. They are opaque and
 # unintuitive since they are modifying an XML file. Rather than using the commands, the XML file that
-# control panel settings (xfce4-panel.xml) is managed directly by chezmoi.
+# control panel settings (xfce4-panel.xml) is managed directly by chezmoi. 
+#
+# DO NOT RUN ANY COMMANDS ON THE xfce4-panel CHANNEL. It will clobber the XML file managed by chezmoi.
 #
 # The preferences are adjusted via xfconf-query commands.
 #
@@ -55,9 +57,6 @@ xfconf-query -n -c xfce4-power-manager -p "/xfce4-power-manager/dpms-on-battery-
 xfconf-query -n -c xfce4-power-manager -p "/xfce4-power-manager/blank-on-ac" --set 0 --type int
 xfconf-query -n -c xfce4-power-manager -p "/xfce4-power-manager/dpms-on-ac-sleep" --set 0 --type int
 xfconf-query -n -c xfce4-power-manager -p "/xfce4-power-manager/dpms-on-ac-off" --set 0 --type int
-
-xfconf-query -n -c xfce4-panel -p "/plugins/plugin-10/digital-format" --set "%a %d %b %H:%M" --type string
-xfconf-query -n -c xfce4-panel -p "/plugins/plugin-10/timezone" --set "EST" --type string
 
 # Restore the panel if in a live session
 if [ -n "${DISPLAY}" ]; then
