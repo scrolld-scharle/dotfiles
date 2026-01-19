@@ -14,3 +14,7 @@ sudo nala install google-chrome-stable -y
 # Cleanup the duplicate entry that is created
 sudo rm -rf /etc/apt/sources.list.d/archive_uri-http_dl_google_com_linux_chrome*
 
+# Install the policy that turns off AI and telemetry
+sudo mkdir -p /etc/opt/chrome/policies/managed
+sudo cp -p ~/.local/share/google-chrome/* /etc/opt/chrome/policies/managed/
+
