@@ -1,5 +1,7 @@
 #!/bin/bash
-set -eux
+
+# Cannot set '-u' as DISPLAY env var will be tested
+set -e
 
 # If sudo is required, use auth to not require it for later scripts.
 # This allows the lengthy initial install to not require it multiple times.
@@ -27,4 +29,7 @@ sudo apt install -y -q nala
 # Install a minimal xfce desktop
 sudo nala install -y --no-install-recommends xubuntu-core
 
-sudo service lightdm restart
+if [ -z "${DISPLAY}" ]; then
+    # Do not restart the service while logged in as no further scripts will run
+    sudo service lightdm restart
+fi

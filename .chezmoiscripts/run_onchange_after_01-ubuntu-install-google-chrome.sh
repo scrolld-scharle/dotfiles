@@ -16,5 +16,9 @@ sudo rm -rf /etc/apt/sources.list.d/archive_uri-http_dl_google_com_linux_chrome*
 
 # Install the policy that turns off AI and telemetry
 sudo mkdir -p /etc/opt/chrome/policies/managed
-sudo cp -p ~/.local/share/google-chrome/* /etc/opt/chrome/policies/managed/
+sudo cp -p ~/.local/share/chrome/policies/managed/managed_policies.json /etc/opt/chrome/policies/managed/
+
+# Install the Ublock Origin Lite extension
+sudo mkdir -p /opt/google/chrome/extensions
+sudo cp ~/.local/share/chrome/extensions/* /opt/google/chrome/extensions/
 
