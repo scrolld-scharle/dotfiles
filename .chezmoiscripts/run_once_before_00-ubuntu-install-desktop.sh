@@ -27,7 +27,12 @@ sudo sed -i 's/kernel.sysrq = .*/kernel.sysrq = 1/g' /etc/sysctl.d/10-magic-sysr
 sudo apt install -y -q nala
 
 # Install a minimal xfce desktop
-sudo nala install -y --no-install-recommends xubuntu-core
+sudo nala install -y --no-install-recommends \
+    xubuntu-core \
+    gnome-disk-utility \
+    thunar-archive-plugin \
+    variety \
+    xfce4-whiskermenu-plugin
 
 if [ -z "${DISPLAY}" ]; then
     # Do not restart the service while logged in as no further scripts will run

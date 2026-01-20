@@ -2,7 +2,6 @@ debs:
   "24.04":
     - exfatprogs              
     - flameshot               
-    - gnome-disk-utility      
     - gvfs
     - net-tools               
     - netcat-openbsd
@@ -12,6 +11,4 @@ debs:
     - remmina
     - remmina-plugin-rdp
     - remmina-plugin-vnc
-    - thunar-archive-plugin
-    - variety
     - vlc
