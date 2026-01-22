@@ -8,7 +8,7 @@ set -e
 # It will be undone at the end of `chezmoi apply`.
 #
 if ! sudo -n true 2>/dev/null; then
-    echo "${USER} ALL=(ALL) NOPASSWD: ALL" | sudo tee /etc/sudoers.d/99-${USER}-chezmoi-tmp
+    echo "${USER} ALL=(ALL) NOPASSWD: ALL" | sudo tee /etc/sudoers.d/99-"${USER}"-chezmoi-tmp
 fi
 
 # These files aren't managed by chezmoi per se, just copied once
