@@ -1,6 +1,6 @@
 [user]
     email = {{ .email | quote }}
-    name = {{ .email | replaceAllRegex "[@].*" "" | quote }}
+    name = {{ .username | quote }}
 [push]
     default = matching
 [branch]
