@@ -6,6 +6,9 @@
 # This mitigates accidental closure of a shell under GNU Screen
 export IGNOREEOF=1
 
+# Set the timezone
+export TZ='EST'
+
 # This really should be standard
 export PATH=${PATH}:~/.local/bin
 
