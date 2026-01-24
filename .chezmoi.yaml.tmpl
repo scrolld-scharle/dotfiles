@@ -2,10 +2,14 @@
 {{- $os_distro := "unknown" -}}
 {{- $distro_ver := "unknown" -}}
 {{- $os_distro_ver := "unknown" -}}
-{{- $distro := .chezmoi.osRelease.id -}}
-{{- $os_distro = printf "%s-%s" .chezmoi.os $distro -}}
-{{- $distro_ver = .chezmoi.osRelease.versionID -}}
-{{- $os_distro_ver = printf "%s-%s" $os_distro $distro_ver -}}
+{{- if hasKey .chezmoi.osRelease "id" -}}
+    {{- $distro := .chezmoi.osRelease.id -}}
+    {{- $os_distro = printf "%s-%s" .chezmoi.os $distro -}}
+    {{- if hasKey .chezmoi.osRelease "versionID" -}}
+        {{- $distro_ver = .chezmoi.osRelease.versionID -}}
+    {{- end -}}
+    {{- $os_distro_ver = printf "%s-%s" $os_distro $distro_ver -}}
+{{- end -}}
 
 {{/* Prompt user for email if interactive */}}
 {{- $email := "developer@developer.com" -}}
