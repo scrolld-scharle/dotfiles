@@ -1,6 +1,7 @@
-{{- if eq .os_distro "linux-ubuntu" -}}
 #!/bin/bash
 set -eu
+
+{{ if eq .os_distro "linux-ubuntu" -}}
 
 sudo nala update
 sudo nala upgrade -y
@@ -23,8 +24,16 @@ sudo nala install -y \
 printf "Unsupported Ubuntu version: %s" {{ .distro_ver }}
 exit 1
   {{ end }}
-{{- else if eq .os "darwin" -}}
+{{ else if eq .os "darwin" -}}
 
+brew bundle --cleanup --verbose --file=/dev/stdin << EOF
+{{- range .brews.brew }}
+    brew {{ . | quote }}
+{{- end }}
+{{- range .brews.cask }}
+    cask {{ . | quote }}
+{{- end }}
+EOF
 {{- else -}}
 printf "Unsupported distro: %s" {{ .os_distro }}
 exit 1
