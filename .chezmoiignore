@@ -1,2 +1,5 @@
 # Ignore the etc directory, it is used for scripted changes to /etc
 etc/**
+
+# These are the actual scripts included by the run scripts
+install/**
