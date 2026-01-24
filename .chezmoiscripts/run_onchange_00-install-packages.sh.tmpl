@@ -23,9 +23,10 @@ sudo nala install -y \
 printf "Unsupported Ubuntu version: %s" {{ .distro_ver }}
 exit 1
   {{ end }}
+{{- else if eq .os "darwin" -}}
 
-{{- else }}
+{{- else -}}
 printf "Unsupported distro: %s" {{ .os_distro }}
 exit 1
-{{ end -}}
+{{- end -}}
 

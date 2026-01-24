@@ -1,14 +1,15 @@
 debs:
   "24.04":
-    - exfatprogs              
-    - flameshot               
+    - exfatprogs
+    - flameshot
     - gvfs
-    - net-tools               
+    - net-tools
     - netcat-openbsd
-    - ristretto               
-    - redshift                
-    - redshift-gtk            
+    - ristretto
+    - redshift
+    - redshift-gtk
     - remmina
     - remmina-plugin-rdp
     - remmina-plugin-vnc
     - vlc
+
