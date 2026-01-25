@@ -2,15 +2,6 @@
 " Vim appearance configuration
 "
 
-" Windows vim needs these values explicitly set for proper color
-if &term=~"win32" || &term=~"cygwin"
-    set term=pcansi
-    set t_Co=256
-
-    let &t_AB="\e[48;5;%dm"     " tell vim how to clear background
-    let &t_AF="\e[38;5;%dm"     " tell vim how to clear foreground
-endif
-
 set background=dark
 colorscheme lucius
 LuciusBlackLowContrast

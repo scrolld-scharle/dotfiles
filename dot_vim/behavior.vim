@@ -1,12 +1,19 @@
 "
 " Vim behavior configuration
 "
+"
+" Break compatibility with legacy 'vi', thus enabling advanced vim features
+set nocompatible
+
+" Set encoding used in script files and content files to UTF-8
+scriptencoding utf-8
+set encoding=utf-8
 
 " Vim working areas. The '//' suffix uses full paths for filenames.
-set undodir=$HOME/.vim/.undo//
-set backupdir=$HOME/.vim/.backup//
-set directory=$HOME/.vim/.swap//
-set viminfo='20,\"1000,n$HOME/.vim/.viminfo
+set undodir=$HOME/.local/share/vim/.undo//
+set backupdir=$HOME/.local/share/vim/.backup//
+set directory=$HOME/.local/share/vim/.swap//
+set viminfo='20,\"1000,n$HOME/.local/share/vim/.viminfo
 
 " Keep 50 lines of command line history
 set history=50
@@ -43,13 +50,6 @@ nnoremap <leader><Tab> :bnext<CR>
 " Show buffer list and allow selection using <leader> b
 nnoremap <leader>b :buffers<CR>:buffer<Space>
 
-" Omit line numbers from mouse copy on Windows
-" If this option is set for Linux, copy to the system clipboard
-" does not work for some reason.
-if has('win32') || has('win64')
-    set mouse+=a
-endif
-
 " Search behavior
 set smartcase       " ignore case of search term when it is all lower
 set ignorecase      " needed for smartcase to work
@@ -60,6 +60,10 @@ set scrolloff=5     " show +/- 5 lines of context around matches
 
 " Always ignore binary files
 set wildignore+=*.so,*.o,*.pyc
+
+" Remap leader to spacebar
+nnoremap <space> <nop>
+let mapleader= "\<space>"
 
 " clear higlighted matches by hitting return
 nnoremap <cr> :nohlsearch<cr><cr>
@@ -80,11 +84,4 @@ autocmd BufReadPost *
 " Jump to start of git commit message, rather than remembered position
 autocmd FileType gitcommit
 \ autocmd! BufEnter COMMIT_EDITMSG call setpos('.', [0, 1, 1, 0])
-
-" There is a problem exec'ing ctags from vim under bash on Windows. Setting
-" the shell to cmd.exe will use the same workaround that is needed for cmd.exe -
-" use of a temporary bash script.
-if has('win32') || has('win64')
-    set shell=cmd.exe
-endif
 

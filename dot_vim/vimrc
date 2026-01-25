@@ -1,0 +1,11 @@
+"
+" Default user vim configuration
+"
+
+" Source all vim files in this directory
+" runtime! *.vim
+
+runtime! appearance.vim
+runtime! behavior.vim
+runtime! format.vim
+
