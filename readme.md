@@ -15,12 +15,12 @@ Since 2014, this guy (Spencer B) relied on a GNU-stow based workflow popularized
 install shell scripts.
 
 The install scripts present the following problems:
-    1. They are an amalgamation of dependency installation, GNU stow invocation, and other ad-hoc configuration tweaks.
-    1. The code is entirely imperative without any clean separation of data from logic from configuration (such as current OS or machine).
-    1. Attempts to break the files up by function (install, applications, configuration) is half-baked since there are no clean delineations.
-    1. The idempotency logic either relies on the underlying tool (e.g. apt) or is completely custom.
-    1. Subtle differences among OS versions are hand-maintained by extracting the incompatible snippet and bifurcating it for the different version
-       or machine.
+1. They are an amalgamation of dependency installation, GNU stow invocation, and other ad-hoc configuration tweaks.
+1. The code is entirely imperative without any clean separation of data from logic from configuration (such as current OS or machine).
+1. Attempts to break the files up by function (install, applications, configuration) is half-baked since there are no clean delineations.
+1. The idempotency logic either relies on the underlying tool (e.g. apt) or is completely custom.
+1. Subtle differences among OS versions are hand-maintained by extracting the incompatible snippet and bifurcating it for the different version
+   or machine.
 
 ## Chezmoi
 
