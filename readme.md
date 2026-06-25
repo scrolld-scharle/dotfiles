@@ -36,3 +36,5 @@ The chezmoi utility neatly solves most every situation above.
 
 The downside is that management of the configuration file lifecycle now needs to be "gatekept" through the `chezmoi` tool. But since it has useful
 features -- akin to basic git commands -- such as checking status, diffing, and merging; it is quite easy and beneficial to use.
+
+sh -c "$(curl -fsLS https://get.chezmoi.io)"
