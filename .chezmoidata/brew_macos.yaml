@@ -3,16 +3,11 @@ brews:
     - bash-completion@2
     - binutils
     - bzip2
-    - cscope
-    - ctags
     - binutils
-    - diffutils
     - dos2unix
     - findutils
-    - flux
     - gdb
     - git
-    - git-crypt
     - gnu-indent
     - gnu-sed
     - gnu-tar
@@ -21,22 +16,17 @@ brews:
     - grep
     - gzip
     - icdiff
-    - iperf
     - ipython
     - lnav
-    - ncdu
     - netcat
     - nmap
     - openssl
     - p7zip
     - pidof
     - pstree
-    - pyenv
     - readline
     - rsync
-    - screen
     - socat
-    - sqlite3
     - ssh-copy-id
     - the_silver_searcher
     - tmux
@@ -44,8 +34,5 @@ brews:
     - xz
     - zlib
   cask:
-    - balenaetcher
-    - google-chrome
     - iterm2
-    - vlc
 

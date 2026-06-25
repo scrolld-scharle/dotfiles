@@ -26,7 +26,7 @@ exit 1
   {{ end }}
 {{ else if eq .os "darwin" -}}
 
-brew bundle --cleanup --verbose --file=/dev/stdin << EOF
+brew bundle --verbose --file=/dev/stdin << EOF
 {{- range .brews.brew }}
     brew {{ . | quote }}
 {{- end }}
