@@ -4,10 +4,10 @@
 # Bash shells are a permutations of [non-]login / [non-]interactive.
 #
 # Login shells source .bash_profile, interactive shells source .bashrc
-#      
-#   interactive & login      	| e.g. an ssh login
-#   interactive & non-login  	| e.g. starting a shell from an existing session
-#   non-interactive & login  	| e.g. login with ssh passing a *local* script, very rare
+#
+#   interactive & login         | e.g. an ssh login
+#   interactive & non-login     | e.g. starting a shell from an existing session
+#   non-interactive & login     | e.g. login with ssh passing a *local* script, very rare
 #   non-interactive & non-login | e.g. program launches "sh -c '...'"
 #
 # These dotfiles introduce a non-standard (but cleaner!) .bash.d/ hierarchy
