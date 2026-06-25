@@ -21,7 +21,6 @@ brews:
     - nmap
     - openssl
     - p7zip
-    - pidof
     - pstree
     - readline
     - rsync
