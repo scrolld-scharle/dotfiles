@@ -3,7 +3,6 @@ brews:
     - bash-completion@2
     - binutils
     - bzip2
-    - binutils
     - dos2unix
     - findutils
     - gdb
