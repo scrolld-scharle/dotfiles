@@ -7,3 +7,11 @@
     type = "file"
     url = "https://raw.githubusercontent.com/corbindavenport/just-the-browser/refs/heads/main/chrome/managed_policies.json"
     refreshPeriod = "168h"
+
+{{ if eq .os "linux" }}
+# JetBrainsMono Nerd Font (Linux only; macOS gets it via the Homebrew cask).
+[".local/share/fonts/JetBrainsMono"]
+    type = "archive"
+    url = "https://github.com/ryanoasis/nerd-fonts/releases/latest/download/JetBrainsMono.zip"
+    refreshPeriod = "168h"
+{{ end }}
