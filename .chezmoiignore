@@ -4,8 +4,8 @@ etc/**
 # These are the actual scripts included by the run scripts
 install/**
 
-# Local development tooling (tart experiment harness), not a dotfile
-dev/**
+# Local test tooling (tart experiment harness), not a dotfile
+test/**
 
 # Linux desktop configs: only deploy them on Linux, never on macOS.
 {{- if eq .os "darwin" }}
