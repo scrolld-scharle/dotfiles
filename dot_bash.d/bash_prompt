@@ -25,25 +25,32 @@ LIGHTGREEN="\[\033[1;32m\]"
 LIGHTBLUE="\[\033[1;34m\]"
 DEFAULT="\[\033[0m\]"
 
-GIT_PS1_SHOWCOLORHINTS=true
-GIT_PS1_SHOWDIRTYSTATE=true
-
-prompt="${LIGHTGREEN}${PS1_USER}@${PS1_HOST} ${LIGHTBLUE}${PS1_CWD}${DEFAULT}"
-
-if type -t __git_ps1 >/dev/null; then
-    PROMPT_COMMAND='__git_ps1 "${prompt}" "$ "'
+# Use starship if available, otherwise fall back to classic prompt
+if command -v starship >/dev/null 2>&1; then
+    eval "$(starship init bash)"
+    # Merge history from all shells
+    PROMPT_COMMAND="history -a;${PROMPT_COMMAND:+${PROMPT_COMMAND}}"
 else
-    PS1="${prompt}$ "
-fi
+    GIT_PS1_SHOWCOLORHINTS=true
+    GIT_PS1_SHOWDIRTYSTATE=true
 
-# Merge history from all shells
-PROMPT_COMMAND="history -a;${PROMPT_COMMAND:+${PROMPT_COMMAND} ;}"
+    prompt="${LIGHTGREEN}${PS1_USER}@${PS1_HOST} ${LIGHTBLUE}${PS1_CWD}${DEFAULT}"
 
-#
-# Set the PROMPT_COMMAND to calculate CWD (to be used by GNU Screen)
-# When used without SCREEN, the prompt looks screwy, so only set if the WINDOW env variable is present
-#
-if [[ -n "${WINDOW}" ]]; then
-    PROMPT_COMMAND="${PROMPT_COMMAND}"'/bin/echo -ne "\033k\033\134\033k"$(basename "${PWD}")"\033\134"'
+    if type -t __git_ps1 >/dev/null; then
+        PROMPT_COMMAND='__git_ps1 "${prompt}" "$ "'
+    else
+        PS1="${prompt}$ "
+    fi
+
+    # Merge history from all shells
+    PROMPT_COMMAND="history -a;${PROMPT_COMMAND:+${PROMPT_COMMAND} ;}"
+
+    #
+    # Set the PROMPT_COMMAND to calculate CWD (to be used by GNU Screen)
+    # When used without SCREEN, the prompt looks screwy, so only set if the WINDOW env variable is present
+    #
+    if [[ -n "${WINDOW}" ]]; then
+        PROMPT_COMMAND="${PROMPT_COMMAND}"'/bin/echo -ne "\033k\033\134\033k"$(basename "${PWD}")"\033\134"'
+    fi
 fi
 

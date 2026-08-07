@@ -1,0 +1,48 @@
+# Starship prompt config - muted pastel colors with arrow segments
+# Powerline-style arrows with soft muted palette
+
+format = """
+$username\
+$hostname\
+[](fg:#84977d bg:#75899d)\
+$directory\
+[](fg:#75899d bg:#92809c)\
+$git_branch\
+$git_status\
+[](fg:#92809c)\
+$line_break\
+$character"""
+
+# Muted sage green background for user@host
+[username]
+style_user = "bold fg:#232634 bg:#84977d"
+style_root = "bold fg:#232634 bg:#a27d7d"
+format = "[ $user]($style)"
+show_always = true
+
+[hostname]
+style = "bold fg:#232634 bg:#84977d"
+format = "[@$hostname ]($style)"
+ssh_only = false
+
+# Muted slate blue background for directory
+[directory]
+style = "bold fg:#232634 bg:#75899d"
+format = "[ $path ]($style)"
+truncation_length = 0
+truncate_to_repo = false
+
+# Muted dusty purple background for git
+[git_branch]
+style = "bold fg:#232634 bg:#92809c"
+format = "[  $branch]($style)"
+symbol = ""
+
+[git_status]
+format = "[ $all_status$ahead_behind ]($style)"
+style = "bold fg:#232634 bg:#92809c"
+
+# Arrow prompt character
+[character]
+success_symbol = "[❯](bold #84977d)"
+error_symbol = "[❯](bold #a27d7d)"
