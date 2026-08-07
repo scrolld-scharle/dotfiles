@@ -6,3 +6,12 @@ install/**
 
 # Local development tooling (tart experiment harness), not a dotfile
 dev/**
+
+# Linux desktop configs: only deploy them on Linux, never on macOS.
+{{- if eq .os "darwin" }}
+.config/xfce4/**
+.config/variety/**
+.config/terminator/**
+.config/flameshot/**
+.config/autostart/**
+{{- end }}
