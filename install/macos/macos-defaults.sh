@@ -32,6 +32,10 @@ defaults write com.apple.finder FXDefaultSearchScope -string "SCcf"
 defaults write com.apple.finder QuitMenuItem -bool true
 defaults write com.apple.finder FXEnableExtensionChangeWarning -bool false
 
+# Remove the Tags section from the sidebar entirely.
+defaults write com.apple.finder FavoriteTagNames -array ""
+defaults write com.apple.finder ShowRecentTags -bool false
+
 #
 # Dock
 #
