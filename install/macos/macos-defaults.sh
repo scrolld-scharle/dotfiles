@@ -140,6 +140,12 @@ defaults write com.google.Chrome.canary PMPrintingExpandedStateForPrint2 -bool t
 defaults -currentHost write com.apple.ImageCapture disableHotPlug -bool true
 
 #
+# Spotlight
+#
+echo "Reindexing /Applications for Spotlight"
+mdimport /Applications
+
+#
 # Apply
 #
 echo "Restarting Finder and Dock to apply changes"
