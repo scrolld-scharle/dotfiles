@@ -20,8 +20,7 @@
 {{-   writeToStdout (printf "Using '%s' as username and '%s' as email address\n" $username $email) -}}
 {{- end -}}
 
-operation:
-  mode: "symlink"
+mode: "symlink"
 
 data:
   email: {{ $email | quote }}
