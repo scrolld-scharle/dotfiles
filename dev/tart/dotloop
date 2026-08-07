@@ -1,0 +1,302 @@
+#!/usr/bin/env bash
+
+# Strict mode: exit on error, error on unset variables, fail pipelines if any
+# stage fails. -E lets the ERR trap fire inside functions too.
+set -Eeuo pipefail
+
+# Report the location of any unhandled failure so routine commands can stay
+# compact — no per-command error wrappers needed.
+trap 'echo "Error: unexpected failure at line ${LINENO} (exit $?)" >&2' ERR
+
+DEPENDENCIES=(tart git tar)
+SCRIPT_NAME=$(basename "${0}")
+
+# Repo root defaults to the git toplevel that contains this script, so the
+# harness works regardless of the caller's CWD. Everything is overridable via
+# environment for one-off experiments.
+REPO_DIR="${DOTLOOP_REPO:-$(git -C "$(dirname "${BASH_SOURCE[0]}")" rev-parse --show-toplevel)}"
+BASE_IMAGE="${DOTLOOP_BASE_IMAGE:-ghcr.io/cirruslabs/macos-tahoe-base:latest}"
+GOLDEN_VM="${DOTLOOP_GOLDEN:-dotfiles-golden}"
+TRIAL_PREFIX="${DOTLOOP_TRIAL_PREFIX:-trial-}"
+IP_WAIT="${DOTLOOP_IP_WAIT:-120}"
+
+# Guest-side constants for the Cirrus macOS base image (user "admin").
+BREW_BIN="/opt/homebrew/bin/brew"
+
+function usage() {
+    cat <<EOM
+
+Tart-based experiment loop for the chezmoi dotfiles: build a suspended golden
+checkpoint once, then clone-and-apply throwaway trial VMs in seconds.
+
+usage: ${SCRIPT_NAME} <command> [args]
+
+commands:
+    provision-golden            (Re)build the stopped golden checkpoint from
+                                the base image: clone, boot, install brew +
+                                chezmoi, then cleanly stop. Run once (or after
+                                a base-image bump). Use --force to rebuild.
+    trial [name]                Clone golden -> a fresh trial VM, boot it,
+                                stream this repo into the guest's canonical
+                                chezmoi source dir, then run
+                                'chezmoi init --apply'. Leaves the VM
+                                running for inspection. name defaults to
+                                'trial' and REPLACES any existing VM of that
+                                name (macOS allows only 2 running VMs at once).
+    apply <vm>                  Re-sync this repo into a RUNNING vm and re-run
+                                'chezmoi apply'. The fast inner loop: edit
+                                files on the host, then re-apply without a
+                                re-clone.
+    exec <vm> <cmd...>          Run a command in a running vm via the guest
+                                agent.
+    shell <vm>                  Open an interactive shell in a running vm.
+    ip <vm>                     Print a vm's IP (waits up to ${IP_WAIT}s).
+    list                        List all tart VMs.
+    suspend <vm>                Suspend a vm.
+    stop <vm>                   Stop a vm.
+    rm <vm...>                  Delete one or more VMs.
+    clean                       Delete every '${TRIAL_PREFIX}*' trial VM.
+
+environment overrides:
+    DOTLOOP_REPO                Repo to stream in (default: git toplevel)
+    DOTLOOP_BASE_IMAGE          Base OCI image (default: ${BASE_IMAGE})
+    DOTLOOP_GOLDEN              Golden VM name (default: ${GOLDEN_VM})
+    DOTLOOP_IP_WAIT             Seconds to wait for boot (default: ${IP_WAIT})
+
+dependencies: ${DEPENDENCIES[*]}
+
+examples:
+    ${SCRIPT_NAME} provision-golden
+    ${SCRIPT_NAME} trial
+    ${SCRIPT_NAME} exec ${TRIAL_PREFIX}1 'chezmoi doctor'
+    ${SCRIPT_NAME} apply ${TRIAL_PREFIX}1
+    ${SCRIPT_NAME} clean
+
+EOM
+    exit 1
+}
+
+function exit_on_missing_tools() {
+    for cmd in "$@"; do
+        if command -v "${cmd}" &>/dev/null; then
+            continue
+        fi
+        printf "Error: required tool '%s' is not installed or not in PATH\n" "${cmd}" >&2
+        exit 1
+    done
+}
+
+function vm_exists() {
+    tart list --quiet 2>/dev/null | grep -qxF "$1"
+}
+
+# Stop (if running) then delete a VM. A running VM cannot be deleted directly,
+# and 'tart stop' on an already-stopped VM errors harmlessly.
+function destroy_vm() {
+    local vm="$1"
+    vm_exists "${vm}" || return 0
+    tart stop "${vm}" --timeout 15 >/dev/null 2>&1 || true
+    tart delete "${vm}"
+}
+
+# Boot a VM headless and detached so it survives after this script exits.
+# Extra args (e.g. --dir=...) are forwarded to 'tart run'.
+function boot_detached() {
+    local vm="$1"
+    shift
+    local log="${TMPDIR:-/tmp}/dotloop-${vm}.log"
+    nohup tart run --no-graphics "$@" "${vm}" >"${log}" 2>&1 &
+    disown
+    echo "booting ${vm} (log: ${log})"
+}
+
+function wait_for_ip() {
+    local vm="$1" ip
+    ip=$(tart ip "${vm}" --wait "${IP_WAIT}")
+    echo "${ip}"
+}
+
+# The guest-side apply routine, shared by 'trial' and 'apply'. Streams a
+# tarball of the repo straight into the guest via stdin (tart exec -i) and
+# unpacks it into the canonical chezmoi source dir, so symlink-mode links
+# resolve to a real in-guest location. This deliberately avoids a virtio-fs
+# ('--dir') share: the macOS virtio-fs client caches aggressively and serves
+# stale content after host-side edits, which silently breaks the apply loop.
+function guest_apply() {
+    local vm="$1"
+    tar -czf - -C "${REPO_DIR}" --exclude .git --exclude dev . \
+        | tart exec -i "${vm}" /bin/bash -lc '
+        set -Eeuo pipefail
+        export HOMEBREW_NO_ENV_HINTS=1
+        eval "$('"${BREW_BIN}"' shellenv)"
+        command -v chezmoi >/dev/null || brew install chezmoi
+        src="${HOME}/.local/share/chezmoi"
+        rm -rf "${src}"
+        mkdir -p "${src}"
+        tar xzf - -C "${src}"
+        chezmoi init --apply
+    '
+}
+
+function cmd_provision_golden() {
+    local force=false
+    if [[ "${1:-}" == "--force" ]]; then
+        force=true
+    fi
+
+    if vm_exists "${GOLDEN_VM}"; then
+        if [[ "${force}" == true ]]; then
+            echo "removing existing ${GOLDEN_VM}"
+            tart delete "${GOLDEN_VM}"
+        else
+            echo "Error: ${GOLDEN_VM} already exists (use 'provision-golden --force' to rebuild)" >&2
+            exit 1
+        fi
+    fi
+
+    echo "cloning ${BASE_IMAGE} -> ${GOLDEN_VM}"
+    tart clone "${BASE_IMAGE}" "${GOLDEN_VM}"
+
+    boot_detached "${GOLDEN_VM}"
+    local ip
+    ip=$(wait_for_ip "${GOLDEN_VM}")
+    echo "golden up at ${ip}; installing toolchain"
+
+    tart exec "${GOLDEN_VM}" /bin/bash -lc '
+        set -Eeuo pipefail
+        eval "$('"${BREW_BIN}"' shellenv)"
+        command -v chezmoi >/dev/null || brew install chezmoi
+        chezmoi --version
+    '
+
+    # Cleanly stop (not suspend): a clone of a SUSPENDED VM cannot restore its
+    # RAM snapshot (VZError code 12), but a clone of a cleanly stopped VM
+    # cold-boots fine. This is the standard Tart CI clone-from-base pattern.
+    echo "stopping ${GOLDEN_VM} to snapshot the checkpoint"
+    tart stop "${GOLDEN_VM}"
+    echo "golden checkpoint ready: ${GOLDEN_VM}"
+}
+
+function cmd_trial() {
+    local name="${1:-${TRIAL_PREFIX%-}}"
+
+    if ! vm_exists "${GOLDEN_VM}"; then
+        echo "Error: golden checkpoint '${GOLDEN_VM}' missing; run '${SCRIPT_NAME} provision-golden' first" >&2
+        exit 1
+    fi
+
+    # Trials are disposable; replace any existing VM of the same name. macOS
+    # caps concurrent running VMs at 2, so stale trials must not accumulate.
+    if vm_exists "${name}"; then
+        echo "replacing existing ${name}"
+        destroy_vm "${name}"
+    fi
+
+    echo "cloning ${GOLDEN_VM} -> ${name}"
+    tart clone "${GOLDEN_VM}" "${name}"
+
+    boot_detached "${name}"
+    local ip
+    ip=$(wait_for_ip "${name}")
+    echo "${name} up at ${ip}; applying dotfiles from ${REPO_DIR}"
+
+    guest_apply "${name}"
+
+    echo
+    echo "trial '${name}' is running at ${ip}"
+    echo "  inspect:   ${SCRIPT_NAME} shell ${name}"
+    echo "  re-apply:  ${SCRIPT_NAME} apply ${name}"
+    echo "  discard:   ${SCRIPT_NAME} rm ${name}"
+}
+
+function cmd_apply() {
+    local vm="${1:-}"
+    [[ -n "${vm}" ]] || { echo "Error: apply requires a VM name" >&2; usage; }
+    echo "re-syncing ${REPO_DIR} into ${vm} and applying"
+    guest_apply "${vm}"
+    echo "applied to ${vm}"
+}
+
+function cmd_clean() {
+    local found=false vm
+    while read -r vm; do
+        [[ -n "${vm}" ]] || continue
+        found=true
+        echo "deleting ${vm}"
+        destroy_vm "${vm}"
+    done < <(tart list --quiet 2>/dev/null | grep "^${TRIAL_PREFIX%-}" || true)
+    if [[ "${found}" == false ]]; then
+        echo "no '${TRIAL_PREFIX%-}*' trial VMs to clean"
+    fi
+}
+
+function main() {
+    if [[ $# -eq 0 ]]; then
+        usage
+    fi
+
+    local command="$1"
+    shift
+
+    case "${command}" in
+    provision-golden)
+        exit_on_missing_tools "${DEPENDENCIES[@]}"
+        cmd_provision_golden "$@"
+        ;;
+    trial)
+        exit_on_missing_tools "${DEPENDENCIES[@]}"
+        cmd_trial "$@"
+        ;;
+    apply)
+        cmd_apply "$@"
+        ;;
+    exec)
+        [[ $# -ge 2 ]] || { echo "Error: exec requires <vm> <cmd...>" >&2; usage; }
+        local vm="$1"
+        shift
+        tart exec "${vm}" /bin/bash -lc "$*"
+        ;;
+    shell)
+        [[ $# -ge 1 ]] || { echo "Error: shell requires <vm>" >&2; usage; }
+        tart exec -it "$1" /bin/bash -l
+        ;;
+    ip)
+        [[ $# -ge 1 ]] || { echo "Error: ip requires <vm>" >&2; usage; }
+        tart ip "$1" --wait "${IP_WAIT}"
+        ;;
+    list)
+        tart list
+        ;;
+    suspend)
+        [[ $# -ge 1 ]] || { echo "Error: suspend requires <vm>" >&2; usage; }
+        tart suspend "$1"
+        ;;
+    stop)
+        [[ $# -ge 1 ]] || { echo "Error: stop requires <vm>" >&2; usage; }
+        tart stop "$1"
+        ;;
+    rm)
+        [[ $# -ge 1 ]] || { echo "Error: rm requires <vm...>" >&2; usage; }
+        for vm in "$@"; do
+            echo "deleting ${vm}"
+            destroy_vm "${vm}"
+        done
+        ;;
+    clean)
+        cmd_clean
+        ;;
+    -h | --help | help)
+        usage
+        ;;
+    *)
+        echo "Error: unknown command '${command}'" >&2
+        usage
+        ;;
+    esac
+}
+
+# Guard clause - only execute main if script is run directly.
+if [[ "${BASH_SOURCE[0]}" == "${0}" ]]; then
+    main "$@"
+    exit 0
+fi

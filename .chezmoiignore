@@ -3,3 +3,6 @@ etc/**
 
 # These are the actual scripts included by the run scripts
 install/**
+
+# Local development tooling (tart experiment harness), not a dotfile
+dev/**
