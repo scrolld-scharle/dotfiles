@@ -12,10 +12,11 @@ echo "Configuring the application firewall"
 
 FW="/usr/libexec/ApplicationFirewall/socketfilterfw"
 
-# Firewall on, with logging and stealth mode (don't respond to probes), but
-# allow signed software automatically to avoid a flood of approval prompts.
+# Firewall on with stealth mode (don't respond to probes), allowing signed
+# software automatically to avoid a flood of approval prompts. Note: the
+# --setloggingmode setter was removed in macOS 26, so firewall logging is no
+# longer toggleable from the CLI and is left at the system default.
 sudo "${FW}" --setglobalstate on
-sudo "${FW}" --setloggingmode on
 sudo "${FW}" --setstealthmode on
 sudo "${FW}" --setallowsigned on
 sudo "${FW}" --setallowsignedapp on
