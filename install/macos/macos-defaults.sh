@@ -94,6 +94,15 @@ defaults -currentHost write -globalDomain com.apple.mouse.tapBehavior -int 1
 defaults write NSGlobalDomain com.apple.swipescrolldirection -bool false
 defaults write NSGlobalDomain AppleKeyboardUIMode -int 3
 
+# Disable the input-source switcher shortcuts (⌃Space and ⌃⌥Space). We use a
+# single U.S. layout, so these only steal keystrokes from editors and tmux.
+# IDs 60/61; the value dicts preserve the original bindings so the shortcuts
+# still map correctly if ever re-enabled. Takes effect on next login.
+defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add 60 \
+  '{ enabled = 0; value = { parameters = (32, 49, 262144); type = standard; }; }'
+defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add 61 \
+  '{ enabled = 0; value = { parameters = (32, 49, 786432); type = standard; }; }'
+
 #
 # Desktop & general UI
 #
