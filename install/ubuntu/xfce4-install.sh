@@ -23,6 +23,8 @@ sudo cp "${CHEZMOI_SOURCE_DIR}/${APT_CONF_D}/"* /${APT_CONF_D}
 #
 sudo sed -i 's/kernel.sysrq = .*/kernel.sysrq = 1/g' /etc/sysctl.d/10-magic-sysrq.conf
 
+sudo apt update -q
+
 # Install nala, a pretty wrapper for apt
 sudo apt install -y -q nala
 
