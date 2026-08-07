@@ -164,7 +164,15 @@ function cmd_provision_golden() {
 
     tart exec "${GOLDEN_VM}" /bin/bash -lc '
         set -Eeuo pipefail
+        export HOMEBREW_NO_ENV_HINTS=1
         eval "$('"${BREW_BIN}"' shellenv)"
+        # The Cirrus base image ships buildkite-agent@3 from an untrusted
+        # buildkite tap, which spams a warning on brew install/bundle.
+        # Uninstall the agent first -- otherwise brew re-taps buildkite to
+        # resolve the orphaned installed formula -- then untap, so trials run
+        # quietly and mirror a clean Mac (which has neither).
+        brew uninstall --force buildkite-agent@3 2>/dev/null || true
+        brew untap --force buildkite/buildkite 2>/dev/null || true
         command -v chezmoi >/dev/null || brew install chezmoi
         chezmoi --version
     '
