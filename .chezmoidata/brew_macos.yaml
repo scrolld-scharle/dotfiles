@@ -1,14 +1,17 @@
 brews:
   brew:
     - bash-completion@2
+    - dos2unix
     - findutils
     - git
     - gnu-indent
     - gnu-sed
     - gnu-tar
     - gnu-which
+    - gnupg
     - grep
     - jq
+    - ncdu
     - nmap
     - pstree
     - readline
@@ -22,5 +25,9 @@ brews:
     - tree
     - vim
   cask:
+    - balenaetcher
+    - flux
     - font-jetbrains-mono-nerd-font
+    - google-chrome
     - iterm2
+    - vlc
