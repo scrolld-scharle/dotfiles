@@ -1,11 +1,30 @@
 #
-# Bash exported environment variables
+# Bash completion configuration
 #
 
-# Ensure the system completion scripts are sourced
-[[ $PS1 && -f /usr/share/bash-completion/bash_completion ]] && \
-    . /usr/share/bash-completion/bash_completion
+# Load bash-completion (v2) by sourcing its main script directly. We avoid the
+# Homebrew profile.d shim because it needs ${HOMEBREW_PREFIX} exported (via
+# 'brew shellenv'), which this setup does not do; the main script locates its
+# own completion directory and works without it. Paths by platform:
+#   - Homebrew (Apple Silicon): /opt/homebrew/share/bash-completion/bash_completion
+#   - Homebrew (Intel):         /usr/local/share/bash-completion/bash_completion
+#   - Debian/Ubuntu:            /usr/share/bash-completion/bash_completion
+if [[ -n ${PS1-} ]]; then
+    for _bc in \
+        /opt/homebrew/share/bash-completion/bash_completion \
+        /usr/local/share/bash-completion/bash_completion \
+        /usr/share/bash-completion/bash_completion; do
+        if [[ -r ${_bc} ]]; then
+            . "${_bc}"
+            break
+        fi
+    done
+    unset _bc
+fi
 
-for f in $(find ~/.bash.d/bash_completion.d -type f); do
-    . "$f"
-done
+# Source user-provided completion scripts.
+if [[ -d ~/.bash.d/bash_completion.d ]]; then
+    for f in ~/.bash.d/bash_completion.d/*; do
+        [[ -f ${f} && -r ${f} ]] && . "${f}"
+    done
+fi
