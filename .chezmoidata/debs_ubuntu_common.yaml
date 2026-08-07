@@ -11,6 +11,7 @@ debs:
     - dos2unix
     - expect
     - fd-find
+    - fonts-noto-color-emoji
     - gdb
     - git
     - glibc-doc
@@ -51,5 +52,6 @@ debs:
     - unzip
     - wget
     - vim
+    - xfce4-screensaver
     - zlib1g-dev
 
