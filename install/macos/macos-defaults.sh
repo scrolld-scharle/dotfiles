@@ -53,6 +53,15 @@ defaults write com.apple.dock launchanim -bool false
 defaults write com.apple.dock enable-spring-load-actions-on-all-items -bool true
 defaults write com.apple.dock showhidden -bool true
 
+defaults write com.apple.dock no-bouncing -bool true
+
+# Curate the Dock: wipe it and pin our apps (Dock is restarted at the end).
+dockutil --no-restart --remove all
+dockutil --no-restart --add /Applications/iTerm.app
+dockutil --no-restart --add "/Applications/Google Chrome.app"
+dockutil --no-restart --add /Applications/VLC.app
+dockutil --no-restart --add "/System/Applications/System Settings.app"
+
 #
 # Mission Control / Spaces
 #

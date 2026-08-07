@@ -1,6 +1,7 @@
 brews:
   brew:
     - bash-completion@2
+    - dockutil
     - dos2unix
     - findutils
     - git
