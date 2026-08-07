@@ -1,36 +1,26 @@
 brews:
   brew:
     - bash-completion@2
-    #- binutils
-    #- bzip2
-    #- dos2unix
     - findutils
-    #- gdb
-    #- git
-    #- gnu-indent
-    #- gnu-sed
-    #- gnu-tar
-    #- gnu-which
-    #- gpg2
-    #- grep
-    #- gzip
-    #- icdiff
-    #- ipython
-    #- lnav
-    #- netcat
-    #- nmap
-    #- openssl
-    #- p7zip
-    #- pstree
+    - git
+    - gnu-indent
+    - gnu-sed
+    - gnu-tar
+    - gnu-which
+    - grep
+    - jq
+    - nmap
+    - pstree
     - readline
-    #- rsync
-    #- socat
+    - rsync
+    - sevenzip
+    - socat
     - ssh-copy-id
+    - starship
     - the_silver_searcher
     - tmux
-    #- tree
-    #- xz
-    #- zlib
+    - tree
+    - vim
   cask:
+    - font-jetbrains-mono-nerd-font
     - iterm2
-
