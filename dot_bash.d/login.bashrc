@@ -16,3 +16,11 @@ if [[ -z ${HOMEBREW_PREFIX-} ]]; then
     done
     unset _brew
 fi
+
+# Put ~/.local/bin on PATH at login, so it is present in non-interactive login
+# shells too (e.g. `ssh host 'dn ...'`), not only interactive ones. The case
+# guard keeps nested login shells from appending it twice.
+case ":${PATH}:" in
+    *":${HOME}/.local/bin:"*) ;;
+    *) export PATH="${PATH}:${HOME}/.local/bin" ;;
+esac

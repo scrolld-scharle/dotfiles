@@ -9,6 +9,6 @@ export IGNOREEOF=1
 # Set the timezone
 export TZ='EST'
 
-# This really should be standard
-export PATH=${PATH}:~/.local/bin
+# NOTE: ~/.local/bin is added to PATH in login.bashrc, not here, so that
+# non-interactive login shells get it too.
 
