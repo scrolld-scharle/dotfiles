@@ -7,6 +7,9 @@ install/**
 # Local test tooling (tart experiment harness), not a dotfile
 test/**
 
+# Repo documentation, not a dotfile (would otherwise deploy to ~/readme.md)
+readme.md
+
 # Linux desktop configs: only deploy them on Linux, never on macOS.
 {{- if eq .os "darwin" }}
 .config/xfce4/**
