@@ -48,7 +48,12 @@ fi
 # had a "Preferenences" typo and a stray space that could rm the wrong target).
 sudo rm -rf /var/db/RemoteManagement
 sudo rm -f "/Library/Preferences/com.apple.RemoteDesktop.plist"
-sudo rm -rf "/Library/Application Support/Apple/Remote Desktop"
+# SIP protects this directory itself: root can delete its *contents* but cannot
+# unlink the directory, which returns EPERM ("Operation not permitted") on any
+# stock macOS install. Emptying it is the goal, so tolerate the leftover husk
+# rather than letting `set -e` abort everything below.
+sudo rm -rf "/Library/Application Support/Apple/Remote Desktop" 2>/dev/null ||
+    echo "  (contents removed; the directory itself is SIP-protected and remains)"
 rm -rf "${HOME}/Library/Application Support/Remote Desktop"
 rm -rf "${HOME}/Library/Containers/com.apple.RemoteDesktop"
 
