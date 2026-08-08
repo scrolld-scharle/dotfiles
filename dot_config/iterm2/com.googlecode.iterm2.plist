@@ -1290,6 +1290,8 @@
 	<true/>
 	<key>SUEnableAutomaticChecks</key>
 	<true/>
+	<key>ShortLivedSessionDuration</key>
+	<real>0.0</real>
 	<key>SoundForEsc</key>
 	<false/>
 	<key>TmuxSyncClipboard</key>
