@@ -15,10 +15,8 @@
 # Cannot use '-u' since DISPLAY var might be unbound
 set -e
 
-# xfconf-query talks to the xfconfd settings daemon over the D-Bus session bus.
-# Outside a live desktop session (e.g. headless first-time provisioning) there
-# is no session bus, so start a private one and re-exec under it. In a real
-# session DBUS_SESSION_BUS_ADDRESS is already set and this is skipped.
+# xfconf-query needs a D-Bus session bus, which headless provisioning lacks.
+# Start a private one and re-exec; skipped inside a real desktop session.
 if [ -z "${DBUS_SESSION_BUS_ADDRESS:-}" ]; then
     export _XFCE4_CONFIGURE_PRIVATE_BUS=1
     exec dbus-run-session -- "$0" "$@"
@@ -38,9 +36,6 @@ wait_for_xfconf_flush() {
     hold_needed=$(awk "BEGIN { print int(2 / ${increment}) }")
     for _ in $(seq 1 "${iters}"); do
         sleep "${increment}"
-        # Settled means: at least one channel file exists (writes have begun and
-        # the ~10s debounce has elapsed), no atomic-write temp file is pending,
-        # and the set of files + mtimes has not changed since the last sample.
         written=$(ls "${xfconf_dir}"/*.xml 2>/dev/null || true)
         pending=$(ls "${xfconf_dir}"/*.xml.new 2>/dev/null || true)
         cur=$(ls -l --full-time "${xfconf_dir}"/*.xml 2>/dev/null || true)
@@ -99,9 +94,7 @@ xfconf-query -n -c xfce4-power-manager -p "/xfce4-power-manager/blank-on-ac" --s
 xfconf-query -n -c xfce4-power-manager -p "/xfce4-power-manager/dpms-on-ac-sleep" --set 0 --type int
 xfconf-query -n -c xfce4-power-manager -p "/xfce4-power-manager/dpms-on-ac-off" --set 0 --type int
 
-# When we started a private session bus above, wait for xfconfd to flush the
-# settings to disk before this script exits and tears the bus (and daemon) down,
-# else they never reach the perchannel XML.
+# Flush first: exiting tears down the private bus and kills xfconfd mid-write.
 if [ -n "${_XFCE4_CONFIGURE_PRIVATE_BUS:-}" ]; then
     wait_for_xfconf_flush 0.2 30
 fi

@@ -11,24 +11,20 @@ trap 'echo "Error: unexpected failure at line ${LINENO} (exit $?)" >&2' ERR
 DEPENDENCIES=(tart git tar)
 SCRIPT_NAME=$(basename "${0}")
 
-# Repo root defaults to the git toplevel that contains this script, so the
-# harness works regardless of the caller's CWD. Everything is overridable via
-# environment for one-off experiments.
+# Git toplevel so the harness works from any CWD; all env-overridable.
 REPO_DIR="${DOTLOOP_REPO:-$(git -C "$(dirname "${BASH_SOURCE[0]}")" rev-parse --show-toplevel)}"
 DEFAULT_TARGET="${DOTLOOP_TARGET:-macos}"
 GOLDEN_PREFIX="${DOTLOOP_GOLDEN_PREFIX:-dotfiles-golden}"
 TRIAL_PREFIX="${DOTLOOP_TRIAL_PREFIX:-trial-}"
 IP_WAIT="${DOTLOOP_IP_WAIT:-120}"
 
-# BASE_IMAGE and GOLDEN_VM are derived per target by resolve_profile; declared
-# empty here so strict-mode nounset never trips before that runs. Set
-# DOTLOOP_BASE_IMAGE to override the resolved image for a one-off experiment.
+# Set per target by resolve_profile; declared empty so nounset never trips.
+# DOTLOOP_BASE_IMAGE overrides the resolved image.
 BASE_IMAGE=""
 GOLDEN_VM=""
 
-# Headless by default so a detached VM has no stray window. Set to true (env
-# DOTLOOP_GRAPHICS, or pass 'trial --graphics') to boot with the VM display
-# window open, e.g. to watch Dock/Finder changes apply live.
+# Headless by default so a detached VM leaves no stray window; set true (or
+# 'trial --graphics') to watch changes apply live.
 GRAPHICS="${DOTLOOP_GRAPHICS:-false}"
 
 # Guest-side constants for the Cirrus macOS base image (user "admin").
@@ -119,10 +115,7 @@ function exit_on_missing_tools() {
     done
 }
 
-# Map a target name to its base image and golden VM name. Adding a new OS is a
-# one-line case entry here (plus, for a new Ubuntu, a debs_ubuntu_<ver>.yaml in
-# the repo -- chezmoi's own osRelease detection handles the branching in-guest).
-# DOTLOOP_BASE_IMAGE overrides the resolved image for a one-off experiment.
+# Adding an OS is a one-line case entry here (+ debs_ubuntu_<ver>.yaml if Ubuntu).
 function resolve_profile() {
     local target="$1"
     case "${target}" in
@@ -151,9 +144,8 @@ function destroy_vm() {
     tart delete "${vm}"
 }
 
-# Boot a VM detached so it survives after this script exits. Headless unless
-# GRAPHICS is true, in which case the VM display window opens for live viewing.
-# Extra args (e.g. --dir=...) are forwarded to 'tart run'.
+# Boot detached so the VM outlives this script. Extra args (e.g. --dir=...)
+# are forwarded to 'tart run'.
 function boot_detached() {
     local vm="$1"
     shift
@@ -237,11 +229,8 @@ function cmd_provision_golden() {
         if [ "$(uname)" = Darwin ]; then
             export HOMEBREW_NO_ENV_HINTS=1
             eval "$('"${BREW_BIN}"' shellenv)"
-            # The Cirrus macOS base image ships buildkite-agent@3 from an
-            # untrusted buildkite tap, which spams a warning on brew
-            # install/bundle. Uninstall the agent first -- otherwise brew
-            # re-taps buildkite to resolve the orphaned installed formula --
-            # then untap, so trials run quietly and mirror a clean Mac.
+            # The base image ships buildkite-agent@3 from an untrusted tap.
+            # Uninstall before untapping, else brew re-taps to resolve the orphan.
             brew uninstall --force buildkite-agent@3 2>/dev/null || true
             brew untap --force buildkite/buildkite 2>/dev/null || true
             command -v chezmoi >/dev/null || brew install chezmoi
@@ -255,9 +244,7 @@ function cmd_provision_golden() {
         chezmoi --version
     '
 
-    # Cleanly stop (not suspend): a clone of a SUSPENDED VM cannot restore its
-    # RAM snapshot (VZError code 12), but a clone of a cleanly stopped VM
-    # cold-boots fine. This is the standard Tart CI clone-from-base pattern.
+    # Stop, don't suspend: a clone of a suspended VM can't restore RAM (VZError 12).
     echo "stopping ${GOLDEN_VM} to snapshot the checkpoint"
     tart stop "${GOLDEN_VM}"
     echo "golden checkpoint ready: ${GOLDEN_VM}"

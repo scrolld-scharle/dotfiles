@@ -2,13 +2,8 @@
 # Bash completion configuration
 #
 
-# Load bash-completion (v2) by sourcing its main script directly. We avoid the
-# Homebrew profile.d shim because it needs ${HOMEBREW_PREFIX} exported (via
-# 'brew shellenv'), which this setup does not do; the main script locates its
-# own completion directory and works without it. Paths by platform:
-#   - Homebrew (Apple Silicon): /opt/homebrew/share/bash-completion/bash_completion
-#   - Homebrew (Intel):         /usr/local/share/bash-completion/bash_completion
-#   - Debian/Ubuntu:            /usr/share/bash-completion/bash_completion
+# Source bash-completion (v2) directly rather than the Homebrew profile.d shim,
+# which needs ${HOMEBREW_PREFIX} exported ('brew shellenv') and this setup does not.
 if [[ -n ${PS1-} ]]; then
     for _bc in \
         /opt/homebrew/share/bash-completion/bash_completion \

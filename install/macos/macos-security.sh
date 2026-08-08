@@ -1,7 +1,5 @@
 #!/bin/bash
-# Purpose: Apply security/privacy settings for a dev machine that needs inbound
-#          access. Uses sudo and enables SSH remote login, so this is intended
-#          to be run deliberately rather than silently on every apply.
+# Purpose: Apply security/privacy settings for a dev machine needing inbound access.
 
 set -euo pipefail
 
@@ -12,10 +10,7 @@ echo "Configuring the application firewall"
 
 FW="/usr/libexec/ApplicationFirewall/socketfilterfw"
 
-# Firewall on with stealth mode (don't respond to probes), allowing signed
-# software automatically to avoid a flood of approval prompts. Note: the
-# --setloggingmode setter was removed in macOS 26, so firewall logging is no
-# longer toggleable from the CLI and is left at the system default.
+# Firewall on + stealth mode, auto-allowing signed software to avoid prompts.
 sudo "${FW}" --setglobalstate on
 sudo "${FW}" --setstealthmode on
 sudo "${FW}" --setallowsigned on
@@ -48,10 +43,7 @@ fi
 # had a "Preferenences" typo and a stray space that could rm the wrong target).
 sudo rm -rf /var/db/RemoteManagement
 sudo rm -f "/Library/Preferences/com.apple.RemoteDesktop.plist"
-# SIP protects this directory itself: root can delete its *contents* but cannot
-# unlink the directory, which returns EPERM ("Operation not permitted") on any
-# stock macOS install. Emptying it is the goal, so tolerate the leftover husk
-# rather than letting `set -e` abort everything below.
+# SIP lets root empty this directory but not unlink it (EPERM on stock macOS).
 sudo rm -rf "/Library/Application Support/Apple/Remote Desktop" 2>/dev/null ||
     echo "  (contents removed; the directory itself is SIP-protected and remains)"
 rm -rf "${HOME}/Library/Application Support/Remote Desktop"
