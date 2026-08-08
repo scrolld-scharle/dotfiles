@@ -119,6 +119,12 @@ defaults write com.apple.finder ShowRemovableMediaOnDesktop -bool true
 defaults write com.apple.LaunchServices LSQuarantine -bool false
 defaults write com.apple.finder WarnOnEmptyTrash -bool false
 
+# Never save the session at logout, so the logout dialog's "reopen windows"
+# box stays off. SkipRestartTALWarning kills the post-crash "reopen the apps
+# that were open?" prompt; it's undocumented, read only by loginwindow.
+defaults write com.apple.loginwindow TALLogoutSavesState -bool false
+defaults write com.apple.loginwindow SkipRestartTALWarning -bool true
+
 # Don't write .DS_Store files on network shares or USB drives.
 defaults write com.apple.desktopservices DSDontWriteNetworkStores -bool true
 defaults write com.apple.desktopservices DSDontWriteUSBStores -bool true
