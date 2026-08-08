@@ -1,8 +1,3 @@
-[".gdbinit"]
-    type = "file"
-    url = "https://github.com/cyrus-and/gdb-dashboard/raw/master/.gdbinit"
-    refreshPeriod = "168h"
-
 [".local/share/chrome/policies/managed/managed_policies.json"]
     type = "file"
     url = "https://raw.githubusercontent.com/corbindavenport/just-the-browser/refs/heads/main/chrome/managed_policies.json"

@@ -17,4 +17,8 @@ readme.md
 .config/terminator/**
 .config/flameshot/**
 .config/autostart/**
+{{/* Chrome reads ~/Library/Application Support/Google/Chrome on macOS, so the
+     XDG paths below are inert clutter here. */}}
+.config/google-chrome/**
+.local/share/chrome/**
 {{- end }}
