@@ -4,6 +4,12 @@
     refreshPeriod = "168h"
 
 {{ if eq .os "linux" }}
+# gdb-dashboard (Linux only; gdb is not used on macOS).
+[".gdbinit"]
+    type = "file"
+    url = "https://github.com/cyrus-and/gdb-dashboard/raw/master/.gdbinit"
+    refreshPeriod = "168h"
+
 # JetBrainsMono Nerd Font (Linux only; macOS gets it via the Homebrew cask).
 [".local/share/fonts/JetBrainsMono"]
     type = "archive"
