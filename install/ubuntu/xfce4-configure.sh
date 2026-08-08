@@ -78,7 +78,6 @@ xfconf-query -c xfce4-keyboard-shortcuts -p "/xfwm4/custom/<Shift><Super>Right" 
 xfconf-query -n -c xfwm4 -p "/general/workspace_count" --set 4 --type int
 xfconf-query -n -c xfwm4 -p "/general/cycle_workspaces" --set true --type bool
 xfconf-query -n -c xfwm4 -p "/general/wrap_cycle" --set false --type bool
-xfconf-query -c thunar-volman -p "/autobrowse/enabled" --set false --type bool
 xfconf-query -c xsettings -p "/Net/ThemeName" --set "Greybird-dark" --type string
 xfconf-query -n -c xfce4-desktop -p "/desktop-icons/primary" --create --type bool --set true
 xfconf-query -n -c xfce4-desktop -p "/desktop-icons/file-icons/show-home" --set false --type bool
