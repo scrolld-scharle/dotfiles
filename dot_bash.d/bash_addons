@@ -2,8 +2,13 @@
 # Bash addon scripts
 #
 
-# Source all available addons
-for f in $(find ~/.bash.d/bash_addons.d -type f); do
-    . "$f"
-done
+# Source all available addons. Glob + [[ -f ]] rather than `find -type f`
+# since chezmoi runs in symlink mode,
+#
+if [[ -d ~/.bash.d/bash_addons.d ]]; then
+    for f in ~/.bash.d/bash_addons.d/*; do
+        [[ -f ${f} && -r ${f} ]] && . "${f}"
+    done
+    unset f
+fi
 

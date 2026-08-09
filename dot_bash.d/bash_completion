@@ -2,9 +2,17 @@
 # Bash completion configuration
 #
 
+#
 # Source bash-completion (v2) directly rather than the Homebrew profile.d shim,
 # which needs ${HOMEBREW_PREFIX} exported ('brew shellenv') and this setup does not.
-if [[ -n ${PS1-} ]]; then
+#
+# v2 requires bash >= 4.1; Apple's system bash is 3.2 and dies on `[[ -v ]]`,
+# spewing syntax errors into every shell.
+#
+# Some tools hardcode use of /bin/bash (OpenHands' tmux terminal, for one).
+#
+if [[ -n ${PS1-} ]] &&
+    ((BASH_VERSINFO[0] > 4 || (BASH_VERSINFO[0] == 4 && BASH_VERSINFO[1] >= 1))); then
     for _bc in \
         /opt/homebrew/share/bash-completion/bash_completion \
         /usr/local/share/bash-completion/bash_completion \

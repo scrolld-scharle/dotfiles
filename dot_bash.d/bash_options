@@ -8,9 +8,17 @@ shopt -s histappend
 # Save history under .bash.d/ subdirectory
 HISTFILE=~/.bash.d/history
 
-# Unlimited history
-HISTSIZE=-1
-HISTFILESIZE=-1
+# Unlimited history. Negative values mean "unlimited" only from bash 4.3 on;
+# bash 3.2 (Apple's /bin/bash) wedges the shell before its first prompt. Tools
+# that hardcode /bin/bash — OpenHands' tmux terminal, for one — hit that path,
+# so fall back to a large-but-finite history there.
+if ((BASH_VERSINFO[0] > 4 || (BASH_VERSINFO[0] == 4 && BASH_VERSINFO[1] >= 3))); then
+    HISTSIZE=-1
+    HISTFILESIZE=-1
+else
+    HISTSIZE=100000
+    HISTFILESIZE=200000
+fi
 
 # Use timestamps in the history file
 HISTTIMEFORMAT="%Y%m%d %T "
