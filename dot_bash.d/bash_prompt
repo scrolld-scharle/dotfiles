@@ -1,26 +1,18 @@
 #
-# Bash color configuration
+# Bash prompt configuration
 #
 
 #
-# The method of detecting and declaring color capabilities in a terminal is somewhat contested.
-# Search the internet for '256 colors in vim' and the ncurses FAQ for "Making Color Work"
-#
-# The terminal needs to be set explicitly in order for 256 color capability to be available.
-# The risk is that 256 color is incorrectly set on a terminal that lacks support for it.
-#
-if [[ "$COLORTERM" = "gnome-terminal" || "$COLORTERM" = "truecolor" || "$TERM" = "screen" ]]; then
-    export TERM="xterm-256color"
-fi
-
-#
-# Set user prompt. This is likely supported even in non-256-color terminals.
+# Fallback prompt, used only when starship is missing.
 #   user@host /path/to/cwd$ command
+#
+# The colors are basic 16-color SGR codes, supported everywhere, so nothing here needs
+# terminal capability detection. TERM is left to whoever sets it: the iTerm2 profile
+# ships xterm-256color, tmux.conf sets tmux-256color.
 #
 PS1_USER="\u"
 PS1_HOST="\h"
 PS1_CWD="\w"
-DARKGREEN="\[\033[32m\]"
 LIGHTGREEN="\[\033[1;32m\]"
 LIGHTBLUE="\[\033[1;34m\]"
 DEFAULT="\[\033[0m\]"
@@ -44,13 +36,4 @@ else
 
     # Merge history from all shells
     PROMPT_COMMAND="history -a;${PROMPT_COMMAND:+${PROMPT_COMMAND} ;}"
-
-    #
-    # Set the PROMPT_COMMAND to calculate CWD (to be used by GNU Screen)
-    # When used without SCREEN, the prompt looks screwy, so only set if the WINDOW env variable is present
-    #
-    if [[ -n "${WINDOW}" ]]; then
-        PROMPT_COMMAND="${PROMPT_COMMAND}"'/bin/echo -ne "\033k\033\134\033k"$(basename "${PWD}")"\033\134"'
-    fi
 fi
-
