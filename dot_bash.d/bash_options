@@ -23,6 +23,12 @@ fi
 # Use timestamps in the history file
 HISTTIMEFORMAT="%Y%m%d %T "
 
+# Flush new history at every prompt. Write only: later shells inherit it, concurrent ones
+# keep their own recall. Must be set before bash_prompt, because starship adopts an existing
+# PROMPT_COMMAND and runs it with $? intact; prepending after starship init clobbers $? and
+# silently kills error_symbol.
+PROMPT_COMMAND="history -a"
+
 # Check the window size after each command, and update if necessary
 shopt -s checkwinsize
 

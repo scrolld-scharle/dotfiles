@@ -19,9 +19,8 @@ DEFAULT="\[\033[0m\]"
 
 # Use starship if available, otherwise fall back to classic prompt
 if command -v starship >/dev/null 2>&1; then
+    # Adopts the PROMPT_COMMAND set in bash_options -- see the note there.
     eval "$(starship init bash)"
-    # Merge history from all shells
-    PROMPT_COMMAND="history -a;${PROMPT_COMMAND:+${PROMPT_COMMAND}}"
 else
     GIT_PS1_SHOWCOLORHINTS=true
     GIT_PS1_SHOWDIRTYSTATE=true
@@ -29,11 +28,10 @@ else
     prompt="${LIGHTGREEN}${PS1_USER}@${PS1_HOST} ${LIGHTBLUE}${PS1_CWD}${DEFAULT}"
 
     if type -t __git_ps1 >/dev/null; then
-        PROMPT_COMMAND='__git_ps1 "${prompt}" "$ "'
+        # Append rather than assign, so the history flush from bash_options survives.
+        PROMPT_COMMAND="${PROMPT_COMMAND:+${PROMPT_COMMAND};}"'__git_ps1 "${prompt}" "$ "'
     else
         PS1="${prompt}$ "
     fi
-
-    # Merge history from all shells
-    PROMPT_COMMAND="history -a;${PROMPT_COMMAND:+${PROMPT_COMMAND} ;}"
 fi
+
