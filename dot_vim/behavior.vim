@@ -15,6 +15,34 @@ set backupdir=$HOME/.local/share/vim/.backup//
 set directory=$HOME/.local/share/vim/.swap//
 set viminfo='20,\"1000,n$HOME/.local/share/vim/.viminfo
 
+" Clipboard: y and p use the system clipboard, so yanks reach the terminal,
+" tmux and other apps, and anything copied there pastes back with p. Needs a
+" vim built +clipboard (vim-gtk3 on Ubuntu; vim.basic has none).
+"
+" vim handles the mouse itself, so a highlight selects text alone rather than
+" the screen cells under it, and copies without touching the number gutter.
+" Right-click pastes; hold Shift to hand the mouse back to the terminal.
+set mouse=a
+if has('mouse_sgr')
+  set ttymouse=sgr
+endif
+if has('clipboard')
+  set clipboard=unnamedplus,autoselectplus
+  nnoremap <RightMouse> "+p
+  vnoremap <RightMouse> "+p
+  inoremap <RightMouse> <C-r><C-o>+
+  cnoremap <RightMouse> <C-r>+
+endif
+
+" Take a Shift-right-click or Ctrl-Shift-V paste as literal text rather than
+" as typed commands.
+if &term =~# '^\%(tmux\|screen\|xterm\|alacritty\)'
+  let &t_BE = "\<Esc>[?2004h"
+  let &t_BD = "\<Esc>[?2004l"
+  let &t_PS = "\<Esc>[200~"
+  let &t_PE = "\<Esc>[201~"
+endif
+
 " Keep 50 lines of command line history
 set history=50
 

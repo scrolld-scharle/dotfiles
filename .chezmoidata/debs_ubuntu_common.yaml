@@ -53,6 +53,7 @@ debs:
     - unzip
     - wget
     - vim
+    - vim-gtk3
     - xclip
     - xfce4-screensaver
     - zlib1g-dev
