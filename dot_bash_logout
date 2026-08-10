@@ -16,5 +16,5 @@
 #
 
 # Source the custom logout script
-[[ -f ~/.bash.d/logout.bashrc ]] && . ~/.bash/logout.bashrc
+[[ -f ~/.bash.d/logout.bashrc ]] && . ~/.bash.d/logout.bashrc
 
