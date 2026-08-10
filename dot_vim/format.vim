@@ -2,6 +2,9 @@
 " Vim formatting configuration
 "
 
+" This file is UTF-8; see the listchars glyphs below
+scriptencoding utf-8
+
 " Enable file type detection and syntax highlighting
 filetype plugin on
 filetype indent on

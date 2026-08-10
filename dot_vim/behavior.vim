@@ -1,9 +1,6 @@
 "
 " Vim behavior configuration
 "
-"
-" This file is UTF-8; 'encoding' itself is set in vimrc, before sourcing
-scriptencoding utf-8
 
 " Vim working areas. The '//' suffix uses full paths for filenames.
 set undodir=$HOME/.local/share/vim/.undo//
