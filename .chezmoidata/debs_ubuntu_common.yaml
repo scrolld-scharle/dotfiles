@@ -55,6 +55,7 @@ debs:
     - vim
     - vim-gtk3
     - xclip
+    - xfce4-clipman
     - xfce4-screensaver
     - zlib1g-dev
 
