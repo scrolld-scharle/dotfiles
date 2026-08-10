@@ -2,6 +2,16 @@
 " Default user vim configuration
 "
 
+" Break compatibility with legacy 'vi', thus enabling advanced vim features.
+" Set before anything is sourced: 'compatible' disables line continuations,
+" which the files below rely on.
+set nocompatible
+
+" Set the encoding vim works in, before anything multibyte is sourced.
+" scriptencoding is per-file and must follow it, so each file declares its own.
+set encoding=utf-8
+scriptencoding utf-8
+
 " Source all vim files in this directory
 " runtime! *.vim
 

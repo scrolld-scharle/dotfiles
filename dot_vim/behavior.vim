@@ -2,12 +2,8 @@
 " Vim behavior configuration
 "
 "
-" Break compatibility with legacy 'vi', thus enabling advanced vim features
-set nocompatible
-
-" Set encoding used in script files and content files to UTF-8
+" This file is UTF-8; 'encoding' itself is set in vimrc, before sourcing
 scriptencoding utf-8
-set encoding=utf-8
 
 " Vim working areas. The '//' suffix uses full paths for filenames.
 set undodir=$HOME/.local/share/vim/.undo//
