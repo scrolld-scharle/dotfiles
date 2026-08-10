@@ -5,11 +5,15 @@
 #
 # There are clumsy commands xfce4-panel commands to modify the panel configuration. They are opaque and
 # unintuitive since they are modifying an XML file. Rather than using the commands, the XML file that
-# control panel settings (xfce4-panel.xml) is managed directly by chezmoi. 
+# control panel settings (xfce4-panel.xml) is seeded by chezmoi.
 #
-# DO NOT RUN ANY COMMANDS ON THE xfce4-panel CHANNEL. It will clobber the XML file managed by chezmoi.
+# DO NOT RUN ANY COMMANDS ON THE xfce4-panel CHANNEL. It will clobber the panel layout seeded by chezmoi.
 #
-# The preferences are adjusted via xfconf-query commands.
+# The preferences are instead adjusted via xfconf-query commands.
+#
+# The source file carries the 'create_' attribute so chezmoi writes it once on a fresh machine and never
+# touches/manages it again. xfconfd rewrites that file on every session (plugin ids,
+# systray known-items, geometry), which a normally managed file would fight on every apply.
 #
 
 # Cannot use '-u' since DISPLAY var might be unbound
@@ -98,11 +102,6 @@ if [ -n "${_XFCE4_CONFIGURE_PRIVATE_BUS:-}" ]; then
     wait_for_xfconf_flush 0.2 30
 fi
 
-#
-# DO NOT MODIFY xfce4-panel CHANNEL HERE, MODIFY xfce4-panel.xml DIRECTLY
-#
-
-# Restore the panel if in a live session
 if [ -n "${DISPLAY}" ]; then
     xfce4-panel &
 fi

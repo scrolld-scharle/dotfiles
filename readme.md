@@ -56,9 +56,6 @@ Package installation is data-driven. macOS reads `.chezmoidata/brew_macos.yaml` 
 `.chezmoidata/debs_ubuntu_common.yaml` plus the per-version `debs_ubuntu_<ver>.yaml` and installs with `nala`. Adding a package means editing yaml,
 not a script. Supporting a new Ubuntu means adding one more data file.
 
-The Linux desktop configs (xfce4, variety, terminator, flameshot, autostart) are listed in `.chezmoiignore` behind a `darwin` guard, so they never
-deploy on a Mac.
-
 ## Layout
 
 | Path | Contents |
