@@ -5,6 +5,8 @@
 # Prevent freezing the terminal with Ctrl-s
 stty -ixon 2>/dev/null || true
 
+[[ -f ~/.bash.d/bash_path ]] && . ~/.bash.d/bash_path
+
 [[ -f ~/.bash.d/bash_options ]] && . ~/.bash.d/bash_options
 
 [[ -f ~/.bash.d/bash_addons ]] && . ~/.bash.d/bash_addons

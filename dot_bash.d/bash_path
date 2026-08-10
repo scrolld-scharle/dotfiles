@@ -1,0 +1,28 @@
+#
+# PATH additions
+#
+# Sourced from both login.bashrc and interactive.bashrc, because neither one
+# alone covers every shell that needs these. A desktop terminal (terminator,
+# gnome-terminal) starts a non-login interactive shell, which reads .bashrc
+# only, so a login-only PATH never reaches it. `ssh host 'dn ...'` is the
+# mirror case: non-interactive login, .bash_profile only.
+#
+# ~/.local/bin goes in front, for the same reason Homebrew wants
+# ${HOMEBREW_PREFIX}/bin in front of /usr/bin: a hand-installed tool should win
+# over a distro copy of the same name, not hide behind it.
+#
+
+_local_bin="${HOME}/.local/bin"
+
+case ":${PATH}:" in
+    *":${_local_bin}:"*)
+        PATH=":${PATH}:"
+        PATH="${PATH//:${_local_bin}:/:}"
+        PATH="${PATH#:}"
+        PATH="${PATH%:}"
+        ;;
+esac
+
+export PATH="${_local_bin}${PATH:+:${PATH}}"
+
+unset _local_bin

@@ -25,8 +25,4 @@ fi
 [[ -n ${HOMEBREW_PREFIX-} ]] &&
     export PATH="${HOMEBREW_PREFIX}/bin:${HOMEBREW_PREFIX}/sbin:${PATH}"
 
-# At login so non-interactive login shells get it too (`ssh host 'dn ...'`).
-case ":${PATH}:" in
-    *":${HOME}/.local/bin:"*) ;;
-    *) export PATH="${PATH}:${HOME}/.local/bin" ;;
-esac
+[[ -f ~/.bash.d/bash_path ]] && . ~/.bash.d/bash_path
