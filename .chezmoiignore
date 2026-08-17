@@ -21,6 +21,7 @@ readme.md
 .config/xfce4/**
 .config/variety/**
 .config/terminator/**
+.config/ghostty/**
 .config/flameshot/**
 .config/autostart/**
 {{/* Chrome reads ~/Library/Application Support/Google/Chrome on macOS, so the

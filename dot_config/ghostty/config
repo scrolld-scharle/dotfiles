@@ -1,0 +1,22 @@
+# Mirrors the terminator profile. Only non-default keys are set.
+
+font-family = JetBrainsMono Nerd Font
+font-size = 10
+background = #202020
+cursor-color = #aaaaaa
+window-decoration = false
+focus-follows-mouse = true
+
+# fullscreen at launch; xfwm4 drops the request, so on XFCE use ctrl+enter.
+fullscreen = true
+
+# `clipboard`, not `true`: `true` only fills the selection buffer, whereas
+# terminator's copy_on_selection fills the system clipboard.
+copy-on-select = clipboard
+
+# terminator putty_paste_style: right-click pastes the system clipboard.
+right-click-action = paste
+
+# terminator scrollback_lines = 25000, but ghostty bounds scrollback by bytes;
+# 25MB holds far more than 25k lines.
+scrollback-limit = 25000000
