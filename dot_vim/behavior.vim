@@ -27,15 +27,6 @@ if has('clipboard')
   cnoremap <RightMouse> <C-r>+
 endif
 
-" Take a Shift-right-click or Ctrl-Shift-V paste as literal text rather than
-" as typed commands.
-if &term =~# '^\%(tmux\|screen\|xterm\|alacritty\)'
-  let &t_BE = "\<Esc>[?2004h"
-  let &t_BD = "\<Esc>[?2004l"
-  let &t_PS = "\<Esc>[200~"
-  let &t_PE = "\<Esc>[201~"
-endif
-
 " Keep 50 lines of command line history
 set history=50
 
