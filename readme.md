@@ -64,11 +64,28 @@ not a script. Supporting a new Ubuntu means adding one more data file.
 | `install/` | The actual install/configure scripts. `.chezmoiignore`d so they are never deployed as dotfiles, only inlined by the wrappers. |
 | `.chezmoidata/` | Package lists (brew formulae/casks, debs by Ubuntu version). |
 | `.chezmoiexternal.toml` | Artifacts fetched from upstream: Chrome managed policies, and on Linux gdb-dashboard, the JetBrainsMono Nerd Font, and starship. |
+| `vendor-externals.sh` | Builds an offline bundle of those externals (see below). `.chezmoiignore`d; its `vendor/` output and archive are git-ignored. |
 | `etc/` | Files copied into `/etc` by the install scripts, not deployed to `$HOME`. |
 | `test/` | The Tart VM harness. Also `.chezmoiignore`d. |
 
 The wrapper/`install` split exists so the scripts stay executable and lintable on their own, while chezmoi still sees a single template whose hash
 governs when it re-runs. Editing a script under `install/` -- even a comment -- changes that hash and requeues the script.
+
+## Offline externals
+
+`.chezmoiexternal.toml` pulls files from the internet at apply time. For offline installation, they can be vendored.
+
+`vendor-externals.sh` downloads the offline-capable externals for every supported platform into `vendor/{linux,macos}/` and packs them into
+`vendor.tar.gz`.
+
+```sh
+./vendor-externals.sh                      # both platforms
+./vendor-externals.sh --no-macos           # narrow the set (also --no-linux)
+./vendor-externals.sh --dry-run            # print the plan, fetch nothing
+```
+
+Ship the archive to the target, extract it into the chezmoi source directory, and the `file://` fallbacks resolve. The fetched `vendor/` tree and the
+archive are git-ignored and `.chezmoiignore`d, so only the script itself is tracked.
 
 ## Testing changes
 

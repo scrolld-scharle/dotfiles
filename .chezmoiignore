@@ -7,6 +7,12 @@ install/**
 # Local test tooling (tart experiment harness), not a dotfile
 test/**
 
+# Vendored externals: retrieval script, its output tree, and its archive --
+# fetched by vendor-externals.sh, never deployed as dotfiles.
+vendor-externals.sh
+vendor/**
+vendor.tar.gz
+
 # Repo documentation, not a dotfile (would otherwise deploy to ~/readme.md)
 readme.md
 

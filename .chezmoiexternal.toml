@@ -1,19 +1,31 @@
 [".local/share/chrome/policies/managed/managed_policies.json"]
     type = "file"
+{{ if .online -}}
     url = "https://raw.githubusercontent.com/corbindavenport/just-the-browser/refs/heads/main/chrome/managed_policies.json"
+{{- else -}}
+    url = "file://{{ .chezmoi.sourceDir }}/vendor/{{ .platform }}/chrome-managed-policies.json"
+{{- end }}
     refreshPeriod = "168h"
 
 {{ if eq .os "linux" }}
 # gdb-dashboard (Linux only; gdb is not used on macOS).
 [".gdbinit"]
     type = "file"
+{{ if .online -}}
     url = "https://raw.githubusercontent.com/cyrus-and/gdb-dashboard/master/.gdbinit"
+{{- else -}}
+    url = "file://{{ .chezmoi.sourceDir }}/vendor/{{ .platform }}/gdbinit"
+{{- end }}
     refreshPeriod = "168h"
 
 # JetBrainsMono Nerd Font (Linux only; macOS gets it via the Homebrew cask).
 [".local/share/fonts/JetBrainsMono"]
     type = "archive"
+{{ if .online -}}
     url = "https://github.com/ryanoasis/nerd-fonts/releases/latest/download/JetBrainsMono.zip"
+{{- else -}}
+    url = "file://{{ .chezmoi.sourceDir }}/vendor/{{ .platform }}/JetBrainsMono.zip"
+{{- end }}
     refreshPeriod = "168h"
 
 # starship prompt (Linux only; macOS gets it via Homebrew).
@@ -22,5 +34,9 @@
     path = "starship"
     executable = true
     refreshPeriod = "168h"
+{{ if .online -}}
     url = "https://github.com/starship/starship/releases/latest/download/starship-{{ eq .chezmoi.arch "arm64" | ternary "aarch64" "x86_64" }}-unknown-linux-musl.tar.gz"
+{{- else -}}
+    url = "file://{{ .chezmoi.sourceDir }}/vendor/{{ .platform }}/starship-{{ eq .chezmoi.arch "arm64" | ternary "aarch64" "x86_64" }}-unknown-linux-musl.tar.gz"
+{{- end }}
 {{ end }}

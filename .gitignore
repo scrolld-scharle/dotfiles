@@ -1,0 +1,3 @@
+# Output of vendor-externals.sh -- fetched on demand, not committed.
+/vendor/
+/vendor.tar.gz

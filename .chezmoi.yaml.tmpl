@@ -11,6 +11,15 @@
     {{- $os_distro_ver = printf "%s-%s" $os_distro $distro_ver -}}
 {{- end -}}
 
+{{/* Probe GitHub reachability once at init so externals can fall back to their
+     vendored copies when offline. Wrapped to always exit 0: a non-zero command
+     passed to output aborts the whole render. */}}
+{{- $online := eq (output "sh" "-c" "command -v curl >/dev/null 2>&1 && curl -fsI --max-time 3 https://github.com >/dev/null 2>&1 && echo yes || echo no" | trim) "yes" -}}
+
+{{- if and (not $online) (eq .chezmoi.os "linux") (not (glob (printf "%s/vendor/linux/*" .chezmoi.sourceDir))) -}}
+{{-   fail "offline and vendor/linux is missing or empty: run vendor-externals.sh on a connected machine, then extract vendor.tar.gz into the chezmoi source directory" -}}
+{{- end -}}
+
 {{/* Prompt user for email if interactive */}}
 {{- $email := "developer@developer.com" -}}
 {{- $username := "developer" -}}
@@ -29,3 +38,5 @@ data:
   os_distro: {{ $os_distro | quote }}
   os_distro_ver: {{ $os_distro_ver | quote }}
   distro_ver: {{ $distro_ver | quote }}
+  online: {{ $online }}
+  platform: {{ eq .chezmoi.os "darwin" | ternary "macos" "linux" | quote }}
