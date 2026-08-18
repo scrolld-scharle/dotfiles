@@ -48,7 +48,6 @@ debs:
     - socat
     - strace
     - tree
-    - terminator
     - tmux
     - unzip
     - wget
