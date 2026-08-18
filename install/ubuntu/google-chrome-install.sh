@@ -4,7 +4,8 @@ set -eu
 google_pubkey="EB4C 1BFD 4F04 2F6D DDCC  EC91 7721 F63B D38B 4796"
 
 if ! apt-key list | grep -q "${google_pubkey}"; then
-    wget -q -O - https://dl-ssl.google.com/linux/linux_signing_key.pub | sudo apt-key add -
+    # Key fetched by chezmoi's linux_signing_key.pub external (online or vendor/).
+    sudo apt-key add ~/.local/share/chrome/linux_signing_key.pub
     sudo add-apt-repository -y "deb [arch=amd64] http://dl.google.com/linux/chrome/deb/ stable main"
 fi
 
