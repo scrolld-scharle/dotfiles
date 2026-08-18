@@ -39,16 +39,4 @@
 {{- else -}}
     url = "file://{{ .chezmoi.sourceDir }}/vendor/{{ .platform }}/starship-{{ eq .chezmoi.arch "arm64" | ternary "aarch64" "x86_64" }}-unknown-linux-musl.tar.gz"
 {{- end }}
-
-{{ if eq .os_distro "linux-ubuntu" }}
-# Google Chrome apt signing key (consumed by google-chrome-install.sh).
-[".local/share/chrome/linux_signing_key.pub"]
-    type = "file"
-    refreshPeriod = "168h"
-{{ if .online -}}
-    url = "https://dl-ssl.google.com/linux/linux_signing_key.pub"
-{{- else -}}
-    url = "file://{{ .chezmoi.sourceDir }}/vendor/{{ .platform }}/google-linux-signing-key.pub"
-{{- end }}
-{{ end }}
 {{ end }}

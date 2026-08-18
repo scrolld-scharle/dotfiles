@@ -18,7 +18,6 @@ GDB_URL="https://raw.githubusercontent.com/cyrus-and/gdb-dashboard/master/.gdbin
 FONT_URL="https://github.com/ryanoasis/nerd-fonts/releases/latest/download/JetBrainsMono.zip"
 STARSHIP_AARCH64_URL="https://github.com/starship/starship/releases/latest/download/starship-aarch64-unknown-linux-musl.tar.gz"
 STARSHIP_X86_64_URL="https://github.com/starship/starship/releases/latest/download/starship-x86_64-unknown-linux-musl.tar.gz"
-GOOGLE_KEY_URL="https://dl-ssl.google.com/linux/linux_signing_key.pub"
 
 function usage() {
     cat <<EOM
@@ -56,7 +55,6 @@ EOM
 # only the Chrome policy; Linux adds gdb-dashboard, the Nerd Font, and starship.
 function linux_manifest() {
     printf '%s chrome-managed-policies.json\n' "${CHROME_URL}"
-    printf '%s google-linux-signing-key.pub\n' "${GOOGLE_KEY_URL}"
     printf '%s gdbinit\n' "${GDB_URL}"
     printf '%s JetBrainsMono.zip\n' "${FONT_URL}"
     # starship is arch-specific; vendor both Linux arches so any target resolves.
