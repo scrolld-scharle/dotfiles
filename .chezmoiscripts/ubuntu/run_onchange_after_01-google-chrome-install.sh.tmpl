@@ -1,3 +1,3 @@
-{{- if eq .os_distro "linux-ubuntu" -}}
+{{- if and (eq .os_distro "linux-ubuntu") (not .headless) -}}
 {{-    include "install/ubuntu/google-chrome-install.sh" -}}
 {{- end -}}

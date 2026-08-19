@@ -16,8 +16,8 @@ vendor.tar.gz
 # Repo documentation, not a dotfile (would otherwise deploy to ~/readme.md)
 readme.md
 
-# Linux desktop configs: only deploy them on Linux, never on macOS.
-{{- if eq .os "darwin" }}
+# Linux desktop configs: never on macOS, nor on a headless Linux install.
+{{- if or (eq .os "darwin") .headless }}
 .config/xfce4/**
 .config/variety/**
 .config/terminator/**

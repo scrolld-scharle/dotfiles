@@ -1,6 +1,7 @@
 debs:
   "22.04":
-    - libllvm11
-    - libtinfo5
-    - netcat
-
+    base:
+      - libllvm11
+      - libtinfo5
+      - netcat
+    desktop: []

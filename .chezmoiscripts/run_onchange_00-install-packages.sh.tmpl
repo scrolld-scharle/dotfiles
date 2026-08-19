@@ -6,24 +6,19 @@ set -eu
 sudo nala update
 sudo nala upgrade -y
 
-sudo nala install -y \
-  {{ $debs := .debs.common }}
-  {{- range $i, $deb := $debs -}}
-    {{ $deb }} \
-  {{ end -}}
-
-  {{- with $distro_ver_debs := index .debs .distro_ver -}}
-    {{ range $i, $deb := index $distro_ver_debs -}}
-    {{ $deb }}
-      {{- if ne ($i) (sub (len $distro_ver_debs) 1) -}}
-        {{ " \\" }}
-      {{ end -}}
-    {{- end }}
-  {{- else }}
-
-printf "Unsupported Ubuntu version: %s" {{ .distro_ver }}
+{{ $ver_debs := index .debs .distro_ver -}}
+{{ if not $ver_debs -}}
+printf "Unsupported Ubuntu version: %s" {{ .distro_ver | quote }}
 exit 1
-  {{ end }}
+{{ else -}}
+{{ $pkgs := concat .debs.common.base $ver_debs.base -}}
+{{ if not .headless -}}
+{{ $pkgs = concat $pkgs .debs.common.desktop $ver_debs.desktop -}}
+{{ end -}}
+sudo nala install -y \
+{{ range $pkgs }}  {{ . }} \
+{{ end }}
+{{ end -}}
 {{ else if eq .os "darwin" -}}
 
 brew bundle --verbose --file=/dev/stdin << EOF
@@ -38,4 +33,3 @@ EOF
 printf "Unsupported distro: %s" {{ .os_distro }}
 exit 1
 {{- end -}}
-

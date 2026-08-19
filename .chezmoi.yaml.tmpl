@@ -20,12 +20,17 @@
 {{-   fail "offline and vendor/linux is missing or empty: run vendor-externals.sh on a connected machine, then extract vendor.tar.gz into the chezmoi source directory" -}}
 {{- end -}}
 
-{{/* Prompt user for git committer identity if interactive */}}
+{{/* Prompt user for git committer identity and install type if interactive.
+     Headless (no desktop packages or configs) only applies to Linux. */}}
 {{- $name := "developer" -}}
 {{- $email := "developer@developer.com" -}}
+{{- $headless := false -}}
 {{- if stdinIsATTY -}}
 {{-   $name = promptString "What name to use for .gitconfig" -}}
 {{-   $email = promptString "What email address to use for .gitconfig" -}}
+{{-   if eq .chezmoi.os "linux" -}}
+{{-     $headless = eq (promptChoice "Install type" (list "full" "headless")) "headless" -}}
+{{-   end -}}
 {{- end -}}
 
 mode: "symlink"
@@ -38,4 +43,5 @@ data:
   os_distro_ver: {{ $os_distro_ver | quote }}
   distro_ver: {{ $distro_ver | quote }}
   online: {{ $online }}
+  headless: {{ $headless }}
   platform: {{ eq .chezmoi.os "darwin" | ternary "macos" "linux" | quote }}
