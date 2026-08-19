@@ -1,0 +1,15 @@
+debs:
+  "26.04":
+    base:
+      - exfatprogs
+      - net-tools
+      - netcat-openbsd
+    desktop:
+      - flameshot
+      - ristretto
+      - redshift
+      - redshift-gtk
+      - remmina
+      - remmina-plugin-rdp
+      - remmina-plugin-vnc
+      - vlc

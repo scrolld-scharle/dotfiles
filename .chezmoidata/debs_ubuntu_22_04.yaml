@@ -1,6 +1,7 @@
 debs:
   "22.04":
     base:
+      - deborphan
       - libllvm11
       - libtinfo5
       - netcat

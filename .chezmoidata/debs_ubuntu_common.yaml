@@ -7,7 +7,6 @@ debs:
       - binutils-multiarch
       - build-essential
       - curl
-      - deborphan
       - diffutils
       - dos2unix
       - expect

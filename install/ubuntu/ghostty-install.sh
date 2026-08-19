@@ -1,13 +1,14 @@
 #!/bin/bash
-# Register the mkasberg ghostty PPA by hand
+# Install ghostty from the Ubuntu archive (26.04+), else the mkasberg PPA
 set -eu
 
 if command -v ghostty >/dev/null; then
     exit 0
 fi
 
-. /etc/os-release
-sudo tee /etc/apt/sources.list.d/ghostty.sources >/dev/null <<EOF
+if [ -z "$(apt-cache madison ghostty 2>/dev/null)" ]; then
+    . /etc/os-release
+    sudo tee /etc/apt/sources.list.d/ghostty.sources >/dev/null <<EOF
 Types: deb
 URIs: https://ppa.launchpadcontent.net/mkasberg/ghostty-ubuntu/ubuntu
 Suites: ${VERSION_CODENAME}
@@ -46,5 +47,7 @@ Signed-By:
  -----END PGP PUBLIC KEY BLOCK-----
 EOF
 
-sudo nala update
+    sudo nala update
+fi
+
 sudo nala install -y ghostty

@@ -1,6 +1,7 @@
 debs:
   "24.04":
     base:
+      - deborphan
       - exfatprogs
       - net-tools
       - netcat-openbsd

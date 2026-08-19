@@ -20,9 +20,17 @@ sudo cp "${CHEZMOI_SOURCE_DIR}/${APT_CONF_D}/"* /${APT_CONF_D}
 # Alt + SysRq + k = kills programs on current virtual console
 # Alt + SysRq + reisub = [delay between each letter] cleanly reboot system
 #
-sudo sed -i 's/kernel.sysrq = .*/kernel.sysrq = 1/g' /etc/sysctl.d/10-magic-sysrq.conf
+# Written whole rather than sed-edited: cloud images don't ship the file.
+echo "kernel.sysrq = 1" | sudo tee /etc/sysctl.d/10-magic-sysrq.conf >/dev/null
 
+# First boots have been seen persisting 0-byte index files while apt reports
+# success; force a full refetch and prove universe resolves before continuing.
+sudo rm -rf /var/lib/apt/lists/*
 sudo apt update -q
+apt-cache policy nala | grep -q Candidate || {
+    echo "apt indexes incomplete after update" >&2
+    exit 1
+}
 
 # Install nala, a pretty wrapper for apt
 sudo apt install -y -q nala

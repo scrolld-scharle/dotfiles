@@ -8,7 +8,7 @@ set -Eeuo pipefail
 # compact — no per-command error wrappers needed.
 trap 'echo "Error: unexpected failure at line ${LINENO} (exit $?)" >&2' ERR
 
-DEPENDENCIES=(tart git tar)
+DEPENDENCIES=(tart git tar curl)
 SCRIPT_NAME=$(basename "${0}")
 
 # Git toplevel so the harness works from any CWD; all env-overridable.
@@ -46,6 +46,8 @@ usage: ${SCRIPT_NAME} <command> [args]
 
 targets:
     macos           ghcr.io/cirruslabs/macos-tahoe-base:latest  (default)
+    ubuntu-26.04    ghcr.io/cirruslabs/ubuntu:26.04 (not yet published;
+                    provision-golden prints the manual cloud-image recipe)
     ubuntu-24.04    ghcr.io/cirruslabs/ubuntu:24.04
     ubuntu-22.04    ghcr.io/cirruslabs/ubuntu:22.04
     Add a new OS with one case entry in resolve_profile (plus, for a new
@@ -132,10 +134,11 @@ function resolve_profile() {
     local target="$1"
     case "${target}" in
     macos)        BASE_IMAGE="ghcr.io/cirruslabs/macos-tahoe-base:latest" ;;
+    ubuntu-26.04) BASE_IMAGE="ghcr.io/cirruslabs/ubuntu:26.04" ;;
     ubuntu-24.04) BASE_IMAGE="ghcr.io/cirruslabs/ubuntu:24.04" ;;
     ubuntu-22.04) BASE_IMAGE="ghcr.io/cirruslabs/ubuntu:22.04" ;;
     *)
-        echo "Error: unknown target '${target}' (known: macos, ubuntu-24.04, ubuntu-22.04)" >&2
+        echo "Error: unknown target '${target}' (known: macos, ubuntu-26.04, ubuntu-24.04, ubuntu-22.04)" >&2
         exit 1
         ;;
     esac
@@ -174,6 +177,46 @@ function wait_for_ip() {
     local vm="$1" ip
     ip=$(tart ip "${vm}" --wait "${IP_WAIT}")
     echo "${ip}"
+}
+
+# cirruslabs publishes no ubuntu:26.04 image yet, so its golden is built by
+# hand. Probe ghcr on every attempt so we notice the moment the image lands,
+# then fail with the manual recipe.
+function exit_with_2604_recipe() {
+    local tag="${BASE_IMAGE##*:}" token
+    token=$(curl -fsSL "https://ghcr.io/token?scope=repository:cirruslabs/ubuntu:pull" 2>/dev/null \
+        | sed -n 's/.*"token" *: *"\([^"]*\)".*/\1/p') || true
+    if [[ -n "${token}" ]] && curl -fsSL -o /dev/null \
+        -H "Authorization: Bearer ${token}" \
+        -H "Accept: application/vnd.oci.image.manifest.v1+json" \
+        "https://ghcr.io/v2/cirruslabs/ubuntu/manifests/${tag}" 2>/dev/null; then
+        echo "Good news: ${BASE_IMAGE} now exists. Delete exit_with_2604_recipe from this script and provision normally." >&2
+        exit 1
+    fi
+    cat >&2 <<EOM
+Error: cirruslabs does not publish ${BASE_IMAGE} (checked ghcr just now), so
+this golden must be built by hand from the Ubuntu cloud image:
+
+  1. brew install qemu    # for qemu-img
+  2. curl -LO https://cloud-images.ubuntu.com/releases/26.04/release/ubuntu-26.04-server-cloudimg-arm64.img
+  3. tart create --linux --disk-size 20 ${GOLDEN_VM}
+  4. qemu-img convert -f qcow2 -O raw ubuntu-26.04-server-cloudimg-arm64.img ~/.tart/vms/${GOLDEN_VM}/disk.img
+     qemu-img resize -f raw ~/.tart/vms/${GOLDEN_VM}/disk.img 20G
+  5. Build a cloud-init NoCloud seed ISO (hdiutil makehybrid -iso -joliet
+     -default-volume-name cidata) whose user-data creates user 'admin' with
+     primary_group: admin and no_user_group: true (26.04 ships an 'admin'
+     system group that otherwise breaks useradd), plain_text_passwd: admin,
+     passwordless sudo, and a runcmd that installs the linux_arm64 deb from
+     github.com/cirruslabs/tart-guest-agent (its unit runs as User=admin).
+  6. tart run --no-graphics --disk seed.iso ${GOLDEN_VM}; wait until
+     'tart exec ${GOLDEN_VM} true' works, then in the guest install chezmoi
+     (get.chezmoi.io -b ~/.local/bin) and 'sudo touch /etc/cloud/cloud-init.disabled'.
+  7. tart stop ${GOLDEN_VM}
+
+Re-run this command occasionally: it will announce when the cirruslabs image
+appears so the manual recipe can be retired.
+EOM
+    exit 1
 }
 
 # The guest-side apply routine, shared by 'trial' and 'apply'. Streams a
@@ -224,6 +267,8 @@ function cmd_provision_golden() {
         shift
     done
     resolve_profile "${target}"
+
+    [[ "${target}" == ubuntu-26.04 ]] && exit_with_2604_recipe
 
     if vm_exists "${GOLDEN_VM}"; then
         if [[ "${force}" == true ]]; then
