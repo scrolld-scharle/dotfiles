@@ -20,20 +20,19 @@
 {{-   fail "offline and vendor/linux is missing or empty: run vendor-externals.sh on a connected machine, then extract vendor.tar.gz into the chezmoi source directory" -}}
 {{- end -}}
 
-{{/* Prompt user for email if interactive */}}
+{{/* Prompt user for git committer identity if interactive */}}
+{{- $name := "developer" -}}
 {{- $email := "developer@developer.com" -}}
-{{- $username := "developer" -}}
 {{- if stdinIsATTY -}}
+{{-   $name = promptString "What name to use for .gitconfig" -}}
 {{-   $email = promptString "What email address to use for .gitconfig" -}}
-{{-   $username = $email | replaceAllRegex "[@].*" "" -}}
-{{-   writeToStdout (printf "Using '%s' as username and '%s' as email address\n" $username $email) -}}
 {{- end -}}
 
 mode: "symlink"
 
 data:
+  name: {{ $name | quote }}
   email: {{ $email | quote }}
-  username: {{ $username | quote }}
   os: {{ .chezmoi.os | quote }}
   os_distro: {{ $os_distro | quote }}
   os_distro_ver: {{ $os_distro_ver | quote }}
