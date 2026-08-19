@@ -14,6 +14,9 @@ fullscreen = true
 # terminator's copy_on_selection fills the system clipboard.
 copy-on-select = clipboard
 
+# suppress the copied-to/cleared-clipboard toasts on each selection
+app-notifications = no-clipboard-copy
+
 # terminator putty_paste_style: right-click pastes the system clipboard.
 right-click-action = paste
 
