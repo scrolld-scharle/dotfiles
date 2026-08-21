@@ -61,7 +61,9 @@ if [ -n "${DISPLAY}" ]; then
 fi
 
 # Application super-key (Windows key) shortcuts
-xfconf-query -c xfce4-keyboard-shortcuts -p "/commands/custom/<Super>1" --create --type string --set "ghostty"
+# ghostty is skipped on 22.04 (GTK4 too old); fall back to the stock terminal
+terminal=$(command -v ghostty >/dev/null && echo ghostty || echo xfce4-terminal)
+xfconf-query -c xfce4-keyboard-shortcuts -p "/commands/custom/<Super>1" --create --type string --set "${terminal}"
 xfconf-query -c xfce4-keyboard-shortcuts -p "/commands/custom/<Super>2" --create --type string --set "google-chrome"
 xfconf-query -c xfce4-keyboard-shortcuts -p "/commands/custom/<Alt>F2" --create --type string --set "xfce4-appfinder"
 xfconf-query -c xfce4-keyboard-shortcuts -p "/commands/custom/<Alt>F3" --create --type string --set "xfrun4"

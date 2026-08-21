@@ -146,8 +146,15 @@ function resolve_profile() {
     GOLDEN_VM="${GOLDEN_PREFIX}-${target}"
 }
 
+# Retry: 'tart list' returns empty while another tart process mutates VM
+# state, so a single read can miss VMs that exist.
 function vm_exists() {
-    tart list --quiet 2>/dev/null | grep -qxF "$1"
+    local attempt
+    for attempt in 1 2 3; do
+        [[ "${attempt}" -gt 1 ]] && sleep 2
+        tart list --quiet 2>/dev/null | grep -qxF "$1" && return 0
+    done
+    return 1
 }
 
 # Stop (if running) then delete a VM. A running VM cannot be deleted directly,
