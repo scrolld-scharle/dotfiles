@@ -97,6 +97,10 @@ defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add 60 \
 defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add 61 \
   '{ enabled = 0; value = { parameters = (32, 49, 786432); type = standard; }; }'
 
+# Disable the emoji picker shortcut (⌃⌘Space).
+defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add 222 \
+  '{ enabled = 0; value = { parameters = (32, 49, 1310720); type = standard; }; }'
+
 #
 # Desktop & general UI
 #

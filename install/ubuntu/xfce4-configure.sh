@@ -55,10 +55,33 @@ wait_for_xfconf_flush() {
     done
 }
 
+# Shortcut consumers read only /<provider>/custom, and at first login each
+# provider WIPES custom and re-clones the defaults unless custom/override is
+# already true. Clone this box's defaults up front so the writes below survive.
+clone_shortcut_defaults() {
+    local provider="$1" prop value type
+    if [ "$(xfconf-query -c xfce4-keyboard-shortcuts -p "/${provider}/custom/override" 2>/dev/null)" = "true" ]; then
+        return
+    fi
+    xfconf-query -c xfce4-keyboard-shortcuts -p "/${provider}/default" -l | while IFS= read -r prop; do
+        value=$(xfconf-query -c xfce4-keyboard-shortcuts -p "${prop}")
+        case "${prop}" in
+            */startup-notify) type=bool ;;
+            *) type=string ;;
+        esac
+        xfconf-query -c xfce4-keyboard-shortcuts -p "/${provider}/custom/${prop#/"${provider}"/default/}" \
+            --create --type "${type}" --set "${value}"
+    done
+    xfconf-query -c xfce4-keyboard-shortcuts -p "/${provider}/custom/override" --create --type bool --set true
+}
+
 # If the user is logged into a desktop session, kill the panel and restore at the end
 if [ -n "${DISPLAY}" ]; then
     xfce4-panel --quit 2>/dev/null || true
 fi
+
+clone_shortcut_defaults commands
+clone_shortcut_defaults xfwm4
 
 # Application super-key (Windows key) shortcuts
 # ghostty is skipped on 22.04 (GTK4 too old); fall back to the stock terminal
@@ -72,18 +95,26 @@ xfconf-query -c xfce4-keyboard-shortcuts -p "/commands/custom/<Alt>F3" --create 
 xfconf-query -c xfce4-keyboard-shortcuts -p "/commands/custom/Print" --create --type string --set "flameshot gui"
 xfconf-query -c xfce4-keyboard-shortcuts -p "/commands/custom/<Super>space" --create --type string --set "xfce4-find-cursor"
 
-# Workspace and window movement
-xfconf-query -c xfce4-keyboard-shortcuts -p "/xfwm4/custom/<Primary><Super>Left" --create --type string --set "left_workspace_key"
-xfconf-query -c xfce4-keyboard-shortcuts -p "/xfwm4/custom/<Primary><Super>Right" --create --type string --set "right_workspace_key"
-xfconf-query -c xfce4-keyboard-shortcuts -p "/xfwm4/custom/<Primary><Alt>Left" --create --type string --set "move_window_to_monitor_left_key"
-xfconf-query -c xfce4-keyboard-shortcuts -p "/xfwm4/custom/<Primary><Alt>Right" --create --type string --set "move_window_to_monitor_right_key"
-xfconf-query -c xfce4-keyboard-shortcuts -p "/xfwm4/custom/<Shift><Super>Left" --create --type string --set "move_window_left_workspace_key"
-xfconf-query -c xfce4-keyboard-shortcuts -p "/xfwm4/custom/<Shift><Super>Right" --create --type string --set "move_window_right_workspace_key"
+# Workspace switch, send-to-workspace (replacing the stock window-nudge
+# chords), and move-to-monitor (xfwm4 4.18+, inert on 22.04). The removals
+# retire the send-to-workspace chord this scheme previously used.
+xfconf-query -c xfce4-keyboard-shortcuts -p "/xfwm4/custom/<Primary><Alt>Left" --create --type string --set "left_workspace_key"
+xfconf-query -c xfce4-keyboard-shortcuts -p "/xfwm4/custom/<Primary><Alt>Right" --create --type string --set "right_workspace_key"
+xfconf-query -c xfce4-keyboard-shortcuts -p "/xfwm4/custom/<Primary><Shift><Alt>Left" --create --type string --set "move_window_left_workspace_key"
+xfconf-query -c xfce4-keyboard-shortcuts -p "/xfwm4/custom/<Primary><Shift><Alt>Right" --create --type string --set "move_window_right_workspace_key"
+xfconf-query -c xfce4-keyboard-shortcuts -p "/xfwm4/custom/<Primary><Shift><Super>Left" -r 2>/dev/null || true
+xfconf-query -c xfce4-keyboard-shortcuts -p "/xfwm4/custom/<Primary><Shift><Super>Right" -r 2>/dev/null || true
+xfconf-query -c xfce4-keyboard-shortcuts -p "/xfwm4/custom/<Primary><Super>Left" --create --type string --set "move_window_to_monitor_left_key"
+xfconf-query -c xfce4-keyboard-shortcuts -p "/xfwm4/custom/<Primary><Super>Right" --create --type string --set "move_window_to_monitor_right_key"
+xfconf-query -c xfce4-keyboard-shortcuts -p "/xfwm4/custom/<Primary><Super>Up" --create --type string --set "move_window_to_monitor_up_key"
+xfconf-query -c xfce4-keyboard-shortcuts -p "/xfwm4/custom/<Primary><Super>Down" --create --type string --set "move_window_to_monitor_down_key"
 
 # Theme and desktop preferences
 xfconf-query -n -c xfwm4 -p "/general/workspace_count" --set 4 --type int
 xfconf-query -n -c xfwm4 -p "/general/cycle_workspaces" --set true --type bool
 xfconf-query -n -c xfwm4 -p "/general/wrap_cycle" --set false --type bool
+# no workspace switch on mouse-wheel scroll over the desktop
+xfconf-query -n -c xfwm4 -p "/general/scroll_workspaces" --set false --type bool
 xfconf-query -c xsettings -p "/Net/ThemeName" --set "Greybird-dark" --type string
 xfconf-query -n -c xfce4-desktop -p "/desktop-icons/primary" --create --type bool --set true
 xfconf-query -n -c xfce4-desktop -p "/desktop-icons/file-icons/show-home" --set false --type bool
