@@ -2,6 +2,7 @@
 # Powerline-style arrows with soft muted palette
 
 format = """
+${env_var.CONTAINER_ID}\
 $username\
 $hostname\
 [](fg:#84977d bg:#75899d)\
@@ -12,6 +13,11 @@ $git_status\
 [](fg:#92809c)\
 $line_break\
 $character"""
+
+[env_var.CONTAINER_ID]
+symbol = "⬢ "
+style = "bold fg:#232634 bg:#b0906a"
+format = "[ $symbol$env_value ]($style)[](fg:#b0906a bg:#84977d)"
 
 # Muted sage green background for user@host
 [username]
