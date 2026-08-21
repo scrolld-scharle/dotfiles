@@ -2,16 +2,31 @@
     email = {{ .email | quote }}
     name = {{ .name | quote }}
 [push]
-    default = matching
+    default = simple
+    autoSetupRemote = true
+[fetch]
+    prune = true
+[pull]
+    rebase = true
 [branch]
     autosetuprebase = always
+    sort = -committerdate
+[rebase]
+    autoStash = true
+    autoSquash = true
+    updateRefs = true
+[rerere]
+    enabled = true
+[merge]
+    conflictStyle = zdiff3
 [diff]
+    algorithm = histogram
+    colorMoved = zebra
     submodule = log
-[stats]
-    submodulesummary = 1
+[status]
+    submoduleSummary = true
 [core]
     editor=vim
-    excludesFile = ~/.config/git/ignore
 [color]
     ui = auto
 [init]
