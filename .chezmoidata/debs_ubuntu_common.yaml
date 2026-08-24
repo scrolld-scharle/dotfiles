@@ -57,4 +57,5 @@ debs:
       - vim-gtk3
       - xclip
       - xfce4-clipman
+      - xfce4-pulseaudio-plugin
       - xfce4-screensaver
