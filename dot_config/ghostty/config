@@ -4,7 +4,8 @@ font-family = JetBrainsMono Nerd Font
 font-size = 10
 background = #202020
 cursor-color = #aaaaaa
-window-decoration = false
+window-decoration = true
+gtk-titlebar-hide-when-maximized = true
 focus-follows-mouse = true
 
 # fullscreen at launch; xfwm4 drops the request, so on XFCE use ctrl+enter.
