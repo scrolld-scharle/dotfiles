@@ -130,6 +130,9 @@ xfconf-query -n -c xfce4-power-manager -p "/xfce4-power-manager/blank-on-ac" --s
 xfconf-query -n -c xfce4-power-manager -p "/xfce4-power-manager/dpms-on-ac-sleep" --set 0 --type int
 xfconf-query -n -c xfce4-power-manager -p "/xfce4-power-manager/dpms-on-ac-off" --set 0 --type int
 
+# Lock screen after 60 min idle instead of xfce4-screensaver's 5-min default
+xfconf-query -n -c xfce4-screensaver -p "/saver/idle-activation/delay" --set 60 --type int
+
 # Flush first: exiting tears down the private bus and kills xfconfd mid-write.
 if [ -n "${_XFCE4_CONFIGURE_PRIVATE_BUS:-}" ]; then
     wait_for_xfconf_flush 0.2 30
