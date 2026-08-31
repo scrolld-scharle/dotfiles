@@ -9,6 +9,7 @@ sudo nala install -y --no-install-recommends \
     gnome-disk-utility \
     thunar-archive-plugin \
     variety \
+    xfce4-power-manager-plugins \
     xfce4-whiskermenu-plugin
 
 if [ -z "${DISPLAY}" ]; then
