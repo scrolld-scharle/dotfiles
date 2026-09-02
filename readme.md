@@ -44,7 +44,7 @@ sh -c "$(curl -fsLS https://get.chezmoi.io)"
 chezmoi init --apply git@github.com:scrolld-scharle/dotfiles.git
 ```
 
-`init` prompts for an email address, which becomes `.gitconfig`'s `user.email` and, with the domain stripped, its `user.name`. Files are deployed in
+`init` prompts for an email address, which becomes `~/.config/git/config`'s `user.email` and, with the domain stripped, its `user.name`. Files are deployed in
 chezmoi's `symlink` mode, so `~/.bashrc` and friends are links back into the source directory and can be edited in place.
 
 ## Supported platforms

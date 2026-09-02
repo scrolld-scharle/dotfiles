@@ -26,8 +26,8 @@
 {{- $email := "developer@developer.com" -}}
 {{- $headless := false -}}
 {{- if stdinIsATTY -}}
-{{-   $name = promptString "What name to use for .gitconfig" -}}
-{{-   $email = promptString "What email address to use for .gitconfig" -}}
+{{-   $name = promptString "What name to use for git config" -}}
+{{-   $email = promptString "What email address to use for git config" -}}
 {{-   if eq .chezmoi.os "linux" -}}
 {{-     $headless = eq (promptChoice "Install type" (list "full" "headless")) "headless" -}}
 {{-   end -}}
