@@ -12,3 +12,13 @@ export TZ='EST'
 # NOTE: PATH additions live in bash_path, which both login.bashrc and
 # interactive.bashrc source. See the comment there for why it takes both.
 
+# Machine-specific exports, keyed on short hostname (`hostname -s`). This file is
+# deployed identically to every machine; the case decides at shell startup, so
+# it stays a live symlink into the repo (no chezmoi apply needed after edits).
+# Values here are version-controlled, so keep secrets out.
+case "$(hostname -s)" in
+    spencer-framework)
+        export SAMPLE_VAR='hello from spencer-framework'
+        ;;
+esac
+
