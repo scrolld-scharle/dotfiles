@@ -97,13 +97,14 @@ xfconf-query -c xfce4-keyboard-shortcuts -p "/commands/custom/<Super>space" --cr
 
 # Workspace switch, send-to-workspace (replacing the stock window-nudge
 # chords), and move-to-monitor (xfwm4 4.18+, inert on 22.04). The removals
-# retire the send-to-workspace chord this scheme previously used.
+# retire the send-to-workspace chord this scheme previously used: xfwm4 keeps
+# one key per action, so a stale twin can win over the binding set here.
 xfconf-query -c xfce4-keyboard-shortcuts -p "/xfwm4/custom/<Primary><Alt>Left" --create --type string --set "left_workspace_key"
 xfconf-query -c xfce4-keyboard-shortcuts -p "/xfwm4/custom/<Primary><Alt>Right" --create --type string --set "right_workspace_key"
 xfconf-query -c xfce4-keyboard-shortcuts -p "/xfwm4/custom/<Primary><Shift><Alt>Left" --create --type string --set "move_window_left_workspace_key"
 xfconf-query -c xfce4-keyboard-shortcuts -p "/xfwm4/custom/<Primary><Shift><Alt>Right" --create --type string --set "move_window_right_workspace_key"
-xfconf-query -c xfce4-keyboard-shortcuts -p "/xfwm4/custom/<Primary><Shift><Super>Left" -r 2>/dev/null || true
-xfconf-query -c xfce4-keyboard-shortcuts -p "/xfwm4/custom/<Primary><Shift><Super>Right" -r 2>/dev/null || true
+xfconf-query -c xfce4-keyboard-shortcuts -p "/xfwm4/custom/<Shift><Super>Left" -r 2>/dev/null || true
+xfconf-query -c xfce4-keyboard-shortcuts -p "/xfwm4/custom/<Shift><Super>Right" -r 2>/dev/null || true
 xfconf-query -c xfce4-keyboard-shortcuts -p "/xfwm4/custom/<Primary><Super>Left" --create --type string --set "move_window_to_monitor_left_key"
 xfconf-query -c xfce4-keyboard-shortcuts -p "/xfwm4/custom/<Primary><Super>Right" --create --type string --set "move_window_to_monitor_right_key"
 xfconf-query -c xfce4-keyboard-shortcuts -p "/xfwm4/custom/<Primary><Super>Up" --create --type string --set "move_window_to_monitor_up_key"
