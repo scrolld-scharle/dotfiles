@@ -9,6 +9,9 @@ export IGNOREEOF=1
 # Set the timezone
 export TZ='EST'
 
+# Use the XDG config directory for AWS CLI settings
+export AWS_CONFIG_FILE="${XDG_CONFIG_HOME:-$HOME/.config}/aws/config"
+
 # NOTE: PATH additions live in bash_path, which both login.bashrc and
 # interactive.bashrc source. See the comment there for why it takes both.
 
