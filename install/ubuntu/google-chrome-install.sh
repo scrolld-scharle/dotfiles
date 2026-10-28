@@ -321,10 +321,3 @@ EOF
     sudo nala install -y google-chrome-stable
 fi
 
-# Policy that turns off AI and telemetry.
-sudo mkdir -p /etc/opt/chrome/policies/managed
-sudo cp -p ~/.local/share/chrome/policies/managed/managed_policies.json /etc/opt/chrome/policies/managed/
-
-# uBlock Origin Lite extension.
-sudo mkdir -p /opt/google/chrome/extensions
-sudo cp ~/.local/share/chrome/extensions/* /opt/google/chrome/extensions/
