@@ -13,8 +13,10 @@ vendor-externals.sh
 vendor/**
 vendor.tar.gz
 
-# Repo documentation, not a dotfile (would otherwise deploy to ~/readme.md)
+# Repo documentation and agent meta, not dotfiles (would otherwise deploy to
+# ~/readme.md and ~/AGENTS.md). .agents/ is dot-prefixed, so chezmoi ignores it.
 readme.md
+AGENTS.md
 
 # Linux desktop configs: never on macOS, nor on a headless Linux install.
 {{- if or (eq .os "darwin") .headless }}
