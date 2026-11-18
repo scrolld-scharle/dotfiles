@@ -1,0 +1,3 @@
+{{- if and (eq .os_distro "linux-ubuntu") (not .headless) (eq .desktop "gnome") -}}
+{{-    include "install/ubuntu/gnome-install.sh" -}}
+{{- end -}}

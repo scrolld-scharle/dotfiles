@@ -25,11 +25,15 @@
 {{- $name := "developer" -}}
 {{- $email := "developer@developer.com" -}}
 {{- $headless := false -}}
+{{- $desktop := "xfce" -}}
 {{- if stdinIsATTY -}}
 {{-   $name = promptString "What name to use for git config" -}}
 {{-   $email = promptString "What email address to use for git config" -}}
 {{-   if eq .chezmoi.os "linux" -}}
 {{-     $headless = eq (promptChoice "Install type" (list "full" "headless")) "headless" -}}
+{{-     if not $headless -}}
+{{-       $desktop = promptChoice "Desktop environment" (list "xfce" "gnome") -}}
+{{-     end -}}
 {{-   end -}}
 {{- end -}}
 
@@ -44,4 +48,5 @@ data:
   distro_ver: {{ $distro_ver | quote }}
   online: {{ $online }}
   headless: {{ $headless }}
+  desktop: {{ $desktop | quote }}
   platform: {{ eq .chezmoi.os "darwin" | ternary "macos" "linux" | quote }}

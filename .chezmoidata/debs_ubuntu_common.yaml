@@ -56,6 +56,11 @@ debs:
       - mate-polkit
       - vim-gtk3
       - xclip
+    desktop_xfce:
       - xfce4-clipman
       - xfce4-pulseaudio-plugin
       - xfce4-screensaver
+    desktop_gnome:
+      - dconf-cli
+      - gnome-tweaks
+      - gnome-shell-extension-manager

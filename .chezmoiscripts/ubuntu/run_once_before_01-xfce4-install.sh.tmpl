@@ -1,4 +1,4 @@
-{{- if and (eq .os_distro "linux-ubuntu") (not .headless) -}}
+{{- if and (eq .os_distro "linux-ubuntu") (not .headless) (eq .desktop "xfce") -}}
 {{-    include "install/ubuntu/xfce4-install.sh" -}}
 {{- end -}}
 

@@ -29,3 +29,8 @@ readme.md
 .config/google-chrome/**
 .local/share/chrome/**
 {{- end }}
+
+{{- if and (eq .os "linux") (not .headless) (eq .desktop "gnome") }}
+.config/xfce4/**
+.config/terminator/**
+{{- end }}
