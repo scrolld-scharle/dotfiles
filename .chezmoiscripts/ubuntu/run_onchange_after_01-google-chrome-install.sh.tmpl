@@ -1,3 +1,6 @@
 {{- if and (eq .os_distro "linux-ubuntu") (not .headless) -}}
 {{-    include "install/ubuntu/google-chrome-install.sh" -}}
+{{-    if eq .desktop "xfce" -}}
+{{-      include "install/ubuntu/chrome-policy-install.sh" -}}
+{{-    end -}}
 {{- end -}}
